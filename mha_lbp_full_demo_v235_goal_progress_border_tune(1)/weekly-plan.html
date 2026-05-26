@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Weekly Plan | SmartBack</title>
+<link rel="stylesheet" href="assets/mha.css" />
+<script src="assets/mha-user-scope.js"></script>
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#EEF1F0" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="apple-touch-icon" href="assets/welcome-koala.png" />
+<style>
+  :root{
+    --sb-ink:#10154F;--sb-muted:#68717E;--sb-green:#5F794F;--sb-lime:#DCE9AE;
+    --sb-card:rgba(255,255,255,.58);--sb-line:rgba(20,25,80,.07);--sb-shadow:0 16px 34px rgba(20,25,80,.06);
+    --sb-blue:#F1F8FC;--sb-blue-line:#D8EAF2;--sb-sand:#FBF5E2;--sb-sand-line:#E9DDB8;
+  }
+  html,body{margin:0;min-height:100%;background:#EEF1F0!important;color:var(--sb-ink);font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,-apple-system,sans-serif!important;overflow-x:hidden;}
+  #mha-header,#mha-footer,footer.site,.top,.nav,.page-hero{display:none!important;}
+  body{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:10px;box-sizing:border-box;}
+  .plan-app{width:min(430px,calc(100vw - 20px));min-height:calc(100dvh - 20px);max-height:calc(100dvh - 20px);border-radius:30px;background:transparent url("assets/mobile-bg.png") top center / cover no-repeat;box-sizing:border-box;padding:30px 18px 108px;position:relative;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;}
+  .plan-app::-webkit-scrollbar{display:none;}
+  .top-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 6px 14px;}
+  .back{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.58);display:grid;place-items:center;color:var(--sb-ink);font-size:28px;text-decoration:none;border:1px solid rgba(20,25,80,.04);}
+  .chip{border-radius:999px;background:rgba(255,255,255,.58);color:#7F8796;padding:8px 12px;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;}
+
+  .plan-progress-card{margin:2px auto 14px;width:min(100%,344px);min-height:auto;border-radius:0;background:transparent;border:0;box-shadow:none;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0;box-sizing:border-box;}
+  .water-cup{position:relative;width:115px;height:115px;border-radius:30px;background:#FFF6E6;border:2px solid #B8BCC3;overflow:hidden;display:grid;place-items:center;margin-top:0;}
+  .water{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#FFE08A 0%,#FFC65A 54%,#FFAA3D 100%);transition:height .25s ease;}
+  .water::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.22) 0 28%,rgba(255,255,255,0) 28% 62%,rgba(155,88,0,.08) 62% 100%);}
+  .water-cup span{position:relative;z-index:2;color:#fff;font-size:27px;font-weight:820;font-family:Calibri,"Segoe UI",Arial,sans-serif;text-shadow:0 1px 2px rgba(20,25,80,.16);}
+  .progress-msg{width:100%;text-align:center;color:#E39A22;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:14px;line-height:1.15;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+  .week-meta-row{display:flex;justify-content:flex-end;align-items:center;margin:0 10px 6px;}
+  .week-month{color:#8B93A1;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:11px;line-height:1;text-transform:uppercase;letter-spacing:.03em;}
+  .week-switcher{display:grid;grid-template-columns:32px minmax(0,1fr) 32px;gap:6px;align-items:center;margin:0 6px 14px;}
+  .week-nav-btn{width:32px;height:32px;border:none;border-radius:50%;background:rgba(255,255,255,.68);color:#586273;display:grid;place-items:center;font-size:19px;line-height:1;cursor:pointer;box-shadow:0 6px 14px rgba(20,25,80,.05);border:1px solid rgba(20,25,80,.05);}
+  .week-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;min-width:0;}
+  .day-pill{position:relative;min-width:0;height:66px;border:0;border-radius:17px;background:rgba(255,255,255,.56);color:#6C7482;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-family:Calibri,"Segoe UI",Arial,sans-serif;cursor:pointer;border:1px solid rgba(20,25,80,.05);padding:0 2px;}
+  .day-pill .dow{font-size:10.5px;font-weight:700;letter-spacing:.02em;}
+  .day-pill .num{font-size:16px;font-weight:500;line-height:1;}
+  .day-pill.active{background:#D3E3A2;color:#2E4933;box-shadow:0 10px 18px rgba(95,121,79,.14);}
+  .day-pill.today .dow,.day-pill.today .num{color:#5F794F;}
+  .day-pill.active.today .dow,.day-pill.active.today .num{color:#2E4933;}
+  .day-pill.rest::before{content:"";position:absolute;right:7px;top:7px;width:6px;height:6px;border-radius:999px;background:#BFE0CB;}
+  .day-dot{position:absolute;bottom:7px;width:6px;height:6px;border-radius:999px;background:#DCE0E8;}
+  .day-dot.partial{background:#F4BE4F;}.day-dot.done{background:#5F794F;}
+
+  .cluster-row{display:flex;gap:6px;overflow-x:auto;margin:0 6px 12px;padding-bottom:2px;scrollbar-width:none;}
+  .cluster-row::-webkit-scrollbar{display:none;}
+  .cluster-chip{flex:0 0 auto;border-radius:999px;background:rgba(255,255,255,.58);border:1px solid rgba(20,25,80,.05);padding:7px 10px;color:#667284;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:11px;font-weight:800;white-space:nowrap;}
+
+  .task-card{margin:0 6px 18px;border-radius:24px;background:rgba(255,255,255,.56);border:1px solid var(--sb-line);padding:15px;box-shadow:var(--sb-shadow);}
+  .task-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px;}
+  .task-head h3{margin:0;color:var(--sb-ink);font-size:18px;line-height:1.1;font-weight:760;}
+  .task-head span{display:inline-flex;margin-top:4px;color:#7A8491;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;}
+  .add-btn{width:38px;height:38px;border:0;border-radius:50%;background:#5F794F;color:#fff;font-size:24px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 18px rgba(95,121,79,.18);flex:0 0 38px;}
+  .task-list{display:grid;gap:9px;}
+  .task{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr) 24px;gap:10px;align-items:center;border-radius:17px;background:rgba(255,255,255,.56);padding:11px;border:1px solid rgba(20,25,80,.045);cursor:pointer;}
+  .check{width:27px;height:27px;border-radius:10px;background:rgba(255,255,255,.72);border:1.5px solid rgba(20,25,80,.14);display:grid;place-items:center;color:transparent;font-weight:900;cursor:pointer;}
+  .task.done .check{background:#5F794F;border-color:#5F794F;color:#fff;}
+  .task strong{display:block;color:var(--sb-ink);font-size:14.6px;line-height:1.15;font-weight:760;margin-bottom:4px;}
+  .task small{display:block;color:#5F6674;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:12.6px;line-height:1.22;margin-top:3px;}
+  .task.done strong,.task.done small{text-decoration:line-through;opacity:.58;}
+  .added-tag{display:inline-flex;margin-left:6px;padding:2px 6px;border-radius:999px;background:#E8F6FB;color:#4B7E8F;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle;}
+  .remove-x{position:absolute;right:8px;top:8px;width:22px;height:22px;border:0;border-radius:999px;background:rgba(255,255,255,.74);color:#8D94A2;font-size:18px;line-height:1;display:grid;place-items:center;cursor:pointer;}
+  .rest-card{padding:22px 18px;text-align:center;background:linear-gradient(135deg,#F0FBF5 0%,#F4FBFE 100%);border:1px dashed #BFE0CB;border-radius:18px;}
+  .rest-card .ico{font-size:30px;margin-bottom:8px;}.rest-card .t{font-size:16px;font-weight:800;color:#126A41;margin-bottom:5px;}.rest-card .m{font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:12.6px;line-height:1.45;color:#56626B;margin:0 auto;max-width:270px;}
+  .day-progress{margin-top:0;padding-top:12px;border-top:1px dashed rgba(20,25,80,.08);display:flex;align-items:center;gap:10px;}
+  .day-progress .track{flex:1;height:6px;background:#E7EAF0;border-radius:999px;overflow:hidden;}.day-progress .fill{height:100%;background:linear-gradient(90deg,#D3E3A2,#5F794F);width:0;transition:width .25s ease;}.day-progress .lbl{font:11.5px/1 Calibri,"Segoe UI",Arial,sans-serif;font-weight:800;color:#7A8491;}
+  .complete-card{margin:12px 6px 18px;border-radius:20px;background:rgba(232,248,238,.72);border:1px solid #BFE0CB;padding:13px 14px;color:#126A41;font-size:13px;line-height:1.35;font-weight:750;box-shadow:var(--sb-shadow);}
+
+  .modal-bg{position:fixed;inset:0;background:rgba(16,21,79,.20);display:flex;align-items:flex-end;justify-content:center;z-index:9999;padding:12px 12px calc(92px + env(safe-area-inset-bottom));box-sizing:border-box;}
+  .modal{width:min(410px,100%);max-height:calc(100dvh - 118px);overflow-y:auto;background:#FFFFFF;padding-bottom:calc(16px + env(safe-area-inset-bottom));border:1px solid rgba(20,25,80,.08);border-radius:28px 28px 24px 24px;box-shadow:0 24px 60px rgba(20,25,80,.16);padding:18px 16px 16px;box-sizing:border-box;display:block;}
+  .modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 12px;padding:0;border-bottom:0;}
+  .modal-head h3{margin:0;color:#22283C;font-size:20px;line-height:1.1;font-weight:760;white-space:nowrap;}
+  .modal-head p{display:none;}
+  .modal-body{padding:0;overflow-y:visible;}
+  .pick-group{margin:12px 0 14px;padding:0;}
+  .pick-title{margin:0 0 8px;color:#516B47;font-size:15px;line-height:1.1;font-weight:760;font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,-apple-system,sans-serif;letter-spacing:0;text-transform:none;}
+  .pick-row{width:100%;text-align:left;border:1px solid rgba(20,25,80,.08);background:rgba(255,255,255,.68);border-radius:16px;padding:11px 12px;margin-bottom:8px;display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:center;cursor:pointer;font:13px/1.25 Calibri,"Segoe UI",Arial,sans-serif;color:#404A57;}
+  .pick-row b{display:block;color:#22283C;font-size:14px;line-height:1.12;margin-bottom:2px;font-weight:760;font-family:Calibri,"Segoe UI",Arial,sans-serif;}
+  .pick-row span{display:block;color:#404A57;font-size:13px;line-height:1.25;font-family:Calibri,"Segoe UI",Arial,sans-serif;}
+  .pick-row i{width:20px;height:20px;border-radius:7px;border:1.7px solid #AFB8A8;background:#fff;box-sizing:border-box;display:grid;place-items:center;color:transparent;font-style:normal;}
+  .modal-foot{padding:12px 2px 0;border-top:1px solid #EEF0F6;display:flex;justify-content:flex-end;margin-top:6px;}
+  .modal-foot button{border:0;background:transparent;color:#7A8491;font-size:13px;font-weight:800;cursor:pointer;}
+
+  .pick-row.selected{background:#EFF5D1;border-color:#DCE8B0;}
+  .pick-row.selected i{background:#CFE3A2;border-color:#BFD669;box-shadow:inset 0 0 0 4px #fff;color:transparent;}
+  .modal-close{width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.72);font-size:22px;color:#4F5868;cursor:pointer;display:grid;place-items:center;flex:0 0 34px;}
+  .modal-save{position:sticky;bottom:0;margin-top:14px;width:100%;min-height:50px;border:0;border-radius:17px;background:#DCE9AE;color:#264B31;font:800 15px Calibri,"Segoe UI",Arial,sans-serif;cursor:pointer;box-shadow:0 10px 20px rgba(117,137,75,.12);}
+  .guide-card{border-radius:20px;background:#FFFFFF;border:1px solid rgba(20,25,80,.08);padding:14px;box-shadow:0 10px 24px rgba(20,25,80,.08);}
+  .guide-type{display:inline-flex;border-radius:999px;background:#EFF5D1;color:#516B47;padding:6px 9px;font:800 11px/1 Calibri,"Segoe UI",Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;}
+  .guide-card h4{margin:0 0 8px;color:#20234F;font-size:17px;line-height:1.15;font-weight:760;}
+  .guide-card p{margin:0;color:#5E6878;font:13px/1.38 Calibri,"Segoe UI",Arial,sans-serif;}
+  .guide-action{margin-top:12px;width:100%;min-height:44px;border:0;border-radius:16px;background:#DCE9AE;color:#264B31;font:800 14px Calibri,"Segoe UI",Arial,sans-serif;cursor:pointer;}
+
+  @media(max-width:430px){body{padding:0;align-items:stretch}.plan-app{width:100%;max-width:none;min-height:100dvh;max-height:none;border-radius:0;padding-top:26px}.plan-progress-card{width:min(100%,344px);}.task-card{padding:14px}.cluster-row{margin-bottom:10px}}
+</style>
+
+<style id="weeklyV219PickerRefine">
+.modal-bg{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important;}
+.modal{padding:18px 16px calc(18px + env(safe-area-inset-bottom))!important;}
+.modal-save{margin:14px 0 4px!important;}
+</style>
+
+<style id="weeklyV220GuideMediaCards">
+.guide-modal{padding-bottom:calc(18px + env(safe-area-inset-bottom))!important;}
+.guide-card.media-guide{
+  display:grid!important;
+  grid-template-columns:116px minmax(0,1fr)!important;
+  gap:13px!important;
+  align-items:stretch!important;
+  padding:13px!important;
+  border-radius:22px!important;
+  background:#FFFFFF!important;
+}
+.guide-media{
+  position:relative!important;
+  width:116px!important;
+  min-height:116px!important;
+  border-radius:18px!important;
+  overflow:hidden!important;
+  background:#101010!important;
+  align-self:stretch!important;
+}
+.guide-media img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;}
+.video-thumb{
+  width:100%!important;height:100%!important;min-height:116px!important;border-radius:18px!important;
+  background:linear-gradient(145deg,#0F1014 0%,#20232A 62%,#0A0A0D 100%)!important;
+  display:grid!important;place-items:center!important;position:relative!important;overflow:hidden!important;
+}
+.video-thumb:before{
+  content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 30% 25%,rgba(255,255,255,.10),transparent 28%),
+  linear-gradient(135deg,rgba(255,255,255,.08),transparent 55%);
+}
+.play-badge{position:relative;z-index:2;width:54px;height:54px;border-radius:50%;background:#FFFFFF;display:grid;place-items:center;box-shadow:0 10px 20px rgba(0,0,0,.24);}
+.play-badge:before{content:"";display:block;margin-left:4px;border-left:17px solid #E23B34;border-top:11px solid transparent;border-bottom:11px solid transparent;}
+.heart-btn{
+  position:absolute!important;right:8px!important;bottom:8px!important;width:32px!important;height:32px!important;
+  border:0!important;border-radius:50%!important;background:rgba(255,255,255,.82)!important;color:#D66A77!important;
+  display:grid!important;place-items:center!important;font-size:18px!important;line-height:1!important;cursor:pointer!important;
+}
+.heart-btn.liked{background:#FFE7EC!important;color:#C83F5A!important;}
+.guide-copy{min-width:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;}
+.guide-copy-top{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important;margin-bottom:7px!important;}
+.guide-type{margin:0!important;}
+.duration-pill{display:inline-flex!important;align-items:center!important;gap:4px!important;border-radius:999px!important;background:#F4F6F0!important;color:#667058!important;padding:6px 8px!important;font:800 11px/1 Calibri,"Segoe UI",Arial,sans-serif!important;letter-spacing:.03em!important;}
+.guide-card.media-guide h4{font-size:16px!important;margin:0 0 7px!important;}
+.guide-card.media-guide p{font-size:12.6px!important;line-height:1.34!important;}
+.guide-card.media-guide .guide-action{margin-top:10px!important;min-height:40px!important;}
+@media(max-width:380px){
+  .guide-card.media-guide{grid-template-columns:96px minmax(0,1fr)!important;gap:10px!important;}
+  .guide-media{width:96px!important;min-height:104px!important;}
+  .video-thumb{min-height:104px!important;}
+}
+</style>
+
+
+<style id="weeklyV223TaskCardNoSmallText">
+.task-list .task small{display:none!important;}
+.task strong{margin-bottom:0!important;}
+</style>
+
+
+<style id="weeklyV228DashboardWaterEffect">
+/* v228: weekly plan progress uses the same moving water language as dashboard */
+.water-cup{
+  overflow:hidden!important;
+  isolation:isolate!important;
+}
+.water-cup .water{
+  left:-3px!important;
+  right:-3px!important;
+  bottom:-5px!important;
+  width:auto!important;
+  min-height:5px!important;
+  border-bottom-left-radius:32px!important;
+  border-bottom-right-radius:32px!important;
+  transform-origin:50% 100%!important;
+  animation:weeklyWaterBobV228 2.45s ease-in-out infinite!important;
+  will-change:transform,height!important;
+}
+.water-cup .water::before{
+  content:""!important;
+  position:absolute!important;
+  inset:auto!important;
+  left:-24px!important;
+  top:-14px!important;
+  width:calc(100% + 48px)!important;
+  height:36px!important;
+  border-radius:50%!important;
+  background:rgba(255,255,255,.42)!important;
+  animation:weeklyWaterWaveV228 2.1s ease-in-out infinite!important;
+  will-change:transform!important;
+}
+@keyframes weeklyWaterBobV228{
+  0%,100%{transform:translateY(0) scaleY(1);}
+  35%{transform:translateY(-2px) scaleY(1.03);}
+  70%{transform:translateY(2px) scaleY(.985);}
+}
+@keyframes weeklyWaterWaveV228{
+  0%,100%{transform:translateX(0) rotate(0deg);}
+  50%{transform:translateX(12px) rotate(-2deg);}
+}
+</style>
+
+
+<style id="weeklyV230ProgressWarmYellowFix">
+/* v230: match dashboard warm yellow outline + more saturated water */
+.water-cup span{
+  color:#FFFFFF!important;
+  -webkit-text-stroke:.8px rgba(255,183,28,.92)!important;
+  text-shadow:
+    0 1px 2px rgba(255,154,0,.46),
+    1px 0 0 rgba(255,191,34,.88),
+    -1px 0 0 rgba(255,191,34,.88),
+    0 -1px 0 rgba(255,214,74,.78)!important;
+}
+.water-cup .water{
+  background:linear-gradient(180deg,#FFD94F 0%,#FFBF2E 54%,#FF9E1A 100%)!important;
+}
+.water-cup .water::before{
+  background:rgba(255,213,72,.38)!important;
+}
+</style>
+
+
+<style id="weeklyV231SoftProgressText">
+/* v231: soften yellow outline only */
+.water-cup span{
+  -webkit-text-stroke:.24px rgba(255,196,54,.46)!important;
+  text-shadow:
+    0 1px 1.2px rgba(180,120,0,.22),
+    0 0 2px rgba(255,211,72,.32)!important;
+}
+</style>
+
+</head>
+<body>
+<main class="plan-app">
+  <div class="top-row"><a class="back" href="dashboard.html" aria-label="Back">‹</a><span class="chip">WEEKLY PLAN</span></div>
+  <section class="plan-progress-card" aria-label="weekly progress">
+    <div class="progress-msg" id="progressMsg">Great job — 0% progress complete.</div>
+    <div class="water-cup"><div class="water" id="waterFill"></div><span id="progressNum">0%</span></div>
+  </section>
+  <div class="week-meta-row"><span class="week-month" id="weekMonthLabel">MAY</span></div>
+  <div class="week-switcher" aria-label="Choose a day">
+    <button class="week-nav-btn" id="prevWeekBtn" type="button" aria-label="Previous week">‹</button>
+    <div class="week-strip" id="weekStrip" aria-label="Choose a day"></div>
+    <button class="week-nav-btn" id="nextWeekBtn" type="button" aria-label="Next week">›</button>
+  </div>
+  <section class="task-card" id="taskCard">
+    <div class="task-head"><div><h3 id="dayTitle">Today</h3><span id="dayMeta">2 small actions</span></div><button class="add-btn" id="addActivityBtn" type="button" aria-label="Add activity">+</button></div>
+    <div class="task-list" id="taskList"></div>
+  </section>
+  <div id="completeHost"></div>
+</main>
+<script src="assets/mobile-app-nav.js" data-active="plan"></script>
+<script>
+(function(){
+  const DOW=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const DONE_KEY='mha.weeklyPlan.mobile.done.v215';
+  const ADDED_PREFIX='mha.weeklyPlan.mobile.added.';
+  const START_KEY='mha.weeklyPlan.mobile.start.v215';
+  const TODAY=new Date(); TODAY.setHours(0,0,0,0);
+  let selectedDate=new Date(TODAY);
+  let weekOffset=0;
+
+  function readJSON(keys){ for(const k of keys){ try{const raw=localStorage.getItem(k)||sessionStorage.getItem(k); if(raw){const o=JSON.parse(raw); if(o) return o;}}catch(e){} } return {}; }
+  function getName(){ const s=readJSON(['mha.session','mha.userProfile','mha.demoProfile']); let n=s.name||s.fullName||s.displayName||s.username||''; if(!n&&s.email)n=String(s.email).split('@')[0]; return n?String(n).split(' ')[0]:'Your'; }
+  function q1(){ const r=readJSON(['mha.q1Answers','mha.lbpRiskToolState']); return r.answers||r; }
+  function q2(){ return readJSON(['mha.personalisedFollowup','mha.q2Answers']); }
+  function riskLevel(){ try{const r=JSON.parse(localStorage.getItem('mha.riskResult')||sessionStorage.getItem('mha.riskResult')||'{}'); if(r.level)return String(r.level).toLowerCase();}catch(e){} return String(localStorage.getItem('mha.riskLevel')||sessionStorage.getItem('mha.riskLevel')||'medium').toLowerCase(); }
+  function flaggedText(){ const parts=[]; ['mha.flaggedFactors','mha.riskFactors','mha.factorLabels','mha.riskResult','mha.q1Answers','mha.q2Answers'].forEach(k=>{try{const v=localStorage.getItem(k)||sessionStorage.getItem(k); if(v) parts.push(v);}catch(e){}}); return parts.join(' ').toLowerCase(); }
+  function localDate(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function startOfWeek(d){ const x=new Date(d); x.setHours(0,0,0,0); x.setDate(x.getDate()-((x.getDay()+6)%7)); return x; }
+  function addDays(d,n){ const x=new Date(d); x.setDate(x.getDate()+n); return x; }
+  function sameDay(a,b){return a&&b&&a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();}
+  function ensurePlanStart(){ let s=localStorage.getItem(START_KEY); if(!s){s=localDate(startOfWeek(TODAY)); localStorage.setItem(START_KEY,s);} return new Date(s+'T00:00:00'); }
+  function weekIndexFor(date){ return Math.max(0,Math.floor((startOfWeek(date)-ensurePlanStart())/604800000)); }
+
+  function movementFromPreference(){
+    const a=q2(); const prefs=Array.isArray(a.g2)?a.g2.filter(x=>x&&x!=='none'):[];
+    const map={walking:[{t:'Fresh-air walk',m:'A comfortable walk that fits your day'},{t:'After-meal stroll',m:'5–10 minutes after one meal'}],swimming:[{t:'Easy swim',m:'Gentle laps or water walking'},{t:'Pool recovery',m:'Keep it light and smooth'}],yoga:[{t:'Gentle yoga flow',m:'Slow stretching and breathing'},{t:'Calm mobility',m:'A simple hip and back sequence'}],strength:[{t:'Light strength',m:'Two easy sets of hip bridges or squats'},{t:'Core confidence',m:'Short, comfortable core activation'}],cycling:[{t:'Easy cycle',m:'Short smooth ride at a relaxed pace'},{t:'Bike reset',m:'10–15 minutes, low resistance'}],team:[{t:'Social movement',m:'Light team play or a short skills session'},{t:'Fun movement break',m:'Move, laugh, and keep it easy'}],other:[{t:'Your movement choice',m:'Do the activity you typed in or prefer today'}]};
+    if(!prefs.length) return [{t:'Comfortable walk',m:'10–20 minutes at an easy pace'},{t:'Gentle back reset',m:'Tiny moves, big relief'}];
+    const out=[]; prefs.forEach(p=>(map[p]||[]).forEach(x=>out.push(x))); return out.length?out:map.walking;
+  }
+  function clusters(){
+    const a=q1(), b=q2(), t=flaggedText(); const out=[]; const add=k=>{if(k&&!out.includes(k))out.push(k);};
+    const bmiScore=a.bmi&&typeof a.bmi.score==='number'?a.bmi.score:0;
+    if(a.q6===1||a.q6==='1'||b.q6||b.g2||b.g1||b.q7||b.q4||b.q12s||b.q9w||b.q11) add('move');
+    if(a.q12===1||a.q12==='1'||b.q7||(Array.isArray(b.q4)&&b.q4.includes('sitting'))||b.q4==='sitting'||bmiScore>0) add('move');
+    if(Array.isArray(a.q13)&&a.q13.length || [2,3,4,5,'2','3','4','5'].includes(a.q11) || b.q9w || (Array.isArray(b.q4)&&b.q4.includes('lifting'))) add('work');
+    if(a.q9===1||a.q9==='1'||a.q10===2||a.q10==='2'||b.q11||['poor','verypoor','fair'].includes(b.g1)|| (Array.isArray(b.q4)&&b.q4.includes('stress'))) add('wind');
+    if(a.q5===1||a.q5==='1'||b.q12s) add('smoking');
+    if(!Object.keys(a).length){ if(/activity|exercise|movement|bmi|weight|sitting|sedentary/.test(t)) add('move'); if(/work|manual|lifting|posture|occupation/.test(t)) add('work'); if(/mental|anxiety|stress|sleep|mood/.test(t)) add('wind'); if(/smok|tobacco|quit/.test(t)) add('smoking'); }
+    return out.length?out:['move'];
+  }
+  function bank(){
+    const b=q2();
+    const move=[...movementFromPreference(),{t:'Song break',m:'Stand and move until one song ends'},{t:'Kettle moves',m:'Stretch while the kettle boils'},{t:'Sit-stand swap',m:'Change position before sitting feels stiff'}];
+    const work={title:'Cluster B · Work safer',items:[{t:'Split the load',m:'Two trips instead of one heavy lift'},{t:'Pre-shift warm-up',m:'90 seconds before starting'},{t:'Close before lift',m:'Get close to the load before lifting'},{t:'Post-shift stretch',m:'Two calm stretches before leaving work'}]};
+    if(b.q9w==='lifting') work.items.unshift({t:'Hip hinge practice',m:'Lift with hips, not your back'});
+    if(b.q9w==='posture') work.items.unshift({t:'Posture swap',m:'Change position before discomfort builds'});
+    const wind={title:'Cluster C · Wind-down',items:[{t:'Wind-down',m:'No screens 30 minutes before bed'},{t:'Breathing reset',m:'Five slow breaths, shoulders relaxed'},{t:'Daily check-in',m:'One emoji, one word about today'},{t:'Low-energy stretch',m:'A lying-down stretch for tough days'}]};
+    if(b.g1==='poor'||b.g1==='verypoor') wind.items.unshift({t:'Sleep routine',m:'Same bedtime window tonight'});
+    const smoking={title:'Cluster D · Supportive habits',items:[{t:'Craving reset',m:'gum, water, or a short walk'},{t:'Hands-busy pause',m:'Hold a drink, leaf, pen, or stress ball'},{t:'Walk-first reset',m:'Take a short walk before the next automatic habit'},{t:'Support option',m:'Save Quitline or GP support for later'}]};
+    return {move:{title:'Cluster A · Move & sit less',items:move},work,wind,smoking};
+  }
+  function restDays(){ const lvl=riskLevel(); return lvl==='low' ? [3,6] : [3]; }
+  function dayBase(date){
+    const wi=weekIndexFor(date); const weekday=(date.getDay()+6)%7; const rest=restDays().includes(weekday); const keys=clusters(); const b=bank();
+    if(rest) return {rest:true, activities:[]};
+    const first=keys[(weekday+wi)%keys.length]; const second=keys[(weekday+wi+1)%keys.length] || first;
+    const pick=(k,seed)=>{const arr=(b[k]&&b[k].items)||b.move.items; return Object.assign({cluster:k}, arr[seed%arr.length]);};
+    const acts=[pick(first,weekday+wi), pick(second,weekday+wi+2)];
+    if(riskLevel()==='high' && !keys.includes('wind')) acts.push(pick('wind',weekday+wi+3));
+    return {rest:false, activities:acts};
+  }
+  function addedKey(date){return ADDED_PREFIX+localDate(date);} function getAdded(date){try{return JSON.parse(localStorage.getItem(addedKey(date))||'[]')}catch(e){return []}} function setAdded(date,arr){localStorage.setItem(addedKey(date),JSON.stringify(arr));}
+  function activitiesFor(date){const base=dayBase(date).activities.map((a,i)=>Object.assign({id:'b'+i,added:false},a)); const added=getAdded(date).map((a,i)=>Object.assign({id:'x'+i,added:true},a)); return base.concat(added);}
+  function shortDesc(s){s=String(s||'').trim(); if(!s)return ''; const words=s.split(/\s+/).filter(Boolean); return words.length<=8?s:'';}
+  function getDone(){try{return JSON.parse(localStorage.getItem(DONE_KEY)||'{}')}catch(e){return {}}} function setDone(o){localStorage.setItem(DONE_KEY,JSON.stringify(o));}
+  function dayDone(date){const all=activitiesFor(date); const done=getDone(); const id=localDate(date); let n=0; all.forEach(a=>{if(done[id+'-'+a.id])n++;}); return {total:all.length,done:n,pct:all.length?Math.round(n/all.length*100):0,rest:dayBase(date).rest};}
+  function visibleDates(){const s=addDays(startOfWeek(TODAY),weekOffset*7); return DOW.map((_,i)=>addDays(s,i));}
+  function ensureSelectedVisible(){const vis=visibleDates(); if(!vis.some(d=>sameDay(d,selectedDate))) selectedDate=new Date(vis[0]);}
+  function renderDays(){ const strip=document.getElementById('weekStrip'); const vis=visibleDates(); strip.innerHTML=vis.map((d,i)=>{const c=dayDone(d); const dot=c.total?('<span class="day-dot '+(c.pct===100?'done':c.pct>0?'partial':'')+'"></span>'):''; return `<button class="day-pill ${sameDay(d,selectedDate)?'active':''} ${sameDay(d,TODAY)?'today':''} ${c.rest?'rest':''}" data-date="${localDate(d)}"><span class="dow">${DOW[i]}</span><span class="num">${d.getDate()}</span>${dot}</button>`;}).join(''); const first=vis[0], last=vis[6]; const fmt=d=>d.toLocaleString('en-AU',{month:'short'}).toUpperCase(); document.getElementById('weekMonthLabel').textContent=first.getMonth()===last.getMonth()?fmt(first):fmt(first)+' / '+fmt(last); strip.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{selectedDate=new Date(btn.dataset.date+'T00:00:00'); render();}); }
+  function renderClusters(){/* cluster chips removed from mobile weekly plan */}
+  function renderTasks(){
+    const list=document.getElementById('taskList'), host=document.getElementById('completeHost');
+    host.innerHTML='';
+    const done=getDone();
+    const iso=localDate(selectedDate);
+    const weekday=(selectedDate.getDay()+6)%7;
+    const isToday=sameDay(selectedDate,TODAY);
+    const base=dayBase(selectedDate);
+    const all=activitiesFor(selectedDate);
+    document.getElementById('dayTitle').textContent=(isToday?'Today':'Day '+(weekday+1))+' · '+DOW[weekday];
+    document.getElementById('dayMeta').textContent=base.rest && !all.length?'Rest day':(all.length+' action'+(all.length===1?'':'s'));
+    if(base.rest&&!all.length){
+      list.innerHTML='<div class="rest-card"><div class="ico">🌿</div><div class="t">Rest day</div><p class="m">Take it easy and let your body recover. You can still add a light activity if you want.</p></div>';
+    } else {
+      list.innerHTML=all.map(a=>`<div class="task ${done[iso+'-'+a.id]?'done':''}" data-id="${a.id}" role="button" tabindex="0"><button class="check" type="button" aria-label="Mark activity complete">✓</button><div><strong>${a.t}${a.added?'<span class="added-tag">added</span>':''}</strong><small>${shortDesc(a.m)}</small></div>${a.added?'<button class="remove-x" type="button" aria-label="Remove activity">×</button>':'<span></span>'}</div>`).join('');
+      list.querySelectorAll('.task').forEach(row=>{
+        const activity=all.find(a=>a.id===row.dataset.id);
+        const toggleDone=()=>{const map=getDone(); map[iso+'-'+row.dataset.id]=!map[iso+'-'+row.dataset.id]; setDone(map); render();};
+        row.querySelector('.check')?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggleDone();});
+        row.addEventListener('click',e=>{if(e.target.closest('.check')||e.target.classList.contains('remove-x'))return; openGuide(activity);});
+        row.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault(); openGuide(activity);}});
+        const rx=row.querySelector('.remove-x');
+        if(rx) rx.onclick=e=>{e.stopPropagation(); const idx=parseInt(row.dataset.id.slice(1),10); const arr=getAdded(selectedDate); arr.splice(idx,1); setAdded(selectedDate,arr); render();};
+      });
+      const c=dayDone(selectedDate);
+      list.insertAdjacentHTML('beforeend',`<div class="day-progress"><div class="track"><div class="fill" style="width:${c.pct}%"></div></div><div class="lbl">${c.done}/${c.total}</div></div>`);
+      if(c.total&&c.done===c.total&&selectedDate<=TODAY) host.innerHTML='<div class="complete-card">Today’s plan is complete — fantastic work! 🎉</div>';
+    }
+    try{const todayActs=activitiesFor(TODAY); if(todayActs[0]) localStorage.setItem('mha.weeklyPlan.mobile.todayTask', JSON.stringify(todayActs[0])); localStorage.setItem('mha.weeklyPlan.mobile.currentTasks', JSON.stringify(activitiesFor(selectedDate)));}catch(e){}
+  }
+  function syncProgress(){
+    const vis=visibleDates(); let total=0,doneN=0;
+    vis.forEach(d=>{const c=dayDone(d); total+=c.total; doneN+=c.done;});
+    const pct=total?Math.round(doneN/total*100):0;
+    document.getElementById('progressNum').textContent=pct+'%';
+    document.getElementById('waterFill').style.height=pct+'%';
+    const msg=document.getElementById('progressMsg');
+    if(msg){ const name=getName(); msg.textContent=(name&&name!=='Your')?`Great job, ${name} — ${pct}% progress complete.`:`Great job — ${pct}% progress complete.`; }
+    try{localStorage.setItem('mha.weeklyPlan.mobile.progressPct', String(pct));localStorage.setItem('mha.weeklyPlan.mobile.progress', JSON.stringify({pct:pct,done:doneN,total:total,updatedAt:Date.now()}));}catch(e){}
+  }
+  function escHTML(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+  function openGuide(activity){
+    const text=(String(activity.t||'')+' '+String(activity.m||'')).toLowerCase();
+    const isVideo=/stretch|yoga|hip|core|strength|squat|bridge|walk|mobility|lift|posture|hinge|cycle|swim|movement|warm-up/.test(text);
+    const isMusic=/breath|wind|sleep|mood|check|craving|hands|reset|song|calm|energy|pause/.test(text);
+    const type=isVideo?'Video guide':(isMusic?'Music reset':'Gentle cue');
+    const line=isVideo?'A short guided demo would fit this activity. Keep it gentle and stop if pain feels sharp.':(isMusic?'Use a calm 60-second reset: breathe slowly, relax your shoulders, and let the koala keep watch.':'Keep this one simple: choose the smallest version that feels easy today.');
+    const action=isVideo?'Open gentle tutorial idea':(isMusic?'Start calm reset':'Got it');
+    const media=isVideo
+      ? '<div class="guide-media"><div class="video-thumb"><span class="play-badge" aria-hidden="true"></span></div></div>'
+      : '<div class="guide-media"><img src="assets/music-reset-cover.png" alt="Calm music cover" /><button class="heart-btn" type="button" aria-label="Like this reset">♡</button></div>';
+    const extra=isMusic?'<span class="duration-pill">⏱ 12:29</span>':'';
+    const bg=document.createElement('div'); bg.className='modal-bg guide-bg';
+    bg.innerHTML=`<div class="modal guide-modal" role="dialog" aria-label="Activity support"><div class="modal-head"><h3>${escHTML(activity.t)}</h3><button class="modal-close" type="button" aria-label="Close">×</button></div><div class="guide-card media-guide">${media}<div class="guide-copy"><div class="guide-copy-top"><span class="guide-type">${type}</span>${extra}</div><h4>${escHTML(activity.t)}</h4><p>${line}</p><button class="guide-action" type="button">${action}</button></div></div></div>`;
+    document.body.appendChild(bg);
+    bg.onclick=e=>{if(e.target===bg)bg.remove();};
+    bg.querySelector('.modal-close').onclick=()=>bg.remove();
+    const heart=bg.querySelector('.heart-btn');
+    if(heart) heart.onclick=e=>{e.stopPropagation(); heart.classList.toggle('liked'); heart.textContent=heart.classList.contains('liked')?'♥':'♡';};
+    bg.querySelector('.guide-action').onclick=()=>bg.remove();
+  }
+  function openPicker(){
+    const bg=document.createElement('div'); bg.className='modal-bg';
+    bg.innerHTML='<div class="modal" role="dialog" aria-label="Add an activity"><div class="modal-head"><h3>Add an activity</h3><button class="modal-close" type="button" aria-label="Close">×</button></div><div class="modal-body" id="pickBody"></div><button class="modal-save" type="button" id="savePick">Save activities</button></div>';
+    document.body.appendChild(bg);
+    let staged=getAdded(selectedDate).slice();
+    const keyFor=(x,k)=>`${k||x.cluster||''}::${x.t}`;
+    function isSelected(a,k){return staged.some(x=>keyFor(x)===keyFor(a,k));}
+    function draw(){
+      const body=bg.querySelector('#pickBody'); body.innerHTML='';
+      const b=bank();
+      clusters().forEach(k=>{
+        const bankItem=b[k]; if(!bankItem)return;
+        const group=document.createElement('div'); group.className='pick-group';
+        group.innerHTML=`<div class="pick-title">${bankItem.title}</div>`;
+        bankItem.items.forEach(a=>{
+          const selected=isSelected(a,k);
+          const btn=document.createElement('button'); btn.type='button'; btn.className='pick-row'+(selected?' selected':'');
+          btn.innerHTML=`<i></i><div><b>${a.t}</b>${shortDesc(a.m)?`<span>${shortDesc(a.m)}</span>`:''}</div>`;
+          btn.onclick=()=>{ if(isSelected(a,k)){ staged=staged.filter(x=>keyFor(x)!==keyFor(a,k)); } else { staged.push({t:a.t,m:a.m,cluster:k}); } draw(); };
+          group.appendChild(btn);
+        });
+        body.appendChild(group);
+      });
+    }
+    bg.onclick=e=>{if(e.target===bg)bg.remove();};
+    bg.querySelector('.modal-close').onclick=()=>bg.remove();
+    bg.querySelector('#savePick').onclick=()=>{setAdded(selectedDate,staged); bg.remove(); render();};
+    draw();
+  }
+  function render(){ensureSelectedVisible();renderDays();renderClusters();renderTasks();syncProgress();}
+  document.getElementById('prevWeekBtn').onclick=()=>{weekOffset--;render();}; document.getElementById('nextWeekBtn').onclick=()=>{weekOffset++;render();}; document.getElementById('addActivityBtn').onclick=openPicker;
+  render();
+})();
+</script>
+
+<style id="weeklyV235ProgressBorderTune">
+/* v235: progress container border lighter, but still visible */
+.water-cup{
+  border:2px solid #D6DAE2 !important;
+}
+</style>
+
+</body>
+</html>

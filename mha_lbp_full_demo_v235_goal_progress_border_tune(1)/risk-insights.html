@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Risk Insights | SmartBack</title>
+<link rel="stylesheet" href="assets/mha.css" />
+<script src="assets/mha-user-scope.js"></script>
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#EEF1F0" />
+<style>
+  :root{--ink:#10154F;--muted:#5F6776;--soft:#F3F6E7;--line:rgba(20,25,80,.07);--shadow:0 16px 34px rgba(20,25,80,.06);--green:#5F794F;--cream:#FFF3D7;}
+  html,body{margin:0;min-height:100%;background:#EEF1F0!important;color:var(--ink);font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,-apple-system,sans-serif!important;overflow-x:hidden;}
+  #mha-header,#mha-footer,footer.site,.top,.nav,.page-hero{display:none!important;}
+  body{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:10px;box-sizing:border-box;}
+  .ins-app{width:min(430px,calc(100vw - 20px));min-height:calc(100dvh - 20px);max-height:calc(100dvh - 20px);border-radius:30px;background:transparent url("assets/mobile-bg.png") top center / cover no-repeat;box-sizing:border-box;padding:30px 18px 108px;position:relative;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;}
+  .ins-app::-webkit-scrollbar{display:none;}
+  .top-row{display:flex;align-items:center;justify-content:space-between;margin:0 6px 12px;}
+  .back{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.58);display:grid;place-items:center;color:var(--ink);font-size:28px;text-decoration:none;border:1px solid rgba(20,25,80,.04)}
+  .mini-chip{border-radius:999px;background:rgba(255,255,255,.58);color:#7F8796;padding:8px 12px;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.04em;}
+
+  /* Directly reused result-card pattern from risk-result */
+  .result-head{position:relative;overflow:hidden;isolation:isolate;min-height:124px;padding:20px 20px;margin:0 6px 14px;border-radius:24px;text-align:left;color:white;box-shadow:var(--shadow);box-sizing:border-box;}
+  .result-head.low{background:linear-gradient(135deg,#1F8A5B 0%,#126A41 100%);}
+  .result-head.medium{background:linear-gradient(135deg,#F5C453 0%,#B88712 100%);color:#1F2235;}
+  .result-head.high{background:linear-gradient(135deg,#D6263A 0%,#8E1925 100%);}
+  .result-head::before{content:"";position:absolute;width:300px;height:225px;right:-26px;bottom:-22px;background:url("assets/result-risk-level-koala.png") center bottom / contain no-repeat;opacity:.98;z-index:1;pointer-events:none;}
+  .result-head .level-pill{position:relative;z-index:5;display:inline-block;padding:6px 14px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);margin-bottom:10px;}
+  .result-head.medium .level-pill{background:rgba(31,34,53,.12);border-color:rgba(31,34,53,.3);}
+  .result-head h2{position:relative;z-index:5;font-size:34px;line-height:1;font-weight:800;letter-spacing:-.015em;margin:0 0 8px;}
+  .result-head p{position:relative;z-index:5;max-width:190px;font-size:13px;line-height:1.3;margin:0;opacity:.95;font-family:Calibri,"Segoe UI",Arial,sans-serif;}
+
+  .support-note{margin:0 6px 12px;border-radius:18px;background:var(--cream);border:1px solid rgba(201,164,93,.24);box-shadow:0 10px 18px rgba(20,25,80,.05);overflow:hidden;}
+  .support-toggle{width:100%;border:0;background:transparent;display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:8px;align-items:center;min-height:48px;padding:11px 12px;cursor:pointer;text-align:left;color:#7A5A19;font-family:inherit;}
+  .support-toggle strong{font-size:12px;line-height:1.18;font-weight:700;letter-spacing:0;}
+  .support-toggle span:last-child{font-size:11px;color:#9B7A37;}
+  .support-body{display:none;padding:0 12px 12px;color:#6A5B3E;font:11.6px/1.32 Calibri,"Segoe UI",Arial,sans-serif;}
+  .support-note.open .support-body{display:block;}
+  .support-links{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+  .support-links a,.support-links span{font-size:10.5px;line-height:1.1;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,.62);color:#7A5A19;text-decoration:none;border:1px solid rgba(201,164,93,.14);}
+
+  .section-copy{margin:14px 8px 10px;}
+  .section-copy h2{margin:0 0 6px;color:var(--ink);font-size:16px;line-height:1.12;font-weight:680;}
+  .section-copy p{margin:0;color:var(--muted);font:12px/1.28 Calibri,"Segoe UI",Arial,sans-serif;}
+  .accordion{display:grid;gap:10px;margin:0 6px 12px;}
+  .item{border-radius:20px;background:rgba(255,255,255,.56);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;}
+  .item-btn{width:100%;min-height:56px;border:0;background:transparent;display:grid;grid-template-columns:30px minmax(0,1fr) 18px;gap:10px;align-items:center;padding:10px 12px;cursor:pointer;text-align:left;color:var(--ink);font-family:inherit;}
+  .icon{width:28px;height:28px;border-radius:10px;background:#F3F5F8;color:#6A7381;display:grid;place-items:center;}
+  .icon svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .item.smoking .icon{background:#F7EFE6;color:#8A7767;}
+  .title{display:block;color:var(--ink);font-size:13.4px;line-height:1.15;font-weight:680;}
+  .sub{display:block;margin-top:2px;color:var(--muted);font:11.6px/1.24 Calibri,"Segoe UI",Arial,sans-serif;}
+  .arrow{font-size:12px;color:#7C8596;}
+  .panel{display:none;padding:0 13px 13px 52px;}
+  .item.open .panel{display:block;}
+  .block{margin-bottom:8px;}
+  .block b{display:block;font-size:12px;font-weight:700;color:#24305A;margin-bottom:2px;}
+  .block p,.block li{margin:0;color:var(--muted);font:11.8px/1.32 Calibri,"Segoe UI",Arial,sans-serif;}
+  .block ul{margin:0;padding-left:16px;}
+  .smoke-links{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+  .smoke-links a{font-size:10.5px;line-height:1.1;padding:6px 8px;border-radius:999px;background:#F7EFE6;color:#7A5A19;text-decoration:none;border:1px solid rgba(201,164,93,.18);}
+  .empty{margin:0 6px;border-radius:20px;background:rgba(255,255,255,.56);border:1px solid var(--line);padding:16px;color:var(--muted);font:13px/1.35 Calibri,"Segoe UI",Arial,sans-serif;box-shadow:var(--shadow);}
+  @media(max-width:430px){body{padding:0;align-items:stretch}.ins-app{width:100%;max-width:none;min-height:100dvh;max-height:none;border-radius:0;padding-top:26px}.result-head h2{font-size:32px}.result-head::before{width:280px;height:210px;right:-36px}.title{font-size:13px}}
+</style>
+
+<style id="riskInsightsV181Refine">
+/* v181: keep risk result card look, beige mental-health note, moon sleep icon */
+.result-head{margin-bottom:14px!important;}
+.support-note{background:#FFF3D7!important;border:1px solid rgba(201,164,93,.24)!important;}
+.support-toggle strong{color:#7A5A19!important;}
+.support-body{color:#6A5B3E!important;}
+</style>
+<script id="riskInsightsV181RefineScript">
+(function(){
+  const SLEEP_MOON='<svg viewBox="0 0 24 24"><path d="M15.5 5.5a6.5 6.5 0 1 0 3 12.2 7 7 0 1 1-3-12.2Z"/><path d="M8 6.5h.01"/><path d="M11 5h.01"/></svg>';
+  function apply(){
+    try{
+      const title=document.getElementById('riskLevelTitle');
+      const sub=document.getElementById('riskLevelSub');
+      const card=document.getElementById('riskCard');
+      const lvl=(String(localStorage.getItem('mha.riskLevel')||sessionStorage.getItem('mha.riskLevel')||'medium')).toLowerCase();
+      if(card){card.className='result-head '+(lvl==='low'?'low':lvl==='high'?'high':'medium');}
+      if(title){title.textContent=(lvl==='low'?'Low':lvl==='high'?'High':'Medium');}
+      if(sub){sub.textContent=(lvl==='low')?'Keep protecting your back with simple daily habits.':'Small changes today can lead to big improvements.';}
+    }catch(e){}
+    document.querySelectorAll('.item').forEach(item=>{
+      const ttl=item.querySelector('.title');
+      const icon=item.querySelector('.icon');
+      if(ttl && /sleep quality/i.test(ttl.textContent) && icon){icon.innerHTML=SLEEP_MOON;}
+    });
+    const mh=document.getElementById('mhSupport');
+    if(mh){mh.classList.remove('open'); const arr=mh.querySelector('.support-toggle span:last-child'); if(arr) arr.textContent='▼';}
+  }
+  document.addEventListener('DOMContentLoaded', apply);
+  setTimeout(apply,120);
+})();
+</script>
+
+<style id="riskInsightsV183ReuseRiskCard">
+/* v183: directly reuse risk-result card styling pattern */
+body.risk-result-page-v96.risk-insights-page-v183 .result-head{
+  position:relative !important;
+  padding:28px 24px !important;
+  border-radius:18px !important;
+  background:rgba(255,255,255,.72) !important;
+  border:1px solid rgba(215,222,215,.9) !important;
+  box-shadow:0 12px 26px -24px rgba(28,34,42,.35) !important;
+  color:#121950 !important;
+  text-align:left !important;
+  min-height:170px !important;
+  margin:0 6px 18px !important;
+  overflow:hidden !important;
+  isolation:isolate !important;
+}
+body.risk-result-page-v96.risk-insights-page-v183 .result-head .level-pill{
+  position:relative !important;
+  z-index:5 !important;
+  background:transparent !important;
+  border:0 !important;
+  padding:0 !important;
+  margin:0 0 16px !important;
+  font-family:"Nunito","Avenir Next Rounded","Avenir Next",ui-rounded,system-ui,sans-serif !important;
+  font-size:17px !important;
+  line-height:1 !important;
+  letter-spacing:.02em !important;
+  text-transform:none !important;
+}
+body.risk-result-page-v96.risk-insights-page-v183 .result-head h2{
+  position:relative !important;
+  z-index:5 !important;
+  font-size:44px !important;
+  line-height:1 !important;
+  margin:0 0 18px !important;
+  font-weight:780 !important;
+  letter-spacing:-0.015em !important;
+}
+body.risk-result-page-v96.risk-insights-page-v183 .result-head p{
+  position:relative !important;
+  z-index:5 !important;
+  max-width:180px !important;
+  color:#536071 !important;
+  font-family:Calibri,"Segoe UI",Arial,sans-serif !important;
+  font-size:16px !important;
+  line-height:1.35 !important;
+  opacity:1 !important;
+  margin:0 !important;
+}
+body.risk-result-page-v96.risk-insights-page-v183 .result-head.low h2,
+body.risk-result-page-v96.risk-insights-page-v183 .result-head.low .level-pill{color:#6F8449 !important;}
+body.risk-result-page-v96.risk-insights-page-v183 .result-head.medium h2,
+body.risk-result-page-v96.risk-insights-page-v183 .result-head.medium .level-pill{color:#4F6F3E !important;}
+body.risk-result-page-v96.risk-insights-page-v183 .result-head.high h2,
+body.risk-result-page-v96.risk-insights-page-v183 .result-head.high .level-pill{color:#264B31 !important;}
+body.risk-result-page-v96.risk-insights-page-v183 .result-head.low p,
+body.risk-result-page-v96.risk-insights-page-v183 .result-head.medium p,
+body.risk-result-page-v96.risk-insights-page-v183 .result-head.high p{color:#4F5F55 !important;}
+body.risk-result-page-v96.risk-insights-page-v183 .result-head::before{
+  content:"" !important;
+  display:block !important;
+  position:absolute !important;
+  width:300px !important;
+  height:225px !important;
+  right:-26px !important;
+  bottom:-22px !important;
+  top:auto !important;
+  background:url("assets/result-risk-level-koala.png") center bottom / contain no-repeat !important;
+  opacity:.98 !important;
+  z-index:1 !important;
+  border-radius:0 !important;
+  mask:none !important;
+  -webkit-mask:none !important;
+  pointer-events:none !important;
+  transform-origin:50% 92% !important;
+  animation:riskHeroMoveV183 3s ease-in-out infinite !important;
+}
+body.risk-result-page-v96.risk-insights-page-v183 .result-head::after{
+  content:none !important;
+  display:none !important;
+}
+@keyframes riskHeroMoveV183{
+  0%,100%{ transform:translateY(0) rotate(-1deg); }
+  50%{ transform:translateY(-5px) rotate(1deg); }
+}
+body.risk-result-page-v96.risk-insights-page-v183 .support-note{
+  background:#FFF3D7 !important;
+  border:1px solid rgba(201,164,93,.24) !important;
+}
+body.risk-result-page-v96.risk-insights-page-v183 .support-toggle strong,
+body.risk-result-page-v96.risk-insights-page-v183 .support-body{color:#6A5B3E !important;}
+@media(max-width:430px){
+  body.risk-result-page-v96.risk-insights-page-v183 .result-head{min-height:142px !important;margin-bottom:14px !important;}
+  body.risk-result-page-v96.risk-insights-page-v183 .result-head .level-pill{font-size:15px !important;margin-bottom:12px !important;}
+  body.risk-result-page-v96.risk-insights-page-v183 .result-head h2{font-size:36px !important;margin-bottom:12px !important;}
+  body.risk-result-page-v96.risk-insights-page-v183 .result-head p{font-size:14px !important;max-width:190px !important;}
+  body.risk-result-page-v96.risk-insights-page-v183 .result-head::before{width:280px !important;height:210px !important;right:-34px !important;bottom:-20px !important;}
+}
+</style>
+<script id="riskInsightsV183SyncCardScript">
+(function(){
+  function syncResultStyle(){
+    const oldCard=document.getElementById('riskCard');
+    if(oldCard && !document.getElementById('resultHead')) oldCard.id='resultHead';
+    const title=document.getElementById('riskLevelTitle');
+    const sub=document.getElementById('riskLevelSub');
+    if(title && !document.getElementById('lvlTitle')) title.id='lvlTitle';
+    if(sub && !document.getElementById('lvlSub')) sub.id='lvlSub';
+  }
+  document.addEventListener('DOMContentLoaded', syncResultStyle);
+})();
+</script>
+
+
+<style id="riskInsightsV187BoldSupportLinks">
+.support-links a,.support-links span,.smoke-links a{
+  font-weight:800!important;
+}
+</style>
+</head>
+<body class="risk-result-page-v96 risk-insights-page-v183">
+<main class="ins-app">
+  <div class="top-row"><a class="back" href="dashboard.html" aria-label="Back">‹</a><span class="mini-chip">INSIGHTS</span></div>
+  <section class="result-head medium" id="resultHead">
+    <span class="level-pill" id="lvlPill">Your Risk Level</span>
+    <h2 id="lvlTitle">Medium</h2>
+    <p id="lvlSub">Small changes today can lead to big improvements.</p>
+  </section>
+
+  <div id="supportArea"></div>
+
+  <section class="section-copy">
+    <h2>What these factors mean</h2>
+    <p>Tap a factor to see what it means, why it matters, and one small action to try.</p>
+  </section>
+
+  <section class="accordion" id="factorList"></section>
+</main>
+<script src="assets/mobile-app-nav.js" data-active="insights"></script>
+<script>
+(function(){
+  const SVG={
+    sitting:'<svg viewBox="0 0 24 24"><path d="M7 7.5h10"/><path d="M7 11.5h10"/><path d="M8 17h8"/><path d="M10 6v9"/><path d="M14 6v9"/><path d="M9 19.5h6"/></svg>',
+    bmi:'<svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M8 8l4-4 4 4"/><path d="M6 18h12"/><path d="M9 21h6"/></svg>',
+    smoking:'<svg viewBox="0 0 24 24"><path d="M5 15h8.5"/><path d="M13.5 15h3"/><path d="M16.5 15H19"/><path d="M8 11.5c.7-.6.7-1.3 0-2 .8.1 1.5-.3 1.7-1.2.7.7 1.4 1.4.6 2.8"/></svg>',
+    activity:'<svg viewBox="0 0 24 24"><path d="M5 15l4-5 3 3 3-6 4 8"/><path d="M3 19h18"/></svg>',
+    mental:'<svg viewBox="0 0 24 24"><path d="M12 20.2s-7.1-4.27-7.1-10.07A4.08 4.08 0 0 1 12 7.29a4.08 4.08 0 0 1 7.1 2.84c0 5.8-7.1 10.07-7.1 10.07Z"/></svg>',
+    sleep:'<svg viewBox="0 0 24 24"><path d="M15.5 5.5a6.5 6.5 0 1 0 3 12.2 7 7 0 1 1-3-12.2Z"/><path d="M8 6.5h.01"/><path d="M11 5h.01"/></svg>',
+    history:'<svg viewBox="0 0 24 24"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="7"/><path d="M5 5v3H2"/></svg>',
+    age:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 9v4l2.5 1.5"/></svg>',
+    gender:'<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="4.5"/><path d="M13.5 6.5 18 2"/><path d="M14.8 2H18v3.2"/></svg>',
+    work:'<svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="11" rx="2"/><path d="M9 7V5.8A1.8 1.8 0 0 1 10.8 4h2.4A1.8 1.8 0 0 1 15 5.8V7"/></svg>'
+  };
+  const COPY={
+    longSitting:{icon:'sitting',title:'Long sitting',sub:'Long still periods can stiffen your back.',mean:'Long sitting keeps your back in one position for too long.',why:'Short movement breaks reduce stiffness and help your back feel more confident.',actions:['Stand, walk or stretch for 1–3 minutes every 30–45 minutes.','Change position often instead of chasing perfect posture.']},
+    bmi:{icon:'bmi',title:'High BMI',sub:'Weight can add load to the back.',mean:'BMI is broad, but extra load can affect daily movement.',why:'A sustainable habit is more useful than a strict short-term diet.',actions:['Try a 10-minute walk after one meal.','Add one simple nutrition habit you can repeat.']},
+    smoking:{icon:'smoking',title:'Smoking',sub:'Smoking can slow healing and affect pain.',mean:'Smoking can reduce blood flow and make recovery harder.',why:'Small changes still count; this is support, not judgement.',actions:['Delay one automatic cigarette by 10 minutes.','Use Quitline or GP support when you feel ready.']},
+    lowActivity:{icon:'activity',title:'Low activity',sub:'Regular movement builds back confidence.',mean:'Your back may need more regular, comfortable movement.',why:'Movement helps strength, flexibility, sleep and mood.',actions:['Choose one repeatable activity, such as walking or gentle strength.','Start smaller than you think so it feels easy to repeat.']},
+    mental:{icon:'mental',title:'Mental health',sub:'Pain, stress and mood can reinforce each other.',mean:'Stress or low mood can make pain feel harder to manage.',why:'Supporting mental health can also support your back plan.',actions:['Try one calming strategy, such as slow breathing or gentle walking.','Consider GP or mental health support if symptoms affect daily life.']},
+    history:{icon:'history',title:'Back pain history',sub:'Past episodes make daily habits important.',mean:'Repeated episodes do not always mean serious damage.',why:'Movement, sleep, stress and confidence can shape recovery.',actions:['Notice what helps or worsens your back.','Seek urgent care for weakness, numbness or bladder/bowel changes.']},
+    sleep:{icon:'sleep',title:'Sleep quality',sub:'Poor sleep can lower your pain threshold.',mean:'Poor sleep can make pain feel stronger the next day.',why:'A steady wind-down routine supports recovery and mood.',actions:['Keep sleep and wake time as steady as possible.','Reduce screens and caffeine before bed.']},
+    age:{icon:'age',title:'Age context',sub:'Age is background information, not destiny.',mean:'Age gives context, but it does not decide your outcome.',why:'Daily habits usually matter more than age alone.',actions:['Build movement and strength gradually.','Ask for advice if pain changes suddenly.']},
+    gender:{icon:'gender',title:'Gender context',sub:'Context may differ, but the core plan is similar.',mean:'Gender may shape context, workload or care needs.',why:'Changeable habits still matter most for the plan.',actions:['Adapt movement to your real day and responsibilities.','Speak with a clinician if symptoms are pregnancy- or pelvic-related.']},
+    work:{icon:'work',title:'Work load',sub:'Work demands can build up during the day.',mean:'Lifting, bending, twisting or repeated tasks can add back load.',why:'Short pauses and gradual loading help your back recover.',actions:['Keep loads close and split heavy tasks where possible.','Take brief recovery pauses before pain builds up.']}
+  };
+  function readJSON(keys){for(const k of keys){try{const raw=localStorage.getItem(k)||sessionStorage.getItem(k);if(raw){const o=JSON.parse(raw);if(o)return o;}}catch(e){}}return {};}
+  function answers(){const s=readJSON(['mha.lbpRiskToolState','mha.q1Answers','mha.riskAnswers']);return s.answers||s;}
+  function normalise(s){s=String(s||'').toLowerCase();if(/long sitting|sedentary|sitting/.test(s))return'longSitting';if(/bmi|weight|body mass/.test(s))return'bmi';if(/smok|tobacco|cigarette/.test(s))return'smoking';if(/activity|inactive/.test(s))return'lowActivity';if(/mental|mood|stress|anxiety|depress/.test(s))return'mental';if(/sleep/.test(s))return'sleep';if(/history|episode/.test(s))return'history';if(/age/.test(s))return'age';if(/gender/.test(s))return'gender';if(/work|load|lift/.test(s))return'work';return'';}
+  function detectFactors(){
+    const out=[];
+    try{const f=JSON.parse(localStorage.getItem('mha.flaggedFactors')||sessionStorage.getItem('mha.flaggedFactors')||'[]');if(Array.isArray(f))f.forEach(x=>{const k=normalise(x);if(k&&!out.includes(k))out.push(k);});}catch(e){}
+    try{const r=JSON.parse(localStorage.getItem('mha.riskResult')||sessionStorage.getItem('mha.riskResult')||'{}'); if(Array.isArray(r.flaggedFactors)) r.flaggedFactors.forEach(x=>{const k=normalise(x);if(k&&!out.includes(k))out.push(k);});}catch(e){}
+    const a=answers();
+    if((a.q4===2||a.q4==='2'||a.sedentary)&&!out.includes('longSitting'))out.push('longSitting');
+    if((a.q5===1||a.q5==='1')&&!out.includes('smoking'))out.push('smoking');
+    if((a.q6===0||a.q6==='0'||a.lowActivity)&&!out.includes('lowActivity'))out.push('lowActivity');
+    if((a.q7Weight||a.q7Height||a.bmiHigh)&&!out.includes('bmi'))out.push('bmi');
+    if((a.q8===1||a.q8==='1')&&!out.includes('sleep'))out.push('sleep');
+    if((a.q9===1||a.q9==='1'||a.q10===2||a.q10==='2')&&!out.includes('mental'))out.push('mental');
+    return out.length?out:['longSitting','bmi'];
+  }
+  function riskLevel(){try{const r=JSON.parse(localStorage.getItem('mha.riskResult')||sessionStorage.getItem('mha.riskResult')||'{}');if(r&&r.level)return String(r.level).toLowerCase();}catch(e){}return String(localStorage.getItem('mha.riskLevel')||sessionStorage.getItem('mha.riskLevel')||'medium').toLowerCase();}
+  function setupCard(){
+    const lvl=riskLevel();
+    const head=document.getElementById('resultHead');
+    if(head) head.className='result-head '+(lvl==='low'?'low':lvl==='high'?'high':'medium');
+    const title=document.getElementById('lvlTitle');
+    const sub=document.getElementById('lvlSub');
+    const pill=document.getElementById('lvlPill');
+    if(pill) pill.textContent='Your Risk Level';
+    if(title) title.textContent=lvl==='low'?'Low':lvl==='high'?'High':'Medium';
+    if(sub) sub.textContent=lvl==='low'?'Keep protecting your back with simple daily habits.':'Small changes today can lead to big improvements.';
+  }
+  function support(){const a=answers();const area=document.getElementById('supportArea');let html='';const mental=(a.q9===1||a.q9==='1'||a.q10===2||a.q10==='2');if(mental){html+=`<section class="support-note" id="mhSupport"><button class="support-toggle" type="button"><strong>Mental health priority</strong><span>▼</span></button><div class="support-body">Pain can be affected by stress, sleep, worry and mood. Support your mental health as part of your back plan.<div class="support-links"><a href="https://www.beyondblue.org.au/get-support/talk-to-a-counsellor" target="_blank" rel="noopener">Beyond Blue 1300 22 4636</a><a href="https://www.lifeline.org.au/" target="_blank" rel="noopener">Lifeline 13 11 14</a></div></div></section>`;}area.innerHTML=html;area.querySelectorAll('.support-toggle').forEach(btn=>btn.addEventListener('click',()=>{const s=btn.closest('.support-note');s.classList.toggle('open');btn.querySelector('span:last-child').textContent=s.classList.contains('open')?'▲':'▼';}));}
+  function factorHtml(k,i){const c=COPY[k];if(!c)return'';const links=k==='smoking'?`<div class="smoke-links"><a href="https://www.quit.org.au/en/how-to-quit/about-the-quitline-13-7848" target="_blank" rel="noopener">Quitline 13 7848</a><a href="https://www.health.gov.au/topics/smoking-vaping-and-tobacco/how-to-quit" target="_blank" rel="noopener">Quit info</a><a href="https://www.quit.org.au/en/support-and-resources/ways-to-get-in-touch" target="_blank" rel="noopener">More quit support</a></div>`:'';return `<article class="item ${k==='smoking'?'smoking':''}" data-i="${i}"><button class="item-btn" type="button"><span class="icon">${SVG[c.icon]}</span><span><span class="title">${c.title}</span><span class="sub">${c.sub}</span></span><span class="arrow">▼</span></button><div class="panel"><div class="block"><b>Meaning</b><p>${c.mean}</p></div><div class="block"><b>Why it matters</b><p>${c.why}</p></div><div class="block"><b>Try this week</b><ul>${c.actions.map(a=>`<li>${a}</li>`).join('')}</ul></div>${links}</div></article>`;}
+  function renderFactors(){const flagged=detectFactors();const context=['history','lowActivity','sleep','age','gender'].filter(k=>!flagged.includes(k));const all=[...flagged,...context];const root=document.getElementById('factorList');root.innerHTML=all.length?all.map(factorHtml).join(''):'<div class="empty">No lifestyle focus has been saved yet. Complete the risk tool to see personalised insights.</div>';root.querySelectorAll('.item-btn').forEach(btn=>btn.addEventListener('click',()=>{const item=btn.closest('.item');item.classList.toggle('open');btn.querySelector('.arrow').textContent=item.classList.contains('open')?'▲':'▼';}));}
+  document.addEventListener('DOMContentLoaded',function(){setupCard();support();renderFactors();});
+})();
+</script>
+
+<style id="riskInsightsV188CopyLinks">
+.support-links a,.support-links span,.smoke-links a{font-weight:800!important;}
+</style>
+</body>
+</html>

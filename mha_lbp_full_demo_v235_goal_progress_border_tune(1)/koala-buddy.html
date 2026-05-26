@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Koala Buddy | SmartBack</title>
+<link rel="stylesheet" href="assets/mha.css" />
+<script src="assets/mha-user-scope.js"></script>
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#EEF1F0" />
+<style>
+  :root{
+    --sb-ink:#12185B;
+    --sb-soft-ink:#5E6878;
+    --sb-green:#DDE7C9;
+    --sb-green-deep:#C9D99E;
+    --sb-line:#D4DEC0;
+    --sb-pill:rgba(255,255,255,.62);
+    --sb-shadow:0 18px 38px rgba(20,25,80,.06);
+  }
+  html,body{margin:0;min-height:100%;background:#EEF1F0!important;color:var(--sb-ink);font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,-apple-system,sans-serif!important;overflow-x:hidden;}
+  #mha-header,#mha-footer,footer.site,.top,.nav,.page-hero{display:none!important;}
+  body{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:10px;box-sizing:border-box;}
+  .buddy-app{width:min(430px,calc(100vw - 20px));min-height:calc(100dvh - 20px);max-height:calc(100dvh - 20px);border-radius:30px;background:transparent url("assets/mobile-bg.png") top center / cover no-repeat;box-sizing:border-box;padding:26px 18px 108px;position:relative;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;}
+  .buddy-app::-webkit-scrollbar{display:none;}
+  .top-row{display:flex;justify-content:space-between;align-items:center;margin:0 4px 12px;}
+  .back{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.58);display:grid;place-items:center;color:var(--sb-ink);font-size:28px;text-decoration:none;border:1px solid rgba(20,25,80,.04)}
+  .chip{border-radius:999px;background:rgba(255,255,255,.62);color:#7F8796;padding:9px 14px;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.04em;}
+  .session-card{margin:0 2px 10px;border-radius:23px;background:var(--sb-green);border:1px solid var(--sb-line);box-shadow:var(--sb-shadow);padding:10px 12px 10px;}
+  .session-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+  .timer{font-size:37px;line-height:1;font-weight:820;color:var(--sb-ink);letter-spacing:.01em;}
+  .mode-btn{border:none;border-radius:999px;background:rgba(255,255,255,.78);color:#50604A;padding:7px 10px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;box-shadow:inset 0 0 0 1px rgba(20,25,80,.06);cursor:pointer;white-space:nowrap;}
+  .session-bottom{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
+  .mini{background:rgba(255,255,255,.66);border:1px solid rgba(20,25,80,.05);border-radius:15px;padding:8px 10px;}
+  .mini-label{display:block;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:9.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#6E7B60;margin-bottom:5px;}
+  .mini-value{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px;font-weight:800;color:#24305F;}
+  .mini select{width:100%;border:none;background:transparent;color:#24305F;font:inherit;font-weight:800;outline:none;padding:0;margin:0;-webkit-appearance:none;appearance:none;}
+  .select-wrap{position:relative;padding-right:18px;}
+  .select-wrap:after{content:'⌄';position:absolute;right:0;top:50%;transform:translateY(-56%);font-size:20px;line-height:1;color:#43517D;pointer-events:none;}
+  .center-stage{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;margin-top:2px;}
+  .koala-wrap{width:min(262px,70vw);max-width:262px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;margin:2px auto 12px;animation:buddySway 3.1s ease-in-out infinite;transform-origin:50% 92%;}
+  .koala-wrap img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 10px 14px rgba(20,25,80,.05));transition:transform .25s ease;}
+  .koala-wrap.resting img{transform:scale(1.25);}
+  @keyframes buddySway{0%,100%{transform:translateY(0) rotate(-1deg);}50%{transform:translateY(-6px) rotate(1.5deg);}}
+  .main-btn{width:104px;height:104px;min-height:0;border:none;border-radius:50%;background:#CFE3A2;color:#264B31;font-size:16px;font-weight:820;cursor:pointer;box-shadow:0 0 0 14px rgba(207,227,162,.24),0 0 0 32px rgba(207,227,162,.11),0 15px 24px rgba(117,137,75,.16);}
+  .state-line{margin:16px auto 0;max-width:290px;color:#475145;font-size:16px;line-height:1.4;font-weight:700;}
+  .sub-line{margin:10px auto 0;max-width:290px;color:#6B7585;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:13px;line-height:1.35;}
+  @media(max-width:430px){body{padding:0;align-items:stretch}.buddy-app{width:100%;max-width:none;min-height:100dvh;max-height:none;border-radius:0;padding-top:24px}.timer{font-size:34px}.koala-wrap{width:min(252px,68vw)}.main-btn{width:96px;height:96px;font-size:16px;}}
+</style>
+</head>
+<body>
+<main class="buddy-app">
+  <div class="top-row"><a class="back" href="reminders.html" aria-label="Back">‹</a><span class="chip">KOALA BUDDY</span></div>
+
+  <section class="session-card">
+    <div class="session-top">
+      <div>
+        <div class="timer" id="buddyTimer">0h 00m</div>
+      </div>
+      <button id="modeBtn" class="mode-btn" type="button">REAL TIME</button>
+    </div>
+    <div class="session-bottom">
+      <div class="mini">
+        <span class="mini-label">Reminder interval</span>
+        <div class="mini-value">
+          <div class="select-wrap" style="width:100%">
+            <select id="interval" aria-label="Remind after">
+              <option value="1">1 hour</option>
+              <option value="2">2 hours</option>
+              <option value="3">3 hours</option>
+              <option value="4">4 hours</option>
+              <option value="5">5 hours</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="mini">
+        <span class="mini-label">Timer mode</span>
+        <div class="mini-value" id="modeText">Real time</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="center-stage">
+    <div class="koala-wrap">
+      <img id="koalaStateImg" src="assets/koala-buddy-state-rest.png" alt="Koala Buddy status" />
+    </div>
+    <button id="mainAction" class="main-btn" type="button">TURN ON</button>
+    <div class="state-line" id="stateLine">Koala Buddy is resting with you for now.</div>
+    <div class="sub-line" id="subLine">Turn it on when you want a gentle sitting check-in.</div>
+  </section>
+</main>
+<script src="assets/mobile-app-nav.js" data-active="profile"></script>
+<script>
+(function(){
+  const STORE_KEY='mha.koalaBuddy.page.v165';
+  const REM_KEY='mha.reminders.mobile.v203';
+  const MODE_TOUCHED_KEY='mha.koalaBuddy.timeModeUserSet.v209';
+  const stateDefaults={enabled:false, interval:'5', timeMode:'real', sittingStart:0, resting:true, breakStart:0, breaksToday:0};
+
+  function safeJSON(raw){ try{return JSON.parse(raw||'null');}catch(e){ return null; } }
+  function loadState(){ return Object.assign({}, stateDefaults, safeJSON(localStorage.getItem(STORE_KEY))||{}); }
+  function loadRem(){ return safeJSON(localStorage.getItem(REM_KEY)||localStorage.getItem('mha.reminders')) || {}; }
+  const state=loadState();
+  const rem=loadRem();
+  if(rem.sitInterval) state.interval=String(rem.sitInterval);
+  if(rem.sitOn!=null) state.enabled=!!rem.sitOn;
+  if(localStorage.getItem(MODE_TOUCHED_KEY)!=='1') state.timeMode=(rem.timeMode==='demo'?'demo':'real');
+  if(!state.enabled){ state.resting=true; state.sittingStart=0; }
+  if(state.enabled && !state.sittingStart) state.sittingStart=Date.now();
+
+  const el={
+    timer:document.getElementById('buddyTimer'),
+    interval:document.getElementById('interval'),
+    modeBtn:document.getElementById('modeBtn'),
+    modeText:document.getElementById('modeText'),
+    img:document.getElementById('koalaStateImg'),
+    wrap:document.querySelector('.koala-wrap'),
+    action:document.getElementById('mainAction'),
+    line:document.getElementById('stateLine'),
+    sub:document.getElementById('subLine')
+  };
+
+  function userName(){ const s=safeJSON(localStorage.getItem('mha.session'))||safeJSON(localStorage.getItem('mha.userProfile'))||safeJSON(localStorage.getItem('mha.demoProfile'))||safeJSON(localStorage.getItem('mha.q1Answers'))||{}; let n=s.name||s.fullName||s.displayName||s.username||''; if(!n&&s.email)n=String(s.email).split('@')[0]; return n ? String(n).split(' ')[0] : 'there'; }
+  function readRisk(){ try{ const r=safeJSON(localStorage.getItem('mha.riskResult')||sessionStorage.getItem('mha.riskResult'))||{}; if(r.level) return String(r.level).toLowerCase(); }catch(e){} return String(localStorage.getItem('mha.riskLevel')||sessionStorage.getItem('mha.riskLevel')||'medium').toLowerCase(); }
+  function hourMs(){ return state.timeMode==='demo' ? 10000 : 3600000; }
+  function elapsedMs(){ return state.enabled && state.sittingStart ? Math.max(0, Date.now()-state.sittingStart) : 0; }
+  function format(ms){ const totalHours = ms / hourMs(); const wholeHours=Math.floor(totalHours); const mins=Math.floor((totalHours-wholeHours)*60); return wholeHours+'h '+String(mins).padStart(2,'0')+'m'; }
+  function bucket(){ const h=elapsedMs()/hourMs(); if(!state.enabled || state.resting) return -1; if(h<1) return 0; if(h<2) return 1; if(h<3) return 2; if(h<4) return 3; if(h<5) return 4; return 5; }
+  function imageStage(){ const b=bucket(); return b < 0 ? 'rest' : String(b); }
+  function selectActivity(){
+    const defs=['a gentle stand','a short walk','a small stretch'];
+    try{
+      const plan=safeJSON(localStorage.getItem('mha.weeklyPlan.mobile.v176'))||safeJSON(localStorage.getItem('mha.weeklyPlan.mobile'))||{};
+      const tasks=Array.isArray(plan.tasks)?plan.tasks:[];
+      const first=tasks.find(t=>t && (t.title||t.text||t.label));
+      const raw=first ? String(first.title||first.text||first.label) : '';
+      if(raw){
+        return raw.replace(/^today'?s\s*/i,'').replace(/^your\s*/i,'').replace(/\.$/,'');
+      }
+    }catch(e){}
+    return defs[bucket()] || defs[0];
+  }
+  function stateCopy(){
+    const activity=selectActivity();
+    const hrs=el.interval.options[el.interval.selectedIndex] ? el.interval.options[el.interval.selectedIndex].text : (state.interval+' hour');
+    const risk=readRisk();
+    if(!state.enabled) return {line:'Koala Buddy is resting with you for now.', sub:'Turn it on when you want a gentle sitting check-in.'};
+    if(state.resting) return {line:'You’ve started a little rest 🌿', sub:'Come back when you are ready to track your next sitting stretch.'};
+    if(risk==='low'){
+      if(bucket()===0) return {line:`A comfy check-in will come after ${hrs}.`, sub:`Later, Koala Buddy can nudge you toward ${activity}.`};
+      if(bucket()===1) return {line:'A tiny reset would feel nice soon.', sub:`When you’re ready, try ${activity}.`};
+      if(bucket()===2) return {line:'You’ve been sitting a while — a little move would help.', sub:`Maybe try ${activity}.`};
+      return {line:'Koala Buddy thinks a gentle reset would be lovely.', sub:`Try ${activity} when you can.`};
+    }
+    if(risk==='high'){
+      if(bucket()===0) return {line:`I’ll gently check in after ${hrs}.`, sub:`When it’s time, try ${activity} — tiny is enough today.`};
+      if(bucket()===1) return {line:'Your body might like a small reset soon.', sub:`A gentle option is ${activity}.`};
+      if(bucket()===2) return {line:'You’ve been still for a while.', sub:`Go very gently with ${activity}.`};
+      return {line:'Koala Buddy thinks now is a good time for a soft break.', sub:`Even one small ${activity} is enough.`};
+    }
+    if(bucket()===0) return {line:`I’ll check in after ${hrs}.`, sub:`When I do, try ${activity}.`};
+    if(bucket()===1) return {line:'A tiny break would be a good idea soon.', sub:`Maybe try ${activity}.`};
+    if(bucket()===2) return {line:'You’ve had a long sitting stretch.', sub:`A gentle ${activity} could help.`};
+    return {line:'Koala Buddy is getting worried about all this sitting.', sub:`Try ${activity} when you can.`};
+  }
+  function syncReminders(){
+    const rem=loadRem();
+    rem.sitInterval=state.interval;
+    rem.sitOn=state.enabled;
+    rem.timeMode=state.timeMode;
+    localStorage.setItem(REM_KEY, JSON.stringify(rem));
+    localStorage.setItem('mha.reminders', JSON.stringify(rem));
+    window.dispatchEvent(new Event('smartback-reminders-updated'));
+  }
+  function save(){
+    localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    syncReminders();
+  }
+  function fallbackReminder(title, body){ alert(title+'\n\n'+body); }
+  function notifyKoala(message){
+    const title='Koala Buddy reminder 🐨';
+    if('Notification' in window && Notification.permission==='granted'){
+      try{ const n=new Notification(title,{body:message,tag:'koala-buddy-due',icon:'assets/koala-buddy-bell-head.png'}); n.onclick=function(){ window.focus(); location.href='koala-buddy.html'; }; return; }catch(e){}
+    }
+    fallbackReminder(title,message);
+  }
+  function dueIntervalMs(){ return Math.max(1,parseInt(state.interval||'5',10))*hourMs(); }
+  function cleanActivityText(){
+    return selectActivity().replace(/^a\s+/i,'').replace(/^an\s+/i,'').replace(/\.$/,'');
+  }
+  function reminderMessage(elapsedHours){
+    const activity=cleanActivityText();
+    const risk=readRisk();
+    const h=Math.max(1,Math.min(5,parseInt(elapsedHours||1,10)));
+    const name=userName();
+    const tone = risk==='high' ? 'go softly; one tiny reset is enough today' : (risk==='low' ? 'keep it light and easy' : 'a tiny reset can stop stiffness stacking up');
+    const messages={
+      1: `${name}, 1 hour check-in 🐨 Buddy is getting leafy and sleepy — try ${activity}. ${tone}.`,
+      2: `${name}, 2 hours sitting 🌿 Buddy is now doing a full statue pose — try ${activity} before the chair wins.`,
+      3: `${name}, 3-hour koala alert 🪨 Pebble mode is loading — rescue Buddy with ${activity}. ${tone}.`,
+      4: `${name}, 4 hours already 😭 Buddy is almost a garden ornament — try ${activity}, even for one minute.`,
+      5: `${name}, 5+ hours emergency wiggle time 🚨 Buddy is melting into the seat — choose ${activity} and make it tiny.`
+    };
+    return messages[h] || messages[5];
+  }
+  function checkDueReminder(){
+    if(!state.enabled || state.resting || !state.sittingStart) return;
+    const elapsedHours=Math.floor(elapsedMs()/hourMs());
+    const slot=Math.floor(elapsedMs()/dueIntervalMs());
+    if(slot>=1 && slot !== (state.lastKoalaDueSlot||0)){
+      state.lastKoalaDueSlot=slot;
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      notifyKoala(reminderMessage(elapsedHours));
+    }
+  }
+  function syncFromReminders(){
+    const rem=loadRem();
+    if(rem && rem.sitInterval && String(rem.sitInterval)!==String(state.interval)) state.interval=String(rem.sitInterval);
+    if(rem && typeof rem.sitOn==='boolean'){
+      if(rem.sitOn && !state.enabled){ state.enabled=true; state.resting=false; state.sittingStart=Date.now(); }
+      if(!rem.sitOn && state.enabled){ state.enabled=false; state.resting=true; state.sittingStart=0; }
+    }
+  }
+  function render(){
+    syncFromReminders();
+    el.interval.value=String(state.interval||'5');
+    el.timer.textContent=state.enabled && !state.resting && state.sittingStart ? format(elapsedMs()) : '0h 00m';
+    el.modeBtn.textContent=state.timeMode==='demo' ? 'DEMO TIME' : 'REAL TIME';
+    el.modeText.textContent=state.timeMode==='demo' ? 'Demo time' : 'Real time';
+    el.action.textContent=state.enabled && !state.resting ? 'RESET' : 'TURN ON';
+    const stage=imageStage();
+    el.img.src='assets/koala-buddy-state-'+stage+'.png';
+    if(el.wrap) el.wrap.classList.toggle('resting', stage==='rest');
+    const copy=stateCopy();
+    el.line.textContent=copy.line;
+    el.sub.textContent=copy.sub;
+  }
+
+  el.action.addEventListener('click',()=>{
+    if(state.enabled && !state.resting){
+      state.enabled=false;
+      state.resting=true;
+      state.breaksToday=(state.breaksToday||0)+1;
+      state.sittingStart=0;
+    }else{
+      state.enabled=true;
+      state.resting=false;
+      state.sittingStart=Date.now();
+      state.lastKoalaDueSlot=0;
+    }
+    save(); render();
+  });
+  el.interval.addEventListener('change',()=>{ state.interval=String(el.interval.value||'5'); state.lastKoalaDueSlot=Math.floor(elapsedMs()/dueIntervalMs()); save(); render(); });
+  el.modeBtn.addEventListener('click',()=>{ state.timeMode=state.timeMode==='real'?'demo':'real'; localStorage.setItem(MODE_TOUCHED_KEY,'1'); state.lastKoalaDueSlot=Math.floor(elapsedMs()/dueIntervalMs()); save(); render(); });
+  window.addEventListener('storage', render);
+  window.addEventListener('smartback-reminders-updated', render);
+  render(); setInterval(()=>{render();checkDueReminder();},1000);
+})();
+</script>
+</body>
+</html>

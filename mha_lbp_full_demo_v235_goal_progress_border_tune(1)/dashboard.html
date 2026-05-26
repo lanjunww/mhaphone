@@ -1,0 +1,2648 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Dashboard | SmartBack</title>
+<link rel="stylesheet" href="assets/mha.css" />
+<script src="assets/mha-user-scope.js"></script>
+<style>
+  html,body{
+    margin:0;
+    min-height:100%;
+    background:#EEF1F0;
+    font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,-apple-system,sans-serif;
+    color:#10154F;
+  }
+  body{
+    min-height:100dvh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:10px;
+    box-sizing:border-box;
+    overflow:auto;
+  }
+  .dash-app{
+    width:min(430px, calc(100vw - 20px));
+    min-height:calc(100dvh - 20px);
+    border-radius:30px;
+    background:transparent url("assets/mobile-bg.png") top center / cover no-repeat;
+    overflow:hidden;
+    box-sizing:border-box;
+    position:relative;
+    padding:56px 18px 92px;
+  }
+  .dash-head{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:16px;
+    margin:0 10px 34px;
+  }
+  .hello{
+    margin:0;
+    font-size:clamp(36px, 10vw, 54px);
+    line-height:1.02;
+    font-weight:780;
+    letter-spacing:.035em;
+    color:#10154F;
+  }
+  .bell{
+    position:relative;
+    width:42px;
+    height:42px;
+    border:0;
+    background:transparent;
+    color:#10154F;
+    padding:0;
+    display:grid;
+    place-items:center;
+    margin-top:4px;
+  }
+  .bell svg{ width:30px; height:30px; stroke-width:2.1; }
+  .bell::after{
+    content:"";
+    position:absolute;
+    right:3px;
+    top:3px;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:#A45DFF;
+  }
+  .section-title{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin:0 10px 18px;
+  }
+  .section-title h2{
+    margin:0;
+    font-size:clamp(20px, 5.4vw, 28px);
+    line-height:1.1;
+    font-weight:760;
+    color:#10154F;
+  }
+  .round-arrow{
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    border:1px solid rgba(20,25,80,.08);
+    background:rgba(255,255,255,.48);
+    color:#10154F;
+    display:grid;
+    place-items:center;
+    text-decoration:none;
+    font-size:28px;
+    line-height:1;
+  }
+
+  .goal-scroll{
+    display:flex;
+    gap:10px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    padding:0 10px 24px;
+    margin:0 -8px 14px 0;
+    -webkit-overflow-scrolling:touch;
+  }
+  .goal-scroll::-webkit-scrollbar{ display:none; }
+  .goal-card{
+    flex:0 0 92px;
+    min-height:126px;
+    border-radius:18px;
+    background:rgba(255,255,255,.42);
+    border:1px solid rgba(20,25,80,.06);
+    box-shadow:0 10px 18px rgba(20,25,80,.06);
+    padding:18px 12px 12px;
+    box-sizing:border-box;
+    scroll-snap-align:start;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  .goal-main{
+    font-family:Calibri,"Segoe UI",Arial,sans-serif;
+  }
+  .goal-main strong{
+    display:block;
+    color:#15184F;
+    font-size:18px;
+    line-height:1.04;
+    font-weight:700;
+    margin-bottom:12px;
+  }
+  .goal-main span{
+    display:block;
+    color:#5F6776;
+    font-size:12px;
+    line-height:1.28;
+  }
+  .goal-status{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    font-family:Calibri,"Segoe UI",Arial,sans-serif;
+    color:#B88617;
+    font-size:10px;
+    font-weight:700;
+    white-space:nowrap;
+  }
+  .dot{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#F0B628;
+    flex:0 0 auto;
+  }
+  .goal-check{
+    width:17px;
+    height:17px;
+    border-radius:50%;
+    border:1.4px solid rgba(184,134,23,.5);
+    display:grid;
+    place-items:center;
+    color:#B88617;
+    font-size:12px;
+    line-height:1;
+    margin-top:8px;
+  }
+  .goal-check.done{
+    background:#F2BE34;
+    border-color:#F2BE34;
+    color:white;
+  }
+
+  .wide-card{
+    margin:0 10px 16px;
+    min-height:104px;
+    border-radius:22px;
+    padding:18px 16px;
+    box-sizing:border-box;
+    display:grid;
+    grid-template-columns:70px 1fr 42px;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+    color:#10154F;
+    border:1px solid rgba(20,25,80,.06);
+  }
+  .insight-card{
+    background:linear-gradient(135deg,rgba(230,249,241,.95),rgba(229,247,241,.78));
+  }
+  .plan-card{
+    background:linear-gradient(135deg,rgba(255,244,224,.96),rgba(255,238,211,.82));
+  }
+  .card-icon{
+    width:56px;
+    height:56px;
+    border-radius:50%;
+    background:rgba(255,255,255,.62);
+    display:grid;
+    place-items:center;
+    font-size:28px;
+  }
+  .sparkle{
+    color:#44C5A2;
+  }
+  .cal{
+    color:#F0B628;
+  }
+  .wide-card h3{
+    margin:0 0 6px;
+    font-size:clamp(18px, 4.8vw, 24px);
+    line-height:1.08;
+    font-weight:760;
+  }
+  .wide-card p{
+    margin:0;
+    color:#5F6776;
+    font-family:Calibri,"Segoe UI",Arial,sans-serif;
+    font-size:14px;
+    line-height:1.25;
+  }
+  .go{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    font-size:28px;
+    line-height:1;
+  }
+  .insight-card .go{ background:rgba(198,244,229,.9); color:#20B794; }
+  .plan-card .go{ background:rgba(252,225,171,.9); color:#B88617; }
+
+  .progress-cup{
+    width:64px;
+    height:64px;
+    border-radius:16px;
+    background:rgba(255,255,255,.45);
+    border:1.5px solid rgba(255,255,255,.85);
+    overflow:hidden;
+    position:relative;
+    justify-self:end;
+  }
+  .water{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:35%;
+    background:linear-gradient(180deg,#F4C94A,#F0B628);
+  }
+  .water::before{
+    content:"";
+    position:absolute;
+    left:-14px;
+    top:-12px;
+    width:110px;
+    height:30px;
+    border-radius:50%;
+    background:rgba(255,255,255,.42);
+  }
+  .progress-cup span{
+    position:absolute;
+    inset:0;
+    display:grid;
+    place-items:center;
+    color:#fff;
+    font-size:20px;
+    font-weight:700;
+    letter-spacing:.04em;
+    text-shadow:0 1px 2px rgba(130,93,0,.2);
+  }
+
+  .small-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    margin:22px 10px 0;
+  }
+  .small-card{
+    min-height:142px;
+    border-radius:20px;
+    padding:18px 16px 12px;
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(135deg,#FFF1EB,#FFEFE9);
+    border:1px solid rgba(20,25,80,.05);
+    box-sizing:border-box;
+    color:#10154F;
+    text-decoration:none;
+  }
+  .small-card h3{
+    margin:0;
+    max-width:120px;
+    font-size:clamp(16px, 4.5vw, 21px);
+    line-height:1.25;
+    font-weight:760;
+    position:relative;
+    z-index:2;
+  }
+  .small-card p{
+    margin:10px 0 0;
+    max-width:108px;
+    color:#5F6776;
+    font-family:Calibri,"Segoe UI",Arial,sans-serif;
+    font-size:13px;
+    line-height:1.25;
+    position:relative;
+    z-index:2;
+  }
+  .small-card .mini-go{
+    position:absolute;
+    left:16px;
+    bottom:16px;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:rgba(255,255,255,.7);
+    display:grid;
+    place-items:center;
+    font-size:26px;
+    color:#7138FF;
+    z-index:3;
+  }
+  .small-card img{
+    position:absolute;
+    right:-14px;
+    bottom:4px;
+    width:130px;
+    height:auto;
+    object-fit:contain;
+    z-index:1;
+    pointer-events:none;
+  }
+  .small-card.reminder img{
+    right:-12px;
+    bottom:0;
+    width:138px;
+  }
+
+  .tabbar{
+    position:absolute;
+    left:18px;
+    right:18px;
+    bottom:12px;
+    min-height:58px;
+    border-radius:26px;
+    background:rgba(255,255,255,.72);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(20,25,80,.06);
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    align-items:center;
+    box-shadow:0 8px 20px rgba(20,25,80,.06);
+  }
+  .tab{
+    text-align:center;
+    font-family:Calibri,"Segoe UI",Arial,sans-serif;
+    font-size:11px;
+    color:#7B8394;
+    text-decoration:none;
+  }
+  .tab .ico{
+    display:block;
+    font-size:22px;
+    line-height:1;
+    margin-bottom:4px;
+  }
+  .tab.active{
+    color:#7138FF;
+    font-weight:700;
+  }
+  .tab.active .ico{
+    width:48px;
+    height:28px;
+    margin:0 auto 3px;
+    border-radius:18px;
+    background:#EEE5FF;
+    display:grid;
+    place-items:center;
+  }
+
+  @media(max-width:430px){
+    body{ padding:0; align-items:stretch; }
+    .dash-app{
+      width:100%;
+      min-height:100dvh;
+      border-radius:0;
+      padding:54px 18px 92px;
+    }
+    .goal-card{ flex-basis:90px; }
+    .small-card img{ width:124px; }
+    .small-card.reminder img{ width:130px; }
+  }
+  @media(max-height:760px){
+    .dash-app{ padding-top:34px; padding-bottom:84px; }
+    .dash-head{ margin-bottom:22px; }
+    .hello{ font-size:36px; }
+    .goal-card{ min-height:106px; }
+    .wide-card{ min-height:86px; padding:14px; }
+    .small-card{ min-height:116px; }
+    .small-card img{ width:104px; }
+    .small-card.reminder img{ width:112px; }
+  }
+
+/* ===== v140 dashboard typography + goals redesign ===== */
+
+/* overall text scale down */
+.dash-app{
+  padding-top:50px !important;
+}
+.hello{
+  font-size:clamp(30px, 8.2vw, 44px) !important;
+  letter-spacing:.025em !important;
+}
+.section-title{
+  margin-bottom:12px !important;
+}
+.section-title h2{
+  font-size:clamp(17px, 4.5vw, 22px) !important;
+  color:#15184F !important;
+  font-weight:720 !important;
+}
+
+/* cleaner goal-entry button */
+.round-arrow{
+  width:30px !important;
+  height:30px !important;
+  border-radius:50% !important;
+  background:rgba(255,255,255,.58) !important;
+  color:#6B7280 !important;
+  border:1px solid rgba(20,25,80,.06) !important;
+  font-size:23px !important;
+  box-shadow:none !important;
+}
+
+/* goals: 50% wider, less cramped */
+.goal-scroll{
+  gap:12px !important;
+  padding-bottom:20px !important;
+}
+.goal-card{
+  flex-basis:138px !important;       /* 50% wider than 92px */
+  min-height:118px !important;
+  border-radius:18px !important;
+  padding:16px 13px 12px !important;
+  background:rgba(255,255,255,.40) !important;
+}
+.goal-main strong{
+  font-size:15.5px !important;
+  line-height:1.08 !important;
+  font-weight:690 !important;
+  color:#1E224F !important;
+}
+.goal-main span{
+  font-size:11.5px !important;
+  line-height:1.24 !important;
+  color:#69717F !important;
+}
+.goal-status{
+  font-size:9.5px !important;
+  color:#B88617 !important;
+}
+.goal-check{
+  cursor:pointer !important;
+  user-select:none !important;
+  transition:transform .12s ease, background .12s ease, color .12s ease !important;
+}
+.goal-check:active{
+  transform:scale(.94) !important;
+}
+
+/* big module cards: smaller and softer title colours */
+.wide-card{
+  min-height:92px !important;
+  padding:15px 14px !important;
+  grid-template-columns:58px 1fr 34px !important;
+  gap:10px !important;
+}
+.card-icon{
+  width:48px !important;
+  height:48px !important;
+  font-size:24px !important;
+}
+.wide-card h3{
+  font-size:clamp(15.5px, 4.2vw, 20px) !important;
+  color:#20234F !important;
+  font-weight:700 !important;
+  line-height:1.12 !important;
+}
+.wide-card p{
+  font-size:12.5px !important;
+  color:#68707F !important;
+}
+.go{
+  width:32px !important;
+  height:32px !important;
+  font-size:24px !important;
+}
+.progress-cup{
+  width:58px !important;
+  height:58px !important;
+  border-radius:15px !important;
+}
+.progress-cup span{
+  font-size:17px !important;
+}
+
+/* bottom modules: much smaller titles */
+.small-grid{
+  gap:12px !important;
+  margin-top:18px !important;
+}
+.small-card{
+  min-height:130px !important;
+  padding:15px 14px 12px !important;
+}
+.small-card h3{
+  font-size:clamp(13.5px, 3.7vw, 17px) !important;
+  color:#20234F !important;
+  font-weight:700 !important;
+  line-height:1.22 !important;
+  max-width:110px !important;
+}
+.small-card p{
+  font-size:11.5px !important;
+  color:#68707F !important;
+}
+.small-card .mini-go{
+  width:30px !important;
+  height:30px !important;
+  font-size:22px !important;
+}
+.small-card img{
+  width:112px !important;
+  right:-10px !important;
+}
+.small-card.reminder img{
+  width:118px !important;
+}
+
+@media(max-width:430px){
+  .goal-card{
+    flex-basis:136px !important;
+  }
+  .wide-card h3{
+    font-size:16px !important;
+  }
+  .small-card h3{
+    font-size:14px !important;
+  }
+}
+@media(max-height:760px){
+  .dash-app{
+    padding-top:32px !important;
+  }
+  .hello{
+    font-size:32px !important;
+  }
+  .goal-card{
+    min-height:102px !important;
+    flex-basis:128px !important;
+  }
+  .goal-main strong{font-size:14px !important;}
+  .goal-main span{font-size:10.5px !important;}
+  .wide-card{min-height:78px !important;}
+  .small-card{min-height:108px !important;}
+}
+
+
+/* ===== v141 dashboard: lighter typography, avatar, logic goals, nav alignment ===== */
+
+/* Header: smaller cute green Hello + avatar */
+.dash-head{
+  align-items:center !important;
+  margin:0 10px 28px !important;
+  gap:12px !important;
+}
+.user-block-v141{
+  display:flex !important;
+  align-items:center !important;
+  gap:12px !important;
+  min-width:0 !important;
+}
+.avatar-v141{
+  width:44px !important;
+  height:44px !important;
+  border-radius:50% !important;
+  background:linear-gradient(180deg,#E8F3D6,#DCEABF) !important;
+  border:1px solid rgba(95,143,58,.16) !important;
+  display:grid !important;
+  place-items:center !important;
+  overflow:hidden !important;
+  flex:0 0 auto !important;
+}
+.avatar-v141 img{
+  width:100% !important;
+  height:100% !important;
+  object-fit:cover !important;
+}
+.avatar-v141 .avatar-fallback{
+  font-size:24px !important;
+  line-height:1 !important;
+}
+.hello{
+  font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,sans-serif !important;
+  font-size:clamp(23px, 6.4vw, 32px) !important;
+  line-height:1.04 !important;
+  font-weight:520 !important;
+  letter-spacing:.02em !important;
+  color:#5F8F3A !important;
+  white-space:nowrap !important;
+}
+.bell{
+  width:34px !important;
+  height:34px !important;
+}
+.bell svg{ width:25px !important; height:25px !important; }
+.bell::after{
+  width:8px !important;
+  height:8px !important;
+  right:2px !important;
+  top:3px !important;
+}
+
+/* Weekly Goals title: smaller, not bold */
+.section-title{
+  margin:0 10px 12px !important;
+}
+.section-title h2{
+  font-size:clamp(15px, 4.05vw, 19px) !important;
+  font-weight:520 !important;
+  color:#29335A !important;
+  letter-spacing:.005em !important;
+}
+
+/* entry arrow: cleaner, softer */
+.round-arrow{
+  width:28px !important;
+  height:28px !important;
+  background:rgba(255,255,255,.46) !important;
+  color:#7A8190 !important;
+  border:1px solid rgba(20,25,80,.05) !important;
+  font-size:20px !important;
+  box-shadow:none !important;
+}
+
+/* goal cards are wide and readable */
+.goal-scroll{
+  gap:12px !important;
+  padding:0 10px 20px !important;
+  margin-bottom:8px !important;
+}
+.goal-card{
+  flex:0 0 138px !important;
+  min-height:114px !important;
+  border-radius:18px !important;
+  padding:15px 13px 11px !important;
+}
+.goal-main strong{
+  font-size:15px !important;
+  font-weight:650 !important;
+  color:#20234F !important;
+}
+.goal-main span{
+  font-size:11.2px !important;
+  color:#6D7481 !important;
+}
+.goal-status{
+  font-size:9.2px !important;
+}
+.goal-check{
+  cursor:pointer !important;
+}
+
+/* large module cards: smaller/lighter text and icon areas */
+.wide-card{
+  min-height:88px !important;
+  padding:14px 14px !important;
+  grid-template-columns:52px 1fr 32px !important;
+  gap:10px !important;
+  margin-bottom:14px !important;
+}
+.card-icon{
+  width:44px !important;
+  height:44px !important;
+  font-size:22px !important;
+  background:rgba(255,255,255,.58) !important;
+}
+.card-icon.sparkle::before{ content:"✦"; }
+.card-icon.cal::before{ content:"▦"; }
+.card-icon.sparkle,
+.card-icon.cal{
+  font-size:0 !important;
+}
+.card-icon.sparkle::before{
+  font-size:22px !important;
+  color:#53BFA8 !important;
+}
+.card-icon.cal::before{
+  font-size:22px !important;
+  color:#E8A91B !important;
+}
+.wide-card h3{
+  font-size:clamp(14px, 3.85vw, 18px) !important;
+  color:#30375B !important;
+  font-weight:610 !important;
+  line-height:1.13 !important;
+  letter-spacing:.003em !important;
+}
+.wide-card p{
+  font-size:11.5px !important;
+  color:#7A8190 !important;
+}
+.go{
+  width:29px !important;
+  height:29px !important;
+  font-size:21px !important;
+}
+.progress-cup{
+  width:52px !important;
+  height:52px !important;
+  border-radius:14px !important;
+}
+.progress-cup span{
+  font-size:15px !important;
+}
+
+/* small cards: much smaller titles */
+.small-grid{
+  gap:12px !important;
+  margin:18px 10px 0 !important;
+}
+.small-card{
+  min-height:124px !important;
+  padding:14px 13px 12px !important;
+}
+.small-card h3{
+  font-size:clamp(12.5px, 3.45vw, 15.5px) !important;
+  color:#30375B !important;
+  font-weight:610 !important;
+  line-height:1.22 !important;
+  max-width:102px !important;
+}
+.small-card p{
+  font-size:10.8px !important;
+  color:#7A8190 !important;
+  max-width:96px !important;
+}
+.small-card .mini-go{
+  width:28px !important;
+  height:28px !important;
+  font-size:20px !important;
+}
+.small-card img{
+  width:104px !important;
+  right:-8px !important;
+  bottom:4px !important;
+}
+.small-card.reminder img{
+  width:112px !important;
+}
+
+/* nav bar alignment + less ugly icons */
+.tabbar{
+  min-height:58px !important;
+  display:grid !important;
+  grid-template-columns:repeat(5,1fr) !important;
+  align-items:center !important;
+  padding:0 !important;
+}
+.tab{
+  height:50px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:3px !important;
+  font-size:11px !important;
+  line-height:1 !important;
+}
+.tab .ico{
+  margin:0 !important;
+  font-size:19px !important;
+  height:24px !important;
+  line-height:24px !important;
+  display:grid !important;
+  place-items:center !important;
+}
+.tab.active .ico{
+  width:46px !important;
+  height:26px !important;
+  margin:0 !important;
+  border-radius:18px !important;
+  font-size:18px !important;
+}
+
+/* compact screens */
+@media(max-width:430px){
+  .hello{ font-size:25px !important; }
+  .avatar-v141{ width:42px !important; height:42px !important; }
+  .section-title h2{ font-size:16px !important; }
+  .wide-card h3{ font-size:14.5px !important; }
+  .small-card h3{ font-size:13px !important; }
+}
+@media(max-height:760px){
+  .dash-head{ margin-bottom:20px !important; }
+  .hello{ font-size:22px !important; }
+  .avatar-v141{ width:38px !important; height:38px !important; }
+  .goal-card{ flex-basis:130px !important; min-height:100px !important; }
+  .wide-card{ min-height:76px !important; }
+  .small-card{ min-height:106px !important; }
+}
+
+
+/* ===== v142 dashboard: nav icons/colours + softer goal wording + smaller module text ===== */
+
+/* Bottom nav: very light green bar; active green still soft but clearer */
+.tabbar{
+  background:rgba(236,247,226,.74) !important;
+  border:1px solid rgba(125,158,91,.12) !important;
+  box-shadow:0 8px 20px rgba(95,143,58,.055) !important;
+}
+.tab{
+  color:#8A9785 !important;
+}
+.tab .ico{
+  color:#8A9785 !important;
+  font-size:18px !important;
+}
+.tab.active{
+  color:#5F8F3A !important;
+  font-weight:750 !important;
+}
+.tab.active .ico{
+  background:#DDEEC7 !important;
+  color:#4F8433 !important;
+  font-size:18px !important;
+}
+
+/* Module typography: much smaller and softer */
+.wide-card{
+  min-height:82px !important;
+  padding:13px 13px !important;
+  grid-template-columns:48px 1fr 30px !important;
+}
+.card-icon{
+  width:40px !important;
+  height:40px !important;
+  border-radius:50% !important;
+  background:rgba(255,255,255,.56) !important;
+}
+.card-icon.sparkle::before{ content:"💡" !important; }
+.card-icon.cal::before{ content:"📅" !important; }
+.card-icon.sparkle,
+.card-icon.cal{
+  font-size:0 !important;
+}
+.card-icon.sparkle::before,
+.card-icon.cal::before{
+  font-size:19px !important;
+}
+.wide-card h3{
+  font-size:clamp(12.5px, 3.45vw, 15.5px) !important;
+  line-height:1.15 !important;
+  font-weight:590 !important;
+  color:#444A65 !important;
+  letter-spacing:0 !important;
+}
+.wide-card p{
+  font-size:10.5px !important;
+  line-height:1.22 !important;
+  color:#7E8792 !important;
+}
+.go{
+  width:27px !important;
+  height:27px !important;
+  font-size:19px !important;
+}
+.progress-cup{
+  width:46px !important;
+  height:46px !important;
+  border-radius:13px !important;
+}
+.progress-cup span{
+  font-size:13.5px !important;
+}
+
+/* Small bottom modules: titles much smaller */
+.small-card{
+  min-height:118px !important;
+  padding:13px 12px 11px !important;
+}
+.small-card h3{
+  font-size:clamp(11.2px, 3.1vw, 13.5px) !important;
+  line-height:1.2 !important;
+  font-weight:590 !important;
+  color:#444A65 !important;
+  max-width:88px !important;
+}
+.small-card p{
+  font-size:10px !important;
+  line-height:1.22 !important;
+  color:#7E8792 !important;
+  max-width:82px !important;
+}
+.small-card .mini-go{
+  width:26px !important;
+  height:26px !important;
+  font-size:18px !important;
+}
+.small-card img{
+  width:100px !important;
+  right:-10px !important;
+}
+.small-card.reminder img{
+  width:108px !important;
+}
+
+/* Goal cards and text keep compact */
+.goal-main strong{
+  font-size:14px !important;
+  font-weight:620 !important;
+}
+.goal-main span{
+  font-size:10.8px !important;
+}
+
+/* Make icons in upper cards less decorative / more logical */
+.insight-card .card-icon{
+  color:#63A891 !important;
+}
+.plan-card .card-icon{
+  color:#D8A01D !important;
+}
+
+@media(max-width:430px){
+  .wide-card h3{ font-size:12.8px !important; }
+  .small-card h3{ font-size:11.6px !important; }
+  .tab .ico{ font-size:17px !important; }
+}
+@media(max-height:760px){
+  .wide-card h3{ font-size:11.8px !important; }
+  .wide-card p{ font-size:9.6px !important; }
+  .small-card h3{ font-size:10.6px !important; }
+  .small-card p{ font-size:9.2px !important; }
+}
+
+
+/* ===== v143 dashboard card text + icon alignment ===== */
+
+/* top two wide module titles: bigger than v142, still softer than original */
+.wide-card{
+  min-height:90px !important;
+  grid-template-columns:50px 1fr 30px !important;
+  gap:10px !important;
+}
+.card-icon{
+  display:grid !important;
+  place-items:center !important;
+  align-self:center !important;
+  line-height:1 !important;
+}
+.card-icon.sparkle::before,
+.card-icon.cal::before{
+  display:block !important;
+  line-height:1 !important;
+  transform:translateY(1px) !important;
+}
+.wide-card h3{
+  font-size:clamp(14.8px, 4.05vw, 18.5px) !important;
+  font-weight:660 !important;
+  color:#343A5E !important;
+}
+.wide-card p{
+  font-size:11.8px !important;
+  color:#747D8A !important;
+}
+
+/* bottom module titles: bigger than v142 but still compact */
+.small-card h3{
+  font-size:clamp(12.8px, 3.55vw, 15.8px) !important;
+  font-weight:650 !important;
+  color:#343A5E !important;
+  max-width:108px !important;
+}
+.small-card p{
+  font-size:10.8px !important;
+  color:#747D8A !important;
+}
+.small-card img{
+  width:108px !important;
+}
+.small-card.reminder img{
+  width:116px !important;
+}
+
+/* nav icons remain aligned and soft green */
+.tabbar{
+  background:rgba(236,247,226,.78) !important;
+}
+.tab.active{
+  color:#4F8433 !important;
+}
+.tab.active .ico{
+  background:#DDEEC7 !important;
+  color:#4F8433 !important;
+}
+
+@media(max-width:430px){
+  .wide-card h3{ font-size:15.2px !important; }
+  .small-card h3{ font-size:13.2px !important; }
+}
+
+
+/* ===== v144 dashboard precise polish ===== */
+
+/* Wide cards: prevent heading wrap, slightly smaller than v143 */
+.wide-card{
+  min-height:88px !important;
+  padding:13px 14px !important;
+  grid-template-columns:62px 1fr 30px !important;
+  gap:10px !important;
+}
+.card-icon{
+  width:52px !important;          /* 20% larger than v143 44px */
+  height:52px !important;
+  border-radius:50% !important;
+  background:rgba(255,255,255,.62) !important;
+  display:grid !important;
+  place-items:center !important;
+  align-self:center !important;
+  justify-self:center !important;
+  line-height:1 !important;
+  color:#64A58F !important;
+}
+.card-icon svg{
+  width:25px !important;
+  height:25px !important;
+  display:block !important;
+  stroke:currentColor !important;
+  stroke-width:1.8 !important;
+  fill:none !important;
+  stroke-linecap:round !important;
+  stroke-linejoin:round !important;
+  transform:translateY(0) !important;
+}
+.icon-plan{
+  color:#D2A037 !important;
+}
+.wide-card h3{
+  font-size:clamp(13.4px, 3.55vw, 16.4px) !important;
+  line-height:1.12 !important;
+  font-weight:650 !important;
+  color:#3D435F !important;
+  letter-spacing:0 !important;
+}
+.insight-card h3{
+  white-space:nowrap !important;
+  font-size:clamp(12.6px, 3.28vw, 15.4px) !important;
+}
+.plan-card h3{
+  white-space:nowrap !important;
+  font-size:clamp(13.2px, 3.5vw, 16px) !important;
+}
+.wide-card p{
+  font-size:11.3px !important;
+  color:#747D8A !important;
+}
+.go{
+  width:28px !important;
+  height:28px !important;
+  font-size:20px !important;
+}
+
+/* Small bottom cards: title not bold, a little smaller, CTA circle lower */
+.small-card{
+  min-height:122px !important;
+  padding:13px 12px 11px !important;
+}
+.small-card h3{
+  font-size:clamp(11.8px, 3.25vw, 14px) !important;
+  line-height:1.22 !important;
+  font-weight:560 !important;
+  color:#3F455F !important;
+  max-width:100px !important;
+}
+.small-card p{
+  font-size:10.2px !important;
+  color:#747D8A !important;
+  max-width:86px !important;
+}
+.small-card .mini-go{
+  width:27px !important;
+  height:27px !important;
+  font-size:18px !important;
+  left:15px !important;
+  bottom:10px !important;         /* lower to avoid overlap with text */
+}
+.small-card img{
+  width:104px !important;
+  right:-8px !important;
+  bottom:2px !important;
+}
+.small-card.reminder img{
+  width:112px !important;
+}
+
+/* Bottom nav: no emoji, aligned, larger by about 15%, greener */
+.tabbar{
+  min-height:62px !important;
+  background:rgba(236,247,226,.82) !important;
+  border:1px solid rgba(95,143,58,.16) !important;
+  box-shadow:0 8px 20px rgba(95,143,58,.06) !important;
+  align-items:center !important;
+}
+.tab{
+  height:54px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:4px !important;
+  color:#6E8065 !important;       /* darker than v143, still soft */
+  font-family:Calibri,"Segoe UI",Arial,sans-serif !important;
+  font-size:12.6px !important;    /* +15% */
+  line-height:1 !important;
+  font-weight:500 !important;
+}
+.tab .ico{
+  width:24px !important;
+  height:24px !important;
+  margin:0 !important;
+  display:block !important;
+  position:relative !important;
+  color:#6E8065 !important;
+}
+.tab.active{
+  color:#4F8433 !important;
+  font-weight:760 !important;
+}
+.tab.active .ico{
+  width:48px !important;
+  height:27px !important;
+  border-radius:18px !important;
+  background:#DDEEC7 !important;
+  color:#4F8433 !important;
+}
+
+/* CSS line icons */
+.ico-home::before{
+  content:"";
+  position:absolute;
+  left:50%; top:45%;
+  width:14px; height:12px;
+  border:2px solid currentColor;
+  border-top:0;
+  transform:translate(-50%,-20%);
+  border-radius:2px;
+}
+.ico-home::after{
+  content:"";
+  position:absolute;
+  left:50%; top:18%;
+  width:13px; height:13px;
+  border-left:2px solid currentColor;
+  border-top:2px solid currentColor;
+  transform:translateX(-50%) rotate(45deg);
+  border-radius:2px 0 0 0;
+}
+.ico-insights::before{
+  content:"";
+  position:absolute;
+  left:50%; top:30%;
+  width:13px; height:13px;
+  border:2px solid currentColor;
+  border-radius:50%;
+  transform:translate(-50%,-10%);
+}
+.ico-insights::after{
+  content:"";
+  position:absolute;
+  left:50%; bottom:2px;
+  width:10px; height:7px;
+  border-top:2px solid currentColor;
+  border-bottom:2px solid currentColor;
+  transform:translateX(-50%);
+}
+.ico-plan::before{
+  content:"";
+  position:absolute;
+  left:50%; top:52%;
+  width:17px; height:15px;
+  border:2px solid currentColor;
+  border-radius:3px;
+  transform:translate(-50%,-50%);
+}
+.ico-plan::after{
+  content:"";
+  position:absolute;
+  left:50%; top:34%;
+  width:17px; height:2px;
+  background:currentColor;
+  transform:translateX(-50%);
+  box-shadow:-5px -4px 0 -1px currentColor, 5px -4px 0 -1px currentColor;
+}
+.ico-support::before{
+  content:"";
+  position:absolute;
+  left:50%; top:48%;
+  width:15px; height:15px;
+  border-left:2px solid currentColor;
+  border-bottom:2px solid currentColor;
+  transform:translate(-50%,-45%) rotate(-45deg);
+  border-radius:0 0 0 5px;
+}
+.ico-support::after{
+  content:"";
+  position:absolute;
+  left:50%; top:33%;
+  width:9px; height:9px;
+  border:2px solid currentColor;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  background:transparent;
+}
+.ico-profile::before{
+  content:"";
+  position:absolute;
+  left:50%; top:30%;
+  width:9px; height:9px;
+  border:2px solid currentColor;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+}
+.ico-profile::after{
+  content:"";
+  position:absolute;
+  left:50%; bottom:2px;
+  width:17px; height:10px;
+  border:2px solid currentColor;
+  border-radius:12px 12px 3px 3px;
+  transform:translateX(-50%);
+}
+
+/* keep active icon shapes centered inside pill */
+.tab.active .ico::before,
+.tab.active .ico::after{
+  color:inherit !important;
+}
+
+@media(max-width:430px){
+  .wide-card h3{ font-size:13.6px !important; }
+  .insight-card h3{ font-size:12.8px !important; }
+  .small-card h3{ font-size:12.2px !important; }
+  .tab{ font-size:12px !important; }
+}
+@media(max-height:760px){
+  .wide-card h3{ font-size:12.2px !important; }
+  .insight-card h3{ font-size:11.6px !important; }
+  .wide-card p{ font-size:10px !important; }
+  .small-card h3{ font-size:10.8px !important; }
+  .small-card p{ font-size:9.2px !important; }
+  .tab{ font-size:11px !important; }
+}
+
+
+/* ===== v145 dashboard: palette, nav icon cleanup, avatar logic ===== */
+
+/* Four module cards use reference-like soft blue/green/pink palette */
+.insight-card{
+  background:linear-gradient(135deg,#DDEEF0,#E7F5F1) !important; /* soft blue-green */
+  border-color:rgba(116,154,151,.14) !important;
+}
+.plan-card{
+  background:linear-gradient(135deg,#EFF5C9,#F5F8DE) !important; /* pale green */
+  border-color:rgba(158,173,86,.14) !important;
+}
+.small-card{
+  background:linear-gradient(135deg,#FFEDE2,#FFF3EA) !important; /* peach-pink */
+  border-color:rgba(216,159,131,.12) !important;
+}
+.small-card.reminder{
+  background:linear-gradient(135deg,#F7E9DF,#FFF0E9) !important; /* pink/peach */
+}
+
+/* Top module titles: slightly bigger than v144 but not wrapping awkwardly */
+.wide-card{
+  min-height:90px !important;
+  grid-template-columns:62px 1fr 30px !important;
+}
+.wide-card h3{
+  font-size:clamp(14.8px, 3.95vw, 18px) !important;
+  font-weight:670 !important;
+  color:#343A5E !important;
+  line-height:1.13 !important;
+}
+.insight-card h3{
+  white-space:nowrap !important;
+  font-size:clamp(13.6px, 3.58vw, 16.5px) !important;
+}
+.plan-card h3{
+  white-space:nowrap !important;
+  font-size:clamp(14.3px, 3.8vw, 17.2px) !important;
+}
+.wide-card p{
+  font-size:11.7px !important;
+  color:#707986 !important;
+}
+
+/* Card icons: simple SVG, centered inside larger white circles */
+.card-icon{
+  width:52px !important;
+  height:52px !important;
+  display:grid !important;
+  place-items:center !important;
+  border-radius:50% !important;
+  background:rgba(255,255,255,.60) !important;
+  color:#5B9F8B !important;
+  font-size:0 !important;
+}
+.icon-plan{ color:#B99533 !important; }
+.card-icon svg{
+  width:25px !important;
+  height:25px !important;
+  display:block !important;
+  fill:none !important;
+  stroke:currentColor !important;
+  stroke-width:1.75 !important;
+  stroke-linecap:round !important;
+  stroke-linejoin:round !important;
+  transform:none !important;
+}
+
+/* Bottom small cards text: reasonable, not huge */
+.small-card h3{
+  font-size:clamp(12px, 3.28vw, 14.4px) !important;
+  font-weight:560 !important;
+  color:#3F455F !important;
+  max-width:102px !important;
+  line-height:1.22 !important;
+}
+.small-card p{
+  font-size:10.5px !important;
+  color:#737D8A !important;
+}
+.small-card .mini-go{
+  bottom:10px !important;
+}
+
+/* Avatar: real gender logic display; only koala fallback for prefer-not-to-say/unknown */
+.avatar-v141{
+  background:linear-gradient(180deg,#E8F3D6,#DCEABF) !important;
+  color:#5F8F3A !important;
+  font-family:Calibri,"Segoe UI",Arial,sans-serif !important;
+  font-weight:700 !important;
+}
+.avatar-v141 .avatar-fallback{
+  font-size:20px !important;
+}
+.avatar-v141 .avatar-letter{
+  width:100%;
+  height:100%;
+  display:grid;
+  place-items:center;
+  font-size:18px;
+  color:#fff;
+}
+.avatar-v141.male{ background:linear-gradient(180deg,#CFE3F4,#BFD8ED) !important; }
+.avatar-v141.female{ background:linear-gradient(180deg,#F3D9E2,#EEC7D4) !important; }
+.avatar-v141.koala{ background:linear-gradient(180deg,#E8F3D6,#DCEABF) !important; }
+
+/* Navigation: non-emoji SVG icons; smaller; inactive medium-dark grey; active low-saturation green */
+.tabbar{
+  background:rgba(236,247,226,.82) !important;
+  border:1px solid rgba(95,143,58,.16) !important;
+  box-shadow:0 8px 20px rgba(95,143,58,.055) !important;
+}
+.tab{
+  color:#6E756C !important;       /* medium-deep grey */
+  font-size:11.7px !important;
+  font-weight:500 !important;
+  gap:3px !important;
+}
+.tab .ico.nav-svg{
+  width:20px !important;
+  height:20px !important;
+  display:grid !important;
+  place-items:center !important;
+  color:#6E756C !important;
+  margin:0 !important;
+}
+.tab .ico.nav-svg svg{
+  width:20px !important;
+  height:20px !important;
+  display:block !important;
+  fill:none !important;
+  stroke:currentColor !important;
+  stroke-width:1.9 !important;
+  stroke-linecap:round !important;
+  stroke-linejoin:round !important;
+}
+.tab.active{
+  color:#4F8433 !important;
+  font-weight:740 !important;
+}
+.tab.active .ico.nav-svg{
+  width:42px !important;
+  height:25px !important;
+  border-radius:18px !important;
+  background:#DDEEC7 !important;
+  color:#4F8433 !important;
+}
+.tab.active .ico.nav-svg svg{
+  width:19px !important;
+  height:19px !important;
+}
+
+/* Kill any old CSS-icon pseudo elements that may still exist from v144 */
+.tab .ico::before,
+.tab .ico::after{
+  content:none !important;
+  display:none !important;
+}
+
+@media(max-width:430px){
+  .wide-card h3{ font-size:14.8px !important; }
+  .insight-card h3{ font-size:13.8px !important; }
+  .small-card h3{ font-size:12.4px !important; }
+  .tab{ font-size:11.5px !important; }
+}
+@media(max-height:760px){
+  .wide-card h3{ font-size:13px !important; }
+  .insight-card h3{ font-size:12.4px !important; }
+  .wide-card p{ font-size:10.4px !important; }
+  .small-card h3{ font-size:11px !important; }
+  .tab{ font-size:10.8px !important; }
+}
+
+
+/* ===== v146 dashboard: card text upsize + small-card images + nav one-step larger ===== */
+
+/* Make the two upper-card titles about 4px larger than v145, but keep one line */
+.wide-card{
+  min-height:94px !important;
+  grid-template-columns:64px 1fr 30px !important;
+}
+.wide-card h3{
+  font-size:clamp(17px, 4.45vw, 21px) !important;
+  font-weight:690 !important;
+  color:#343A5E !important;
+  line-height:1.13 !important;
+}
+.insight-card h3{
+  white-space:nowrap !important;
+  font-size:clamp(15.5px, 4.05vw, 19px) !important;
+}
+.plan-card h3{
+  white-space:nowrap !important;
+  font-size:clamp(16px, 4.25vw, 20px) !important;
+}
+.wide-card p{
+  font-size:12.2px !important;
+  color:#707986 !important;
+}
+.insight-card .go{
+  background:rgba(209,242,232,.72) !important;
+  color:#5B9F8B !important;       /* lower saturation */
+}
+
+/* Bottom cards: title occupies full top line area; bigger by about 2px; not too bold */
+.small-card{
+  min-height:128px !important;
+  padding:13px 12px 11px !important;
+}
+.small-card h3{
+  position:relative !important;
+  z-index:4 !important;
+  max-width:145px !important;      /* allow full line area */
+  width:calc(100% - 8px) !important;
+  font-size:clamp(14px, 3.8vw, 16.6px) !important;
+  font-weight:590 !important;
+  color:#3F455F !important;
+  line-height:1.18 !important;
+}
+.small-card p{
+  position:relative !important;
+  z-index:4 !important;
+  max-width:112px !important;
+  font-size:11px !important;
+  color:#737D8A !important;
+}
+.small-card .mini-go{
+  z-index:5 !important;
+  bottom:9px !important;
+}
+.small-card img{
+  position:absolute !important;
+  right:-16px !important;
+  bottom:-6px !important;
+  width:116px !important;
+  height:auto !important;
+  object-fit:contain !important;
+  z-index:1 !important;
+  pointer-events:none !important;
+}
+.small-card.reminder img{
+  right:-18px !important;
+  bottom:-8px !important;
+  width:124px !important;
+}
+
+/* Navigation: one step larger than v145, but not as large as older version */
+.tab{
+  font-size:12.4px !important;
+}
+.tab .ico.nav-svg{
+  width:21.5px !important;
+  height:21.5px !important;
+}
+.tab .ico.nav-svg svg{
+  width:21.5px !important;
+  height:21.5px !important;
+  stroke-width:1.85 !important;
+}
+.tab.active .ico.nav-svg{
+  width:44px !important;
+  height:26px !important;
+}
+.tab.active .ico.nav-svg svg{
+  width:20px !important;
+  height:20px !important;
+}
+
+/* keep non-selected nav medium grey, selected soft green */
+.tab{
+  color:#6E756C !important;
+}
+.tab .ico.nav-svg{
+  color:#6E756C !important;
+}
+.tab.active{
+  color:#4F8433 !important;
+}
+.tab.active .ico.nav-svg{
+  background:#DDEEC7 !important;
+  color:#4F8433 !important;
+}
+
+/* Ensure old emoji/CSS pseudo icon leftovers stay disabled */
+.tab .ico::before,
+.tab .ico::after{
+  content:none !important;
+  display:none !important;
+}
+
+@media(max-width:430px){
+  .wide-card h3{ font-size:17px !important; }
+  .insight-card h3{ font-size:15.5px !important; }
+  .plan-card h3{ font-size:16px !important; }
+  .small-card h3{ font-size:14.4px !important; }
+  .small-card img{ width:112px !important; }
+  .small-card.reminder img{ width:120px !important; }
+  .tab{ font-size:12px !important; }
+}
+@media(max-height:760px){
+  .wide-card h3{ font-size:14.6px !important; }
+  .insight-card h3{ font-size:13.6px !important; }
+  .wide-card p{ font-size:10.6px !important; }
+  .small-card h3{ font-size:12.4px !important; }
+  .small-card p{ font-size:9.8px !important; }
+  .small-card img{ width:96px !important; }
+  .small-card.reminder img{ width:102px !important; }
+  .tab{ font-size:11px !important; }
+}
+
+
+/* ===== v147 dashboard heading/button tune ===== */
+.wide-card{
+  min-height:98px !important;
+}
+.wide-card h3{
+  color:#333C63 !important;
+  line-height:1.10 !important;
+}
+.insight-card h3{
+  font-size:clamp(18px, 4.75vw, 23px) !important; /* + about 2 sizes */
+  font-weight:730 !important;
+}
+.plan-card h3{
+  font-size:clamp(18px, 4.75vw, 23px) !important; /* + about 2 sizes */
+  font-weight:730 !important;
+}
+.wide-card p{
+  font-size:13.2px !important;
+  color:#6D7686 !important;
+}
+.insight-card .go{
+  width:48px !important;
+  height:48px !important;
+  border-radius:50% !important;
+  background:rgba(147, 222, 190, .52) !important; /* greener but low saturation */
+  color:#4F9A79 !important;
+}
+.insight-card .go svg,
+.insight-card .go{
+  box-shadow:none !important;
+}
+@media(max-height:760px){
+  .insight-card h3{ font-size:16.5px !important; }
+  .plan-card h3{ font-size:16.5px !important; }
+  .wide-card p{ font-size:11.2px !important; }
+  .insight-card .go{ width:42px !important; height:42px !important; }
+}
+
+
+/* ===== v148 dashboard: size fix, arrow placement, username, avatar, progress ===== */
+.hello{
+  font-size:clamp(21px, 5.8vw, 28px) !important;
+  font-weight:500 !important;
+  color:#6A9860 !important;
+}
+.avatar-v141{
+  width:46px !important;
+  height:46px !important;
+  border-radius:50% !important;
+  background:#FFFFFF !important;
+  border:1px solid rgba(95,143,58,.18) !important;
+  box-shadow:0 4px 10px rgba(20,25,80,.04) !important;
+}
+.avatar-v141 .avatar-fallback{ font-size:18px !important; }
+
+.section-title h2{
+  font-size:clamp(14px, 3.7vw, 17px) !important;
+  font-weight:520 !important;
+}
+
+.wide-card{
+  position:relative !important;
+  min-height:104px !important;
+  padding:16px 14px !important;
+  align-items:flex-start !important;
+}
+.insight-card{
+  grid-template-columns:62px 1fr 0 !important;
+}
+.plan-card{
+  grid-template-columns:62px 1fr 92px !important;
+}
+.wide-card h3{
+  font-size:clamp(16px, 3.95vw, 18.5px) !important;
+  font-weight:690 !important;
+  line-height:1.12 !important;
+}
+.insight-card h3,
+.plan-card h3{
+  font-size:clamp(16px, 3.95vw, 18.5px) !important;
+  white-space:normal !important;
+}
+.wide-card p{
+  font-size:12px !important;
+  line-height:1.22 !important;
+}
+.insight-card .go{
+  position:absolute !important;
+  right:14px !important;
+  bottom:14px !important;
+  width:38px !important;
+  height:38px !important;
+  font-size:22px !important;
+  background:rgba(147, 222, 190, .36) !important;
+  color:#5D9E82 !important;
+  border-radius:50% !important;
+}
+.progress-wrap{
+  justify-self:end !important;
+  align-self:center !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  gap:6px !important;
+  margin-top:0 !important;
+}
+.progress-cup{
+  width:72px !important;
+  height:72px !important;
+  border-radius:18px !important;
+}
+.progress-cup span{
+  font-size:22px !important;
+  font-weight:750 !important;
+}
+.progress-note{
+  font-family:Calibri,"Segoe UI",Arial,sans-serif !important;
+  font-size:10.5px !important;
+  line-height:1 !important;
+  color:#7D8694 !important;
+  letter-spacing:.01em !important;
+  text-transform:none !important;
+}
+@media(max-width:430px){
+  .hello{ font-size:24px !important; }
+  .wide-card h3,
+  .insight-card h3,
+  .plan-card h3{ font-size:16.8px !important; }
+  .progress-cup{ width:68px !important; height:68px !important; }
+}
+@media(max-height:760px){
+  .hello{ font-size:20px !important; }
+  .wide-card h3,
+  .insight-card h3,
+  .plan-card h3{ font-size:14.8px !important; }
+  .wide-card p{ font-size:10.8px !important; }
+  .insight-card .go{ width:34px !important; height:34px !important; font-size:20px !important; }
+  .progress-cup{ width:62px !important; height:62px !important; }
+  .progress-cup span{ font-size:19px !important; }
+}
+
+
+
+/* ===== v151 dashboard card alignment + progress tuning ===== */
+.insight-card,
+.plan-card{
+  align-items:center !important;
+}
+.insight-card > div:nth-child(2),
+.plan-card > div:nth-child(2){
+  align-self:center !important;
+  display:flex !important;
+  min-height:62px !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+}
+.insight-card > div:nth-child(2) h3,
+.plan-card > div:nth-child(2) h3{
+  margin-bottom:5px !important;
+}
+.plan-card{
+  background:linear-gradient(135deg,rgba(220,238,178,.98),rgba(194,218,143,.90)) !important;
+  border-color:rgba(95,121,79,.10) !important;
+}
+.plan-card .card-icon,
+.plan-card .progress-cup{
+  background:rgba(255,255,255,.62) !important;
+}
+.progress-cup span{
+  font-size:18px !important;
+  font-weight:720 !important;
+}
+.progress-note{
+  font-size:10px !important;
+}
+.avatar-v141.male,
+.avatar-v141.female,
+.avatar-v141.koala{
+  background:rgba(255,255,255,.76) !important;
+}
+.avatar-v141 svg{
+  width:34px !important;
+  height:34px !important;
+  display:block !important;
+}
+@media(max-width:430px){
+  .progress-cup span{ font-size:17px !important; }
+  .insight-card > div:nth-child(2),
+  .plan-card > div:nth-child(2){ min-height:58px !important; }
+}
+@media(max-height:760px){
+  .progress-cup span{ font-size:16px !important; }
+  .insight-card > div:nth-child(2),
+  .plan-card > div:nth-child(2){ min-height:52px !important; }
+}
+
+</style>
+
+<style id="dashboardV181UnboldCards">
+/* v181: only unbold Key insights + Week 1 Plan titles */
+.insight-card h3,
+.plan-card h3{
+  font-weight:540!important;
+}
+</style>
+
+<style id="dashboardV184InsightRow">
+/* v184: keep title on one line without changing size */
+.insight-card > div:nth-child(2){min-width:0!important;max-width:calc(100% - 56px)!important;}
+.insight-card h3{white-space:nowrap!important;letter-spacing:-0.01em!important;max-width:100%!important;}
+</style>
+
+<style id="dashboardV192GenderAvatarAndGoals">
+.avatar-v192svg{width:100%;height:100%;display:block;}
+.avatar-v157btn .avatar-v192svg{width:100%;height:100%;}
+</style>
+
+<style id="dashboardV222RestoreFinal">
+.goal-sheet-v172{background:#FFFFFF!important;padding-bottom:calc(22px + env(safe-area-inset-bottom))!important;}
+.goal-modal-v172{align-items:flex-end!important;padding-bottom:calc(18px + env(safe-area-inset-bottom))!important;}
+.insight-card h3,.plan-card h3{font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,-apple-system,sans-serif!important;font-weight:500!important;letter-spacing:0!important;}
+.tabbar{position:fixed!important;left:50%!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:min(390px,calc(100vw - 36px))!important;z-index:5000!important;}
+</style>
+
+<style id="dashboardV224GoalModalBottomSheet">
+.goal-modal-v172{
+  align-items:flex-end!important;
+  padding:12px 12px calc(92px + env(safe-area-inset-bottom))!important;
+  box-sizing:border-box!important;
+}
+.goal-sheet-v172{
+  background:#FFFFFF!important;
+  width:min(410px,100%)!important;
+  max-height:calc(100dvh - 124px)!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+  padding:18px 16px calc(16px + env(safe-area-inset-bottom))!important;
+  border-radius:28px 28px 24px 24px!important;
+  box-sizing:border-box!important;
+}
+#goalPickerBodyV172{
+  flex:1 1 auto!important;
+  overflow-y:auto!important;
+  padding-bottom:12px!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+.goal-save-v172{
+  position:static!important;
+  flex:0 0 auto!important;
+  bottom:auto!important;
+  margin:12px 0 0!important;
+  width:100%!important;
+  min-height:50px!important;
+}
+@media(max-width:430px){
+  .goal-modal-v172{padding:12px 12px calc(92px + env(safe-area-inset-bottom))!important;}
+  .goal-sheet-v172{max-height:calc(100dvh - 124px)!important;}
+}
+</style>
+
+
+<style id="dashboardV226MicroFixes">
+.goal-check{
+  cursor:pointer!important;
+  pointer-events:auto!important;
+  position:relative!important;
+  z-index:6!important;
+  user-select:none!important;
+}
+.goal-check::after{
+  content:""!important;
+  position:absolute!important;
+  inset:-12px!important;
+  border-radius:50%!important;
+}
+.plan-card .progress-cup{overflow:hidden!important;}
+.plan-card .water{
+  transform-origin:50% 100%!important;
+  animation:dashboardWaterBobV226 2.45s ease-in-out infinite!important;
+  will-change:transform,height!important;
+}
+.plan-card .water::before{
+  animation:dashboardWaterWaveV226 2.1s ease-in-out infinite!important;
+  will-change:transform;
+}
+@keyframes dashboardWaterBobV226{
+  0%,100%{transform:translateY(0) scaleY(1);}
+  35%{transform:translateY(-2px) scaleY(1.03);}
+  70%{transform:translateY(2px) scaleY(.985);}
+}
+@keyframes dashboardWaterWaveV226{
+  0%,100%{transform:translateX(0) rotate(0deg);}
+  50%{transform:translateX(12px) rotate(-2deg);}
+}
+.small-card.reminder img{
+  transform-origin:48% 82%!important;
+  animation:dashboardKoalaWaveV226 2s ease-in-out infinite!important;
+  will-change:transform;
+}
+@keyframes dashboardKoalaWaveV226{
+  0%,62%,100%{transform:rotate(0deg) translateY(0) scale(1);}
+  70%{transform:rotate(-10deg) translateY(-5px) scale(1.05);}
+  78%{transform:rotate(12deg) translateY(-4px) scale(1.05);}
+  86%{transform:rotate(-8deg) translateY(-2px) scale(1.03);}
+  94%{transform:rotate(6deg) translateY(0) scale(1.02);}
+}
+</style>
+
+
+<style id="dashboardV227OnlyRequestedFixes">
+/* v227 only: wider goal cards, full-card goal toggle, water fill no bottom gap */
+.goal-card{
+  flex:0 0 152px!important;
+  cursor:pointer!important;
+  -webkit-tap-highlight-color:transparent!important;
+}
+@media(max-width:430px){
+  .goal-card{flex-basis:150px!important;}
+}
+@media(max-height:760px){
+  .goal-card{flex-basis:143px!important;}
+}
+.plan-card .progress-cup{
+  overflow:hidden!important;
+  isolation:isolate!important;
+}
+.plan-card .water{
+  left:-2px!important;
+  right:-2px!important;
+  bottom:-4px!important;
+  width:auto!important;
+  min-height:4px!important;
+  border-bottom-left-radius:18px!important;
+  border-bottom-right-radius:18px!important;
+}
+</style>
+
+
+<style id="dashboardV230ProgressWarmYellowFix">
+/* v230: warm yellow outline + more saturated water */
+.plan-card .progress-cup span{
+  color:#FFFFFF!important;
+  -webkit-text-stroke:.75px rgba(255,183,28,.92)!important;
+  text-shadow:
+    0 1px 2px rgba(255,154,0,.46),
+    1px 0 0 rgba(255,191,34,.88),
+    -1px 0 0 rgba(255,191,34,.88),
+    0 -1px 0 rgba(255,214,74,.78)!important;
+}
+.plan-card .water{
+  background:linear-gradient(180deg,#FFD94F 0%,#FFBF2E 54%,#FF9E1A 100%)!important;
+}
+.plan-card .water::before{
+  background:rgba(255,213,72,.38)!important;
+}
+</style>
+
+
+<style id="dashboardV231SoftProgressText">
+/* v231: soften yellow outline only */
+.plan-card .progress-cup span{
+  -webkit-text-stroke:.22px rgba(255,196,54,.46)!important;
+  text-shadow:
+    0 1px 1.2px rgba(180,120,0,.22),
+    0 0 2px rgba(255,211,72,.32)!important;
+}
+</style>
+
+
+<style id="dashboardV232ReminderKoalaGentleWave">
+/* v232: Koala Buddy card image waves once every 5s, medium strength */
+.small-card.reminder img{
+  transform-origin:48% 82%!important;
+  animation:dashboardKoalaWaveV232 5s ease-in-out infinite!important;
+  will-change:transform;
+}
+@keyframes dashboardKoalaWaveV232{
+  0%,74%,100%{transform:rotate(0deg) translateY(0) scale(1);}
+  78%{transform:rotate(-6deg) translateY(-3px) scale(1.025);}
+  82%{transform:rotate(7deg) translateY(-3px) scale(1.025);}
+  86%{transform:rotate(-5deg) translateY(-2px) scale(1.015);}
+  90%{transform:rotate(4deg) translateY(-1px) scale(1.01);}
+  94%{transform:rotate(0deg) translateY(0) scale(1);}
+}
+</style>
+
+</head>
+<body>
+  <main class="dash-app">
+    <header class="dash-head">
+      <div class="user-block-v141">
+        <div class="avatar-v141" id="userAvatarV141"><div class="avatar-v157btn"><svg class="avatar-neutral-v193" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#EEF2F6"/><circle cx="24" cy="18" r="6.2" fill="none" stroke="#68717E" stroke-width="2.1"/><path d="M14 36.5c2.1-6.5 5.6-9.7 10-9.7s7.9 3.2 10 9.7" fill="none" stroke="#68717E" stroke-width="2.25" stroke-linecap="round"/></svg></div></div>
+        <h1 class="hello" id="helloTitle">Hello, User</h1>
+      </div>
+      <button class="bell" aria-label="Notifications" type="button" onclick="window.location.href='reminders.html'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      </button>
+    </header>
+
+    <section>
+      <div class="section-title">
+        <h2 id="weeklyGoalsTitle">User’s Weekly Goals</h2>
+        <a class="round-arrow" href="weekly-plan.html" aria-label="Open weekly plan">›</a>
+      </div>
+
+      
+      <div class="goal-scroll" id="goalScroll"><article class="goal-card add-goal-card-v174" role="button" tabindex="0" aria-label="Add weekly goals"><div class="goal-main"><strong>Add weekly goals</strong><span>Tap to choose goals for your dashboard.</span><div class="add-arrow">›</div></div></article></div>
+
+    </section>
+
+    <a class="wide-card insight-card" href="risk-insights.html">
+      <div class="card-icon icon-insight" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M8.4 14.7A5.5 5.5 0 1 1 15.6 14.7c-.8.6-1.1 1.3-1.2 2H9.6c-.1-.7-.4-1.4-1.2-2Z"/></svg></div>
+      <div><h3>Key insights from your profile</h3><p>See what matters most for you right now.</p></div>
+      <div class="go">›</div>
+    </a>
+
+    <a class="wide-card plan-card" href="weekly-plan.html">
+      <div class="card-icon icon-plan" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="13" rx="3"/><path d="M8 4v4M16 4v4M5 10h14"/><path d="M8.5 14h.1M12 14h.1M15.5 14h.1M8.5 17h.1M12 17h.1"/></svg></div>
+      <div><h3 id="weekPlanTitle">User’s Week 1 Plan</h3><p>Week 1 of 8</p></div>
+      <div class="progress-wrap"><div class="progress-cup"><div class="water"></div><span id="progressNum">35%</span></div><div class="progress-note">YOUR PROGRESS</div></div>
+    </a>
+
+    <section class="small-grid">
+      <a class="small-card" href="personalised-followup.html">
+        <h3>Make your plan fit you better</h3>
+        <span class="mini-go">›</span>
+        <img src="assets/dash-questionnaire-koala.png" alt="" />
+      </a>
+      <a class="small-card reminder" href="koala-buddy.html">
+        <h3>Koala Buddy Reminder</h3>
+        <p>Time to stand up and move!</p>
+        <span class="mini-go" style="color:#1898E8">›</span>
+        <img src="assets/dash-reminder-koala.png" alt="" />
+      </a>
+    </section>
+
+    <nav class="tabbar" aria-label="Main navigation">
+      <a class="tab active" href="dashboard.html">
+        <span class="ico nav-svg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10.5V20h11v-9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home
+      </a>
+      <a class="tab" href="risk-insights.html">
+        <span class="ico nav-svg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M8.4 14.7A5.5 5.5 0 1 1 15.6 14.7c-.8.6-1.1 1.3-1.2 2H9.6c-.1-.7-.4-1.4-1.2-2Z"/></svg></span>Insights
+      </a>
+      <a class="tab" href="weekly-plan.html">
+        <span class="ico nav-svg" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="13" rx="3"/><path d="M8 4v4M16 4v4M5 10h14"/><path d="M8.5 14h.1M12 14h.1M15.5 14h.1M8.5 17h.1M12 17h.1"/></svg></span>Plan
+      </a>
+      <a class="tab" href="get-involved.html">
+        <span class="ico nav-svg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.2-7-9.4A4 4 0 0 1 12 8a4 4 0 0 1 7- -2.6C19 15.8 12 20 12 20Z"/></svg></span>Support
+      </a>
+      <a class="tab" href="profile.html">
+        <span class="ico nav-svg" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg></span>Profile
+      </a>
+    </nav>
+  </main>
+
+<script id="v142-dashboard-final-polish">
+(function(){
+  function polishDashboardV142(){
+    document.querySelectorAll('.tab').forEach(tab => {
+      const label = tab.textContent.trim().toLowerCase();
+      const ico = tab.querySelector('.ico');
+      if (!ico) return;
+      if (label.endsWith('insights')) ico.textContent = '💡';
+      if (label.endsWith('plan')) ico.textContent = '📅';
+      if (label.endsWith('profile')) ico.textContent = '👤';
+    });
+
+    document.querySelectorAll('.goal-card').forEach(card => {
+      const strong = card.querySelector('.goal-main strong');
+      const span = card.querySelector('.goal-main span');
+      const t = (strong?.textContent || '').toLowerCase();
+      const s = (span?.textContent || '').toLowerCase();
+      if (t.includes('delay') || s.includes('cigarette')) {
+        if (strong) strong.textContent = 'Pause first';
+        if (span) span.textContent = 'try a 5-min walk';
+      }
+      if (t.includes('walk first') || s.includes('before one cigarette')) {
+        if (strong) strong.textContent = 'Small reset';
+        if (span) span.textContent = 'breathe, walk, or sip water';
+      }
+    });
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    setTimeout(polishDashboardV142, 80);
+    setTimeout(polishDashboardV142, 400);
+    setTimeout(polishDashboardV142, 1000);
+  });
+})();
+</script>
+
+
+<script id="v144-dashboard-icon-guard">
+(function(){
+  function guardV144(){
+    const labels = ['Home','Insights','Plan','Support','Profile'];
+    document.querySelectorAll('.tabbar .tab').forEach((tab, i) => {
+      const ico = tab.querySelector('.ico');
+      if (!ico) return;
+      ico.textContent = '';
+      ico.className = 'ico ' + ['ico-home','ico-insights','ico-plan','ico-support','ico-profile'][i];
+      const label = labels[i];
+      // preserve the icon span and replace text node cleanly
+      Array.from(tab.childNodes).forEach(n => { if (n.nodeType === 3) n.remove(); });
+      tab.appendChild(document.createTextNode(label));
+    });
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    setTimeout(guardV144, 50);
+    setTimeout(guardV144, 400);
+    setTimeout(guardV144, 1000);
+  });
+})();
+</script>
+
+
+
+
+
+
+
+
+
+<script src="assets/mobile-app-nav.js" data-active="home"></script>
+
+<style id="dashboardTuneV154">
+/* ===== v154 dashboard typography + avatar refinement ===== */
+.section-title h2{font-size:clamp(18px,4.85vw,23px)!important;font-weight:730!important;letter-spacing:0!important;color:#333C63!important;font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,-apple-system,sans-serif!important;}
+.goal-card{min-height:132px!important; padding:18px 14px 14px!important;}
+.goal-main strong{font-size:16px!important; line-height:1.08!important; font-weight:760!important; color:#15184F!important;}
+.goal-main span{font-size:12.5px!important; line-height:1.3!important; color:#5F6776!important;}
+.goal-status{font-size:12.5px!important;}
+.goal-check{width:22px!important;height:22px!important;font-size:13px!important;}
+.wide-card h3{font-size:clamp(18px,4.9vw,22px)!important; line-height:1.12!important; font-weight:740!important;}
+.wide-card p{font-size:14px!important; line-height:1.32!important;}
+.small-card h3{font-size:18px!important; line-height:1.16!important; font-weight:740!important;}
+.small-card p{font-size:14px!important; line-height:1.3!important;}
+.progress-note{font-size:10px!important;} /* keep small */
+.avatar-v141{width:48px!important;height:48px!important;border:none!important;box-shadow:0 6px 14px rgba(20,25,80,.08)!important;background:transparent!important;overflow:hidden!important;}
+.avatar-v154svg{width:48px;height:48px;display:block;}
+@media(max-width:430px){
+  .section-title h2{font-size:20px!important;}
+  .goal-main strong{font-size:15.5px!important;}
+  .goal-main span,.goal-status{font-size:12px!important;}
+  .wide-card h3{font-size:19px!important;}
+  .wide-card p,.small-card p{font-size:13.4px!important;}
+  .small-card h3{font-size:17px!important;}
+}
+@media(max-height:760px){
+  .goal-card{min-height:118px!important;}
+  .goal-main strong{font-size:14.6px!important;}
+  .goal-main span,.goal-status{font-size:11.4px!important;}
+  .wide-card h3,.section-title h2{font-size:17px!important;}
+  .wide-card p,.small-card p{font-size:12px!important;}
+  .small-card h3{font-size:15.5px!important;}
+}
+</style>
+
+
+<style id="dashboardV155Adjust">
+/* v155 dashboard fine tune */
+.insight-card h3, .plan-card h3{font-size:clamp(17px,4.55vw,20.5px)!important;}
+.plan-card{background:linear-gradient(135deg,rgba(231,236,210,.98),rgba(223,230,202,.92))!important;border-color:rgba(95,121,79,.08)!important;}
+.small-card h3{font-weight:560!important;}
+</style>
+
+<style id="dashboardV157Final">
+/* v157 dashboard text + stable avatar */
+.insight-card h3,.plan-card h3{font-size:clamp(15.2px,4.0vw,17.4px)!important;font-weight:680!important;}
+.small-card h3{font-size:15.3px!important;font-weight:540!important;line-height:1.16!important;}
+.small-card.reminder h3,.small-card h3{font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,-apple-system,sans-serif!important;}
+.small-card p{font-size:12.8px!important;font-weight:500!important;}
+.avatar-v141{cursor:pointer!important;background:transparent!important;}
+.avatar-v141 > svg, .avatar-v141 > .avatar-fallback, .avatar-v141 > .avatar-letter{display:none!important;}
+.avatar-v157btn{width:48px;height:48px;border-radius:18px;overflow:hidden;display:grid;place-items:center;background:rgba(255,255,255,.78);box-shadow:0 6px 14px rgba(20,25,80,.08);border:1px solid rgba(20,25,80,.05);}
+.avatar-v157btn img{width:100%;height:100%;object-fit:cover;display:block;}
+.avatar-v157initial{width:100%;height:100%;display:grid;place-items:center;font-size:22px;font-weight:800;color:#505975;background:linear-gradient(180deg,#FFFFFF,#F0F2F7);}
+</style>
+<style id="dashboardV163TypeTune">
+/* v163 dashboard typography tune */
+.section-title h2{color:#2B2E36!important;}
+.goal-main strong{color:#2B2E36!important;}
+.insight-card h3,.plan-card h3,.small-card h3{font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,-apple-system,sans-serif!important;}
+</style>
+
+<style id="dashboardV166Compact">
+/* v166 compact dashboard cards */
+.goal-card{min-height:92px!important;padding:10px 13px 9px!important;}
+.goal-main strong{font-size:14.4px!important;line-height:1.05!important;color:#252936!important;}
+.goal-main span{font-size:11.3px!important;line-height:1.18!important;margin-top:3px!important;}
+.goal-status{font-size:11px!important;line-height:1.1!important;margin-top:5px!important;}
+.goal-check{width:19px!important;height:19px!important;font-size:11px!important;}
+.wide-card{min-height:88px!important;padding:13px 14px!important;}
+.insight-card,.plan-card{align-items:center!important;}
+.insight-card > div:nth-child(2),.plan-card > div:nth-child(2){min-height:48px!important;}
+.progress-cup{width:60px!important;height:60px!important;border-radius:16px!important;}
+.progress-cup span{font-size:15.5px!important;}
+.progress-wrap{gap:4px!important;}
+@media(max-width:430px){.goal-card{min-height:88px!important}.wide-card{min-height:84px!important}.progress-cup{width:58px!important;height:58px!important;}}
+@media(max-height:760px){.goal-card{min-height:82px!important}.wide-card{min-height:78px!important}.goal-main strong{font-size:13px!important}.goal-main span,.goal-status{font-size:10.4px!important}.progress-cup{width:54px!important;height:54px!important;}}
+</style>
+
+<style id="dashboardV168Tune">
+/* v168 dashboard sizing + arrows */
+.hello{font-size:clamp(18px,4.9vw,23px)!important;}
+.avatar-v141{width:34px!important;height:34px!important;min-width:34px!important;border-radius:14px!important;}
+.avatar-v157btn{width:34px!important;height:34px!important;border-radius:13px!important;}
+.avatar-v157initial{font-size:17px!important;}
+.section-title h2{font-size:clamp(20px,5.5vw,25px)!important;color:#252936!important;}
+.goal-main strong{color:#252936!important;}
+.insight-card .go{width:34px!important;height:34px!important;right:14px!important;bottom:14px!important;font-size:20px!important;border-radius:50%!important;}
+.insight-card .go svg{width:18px!important;height:18px!important;}
+@media(max-width:430px){.hello{font-size:21px!important}.section-title h2{font-size:22px!important}.avatar-v141,.avatar-v157btn{width:34px!important;height:34px!important;}}
+@media(max-height:760px){.hello{font-size:18px!important}.section-title h2{font-size:19px!important}.avatar-v141,.avatar-v157btn{width:32px!important;height:32px!important;}}
+</style>
+
+<style id="dashboardV169ArrowTune">
+/* v169 dashboard arrow + factor wording tune */
+.insight-card .go,
+.wide-card .go,
+.mini-go,
+.round-arrow{
+  width:32px!important;
+  height:32px!important;
+  min-width:32px!important;
+  min-height:32px!important;
+  border-radius:50%!important;
+  font-size:20px!important;
+  line-height:1!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+}
+.insight-card .go{right:14px!important;bottom:14px!important;}
+</style>
+
+<style id="dashboardV171Final">
+/* v171 dashboard final arrow + text sizing */
+.insight-card h3,.plan-card h3{
+  font-size:clamp(14.5px,3.75vw,16.4px)!important;
+  font-weight:660!important;
+  line-height:1.12!important;
+}
+.insight-card p,.plan-card p{
+  font-size:11.6px!important;
+  line-height:1.22!important;
+}
+.round-arrow,.wide-card .go,.insight-card .go,.mini-go{
+  width:27px!important;
+  height:27px!important;
+  min-width:27px!important;
+  min-height:27px!important;
+  border-radius:50%!important;
+  font-size:17px!important;
+  line-height:1!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+}
+.insight-card .go{right:12px!important;bottom:12px!important;}
+.mini-go{right:12px!important;top:12px!important;}
+.round-arrow{font-size:18px!important;}
+@media(max-width:430px){
+  .insight-card h3,.plan-card h3{font-size:15px!important;}
+  .insight-card p,.plan-card p{font-size:11.2px!important;}
+}
+</style>
+
+<style id="dashboardV172GoalPicker">
+/* v172 dashboard: factor goals + consistent arrows */
+.section-title h2{font-size:clamp(20px,5.2vw,25px)!important;color:#22283C!important;}
+.goal-main strong{color:#22283C!important;}
+.insight-card h3,.plan-card h3{font-size:clamp(14.8px,3.9vw,17px)!important;font-weight:660!important;}
+.insight-card p,.plan-card p{font-size:12.4px!important;line-height:1.25!important;}
+.round-arrow,.go,.mini-go{width:32px!important;height:32px!important;min-width:32px!important;font-size:20px!important;line-height:1!important;border-radius:50%!important;display:grid!important;place-items:center!important;}
+.insight-card .go{right:15px!important;bottom:15px!important;width:32px!important;height:32px!important;font-size:20px!important;}
+.goal-modal-v172{position:fixed;inset:0;background:rgba(16,21,79,.20);display:none;z-index:100000;align-items:flex-end;justify-content:center;padding:18px;box-sizing:border-box;}
+.goal-modal-v172.open{display:flex;}
+.goal-sheet-v172{width:min(410px,100%);max-height:78dvh;overflow-y:auto;background:#F7F4EA;border:1px solid rgba(20,25,80,.08);border-radius:28px 28px 24px 24px;box-shadow:0 24px 60px rgba(20,25,80,.16);padding:18px 16px 16px;box-sizing:border-box;}
+.goal-sheet-head-v172{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px;}
+.goal-sheet-head-v172 h3{margin:0;color:#22283C;font-size:20px;line-height:1.1;font-weight:760;}
+.goal-sheet-head-v172 p{margin:5px 0 0;color:#677184;font:13px/1.3 Calibri,"Segoe UI",Arial,sans-serif;}
+.goal-close-v172{width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.72);font-size:22px;color:#4F5868;cursor:pointer;}
+.goal-factor-v172{margin:12px 0 14px;}
+.goal-factor-v172 h4{margin:0 0 8px;color:#516B47;font-size:15px;line-height:1.1;font-weight:760;}
+.goal-options-v172{display:grid;gap:8px;}
+.goal-choice-v172{border:1px solid rgba(20,25,80,.08);background:rgba(255,255,255,.68);border-radius:16px;padding:11px 12px;display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:center;text-align:left;cursor:pointer;font:13px/1.25 Calibri,"Segoe UI",Arial,sans-serif;color:#404A57;}
+.goal-choice-v172 strong{display:block;color:#22283C;font-size:14px;margin-bottom:2px;}
+.goal-choice-v172 .tick{width:20px;height:20px;border-radius:7px;border:1.7px solid #AFB8A8;background:#fff;box-sizing:border-box;}
+.goal-choice-v172.selected{background:#EFF5D1;border-color:#DCE8B0;}
+.goal-choice-v172.selected .tick{background:#CFE3A2;border-color:#BFD669;box-shadow:inset 0 0 0 4px #fff;}
+.goal-save-v172{position:sticky;bottom:0;margin-top:14px;width:100%;min-height:50px;border:0;border-radius:17px;background:#DCE9AE;color:#264B31;font:800 15px Calibri,"Segoe UI",Arial,sans-serif;cursor:pointer;box-shadow:0 10px 20px rgba(117,137,75,.12);}
+@media(max-width:430px){.goal-sheet-v172{max-height:82dvh}.goal-modal-v172{padding:12px}}
+</style>
+<div class="goal-modal-v172" id="goalModalV172" aria-hidden="true">
+  <div class="goal-sheet-v172" role="dialog" aria-label="Choose weekly goals">
+    <div class="goal-sheet-head-v172"><div><h3>Choose homepage goals</h3><p>Each focus has three suggested goals. Pick two to show on your dashboard.</p></div><button class="goal-close-v172" type="button" aria-label="Close">×</button></div>
+    <div id="goalPickerBodyV172"></div>
+    <button class="goal-save-v172" type="button">Save homepage goals</button>
+  </div>
+</div>
+
+
+<style id="dashboardV177PlanProgressAndArrow">
+/* v177: key insights arrow smaller and plan progress linked to weekly-plan completion */
+.insight-card .go{
+  width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important;
+  font-size:15px!important;line-height:1!important;border-radius:50%!important;padding:0!important;
+  display:grid!important;place-items:center!important;align-self:center!important;
+}
+</style>
+
+
+
+<style id="dashboardV178CompactTitles">
+/* v178: compact dashboard title typography */
+#weeklyGoalsTitle{
+  font-size:clamp(13px,3.45vw,17px)!important;
+  line-height:1.08!important;
+  font-weight:520!important;
+}
+.insight-card h3,.plan-card h3{
+  font-size:clamp(12px,3.25vw,16px)!important;
+  line-height:1.1!important;
+  font-weight:600!important;
+}
+.insight-card p,.plan-card p{
+  font-size:10.2px!important;
+  line-height:1.22!important;
+}
+.insight-card .go,.wide-card .go{
+  width:23px!important;
+  height:23px!important;
+  min-width:23px!important;
+  min-height:23px!important;
+  font-size:14px!important;
+  line-height:1!important;
+  border-radius:50%!important;
+}
+.wide-card{grid-template-columns:48px minmax(0,1fr) 28px!important;}
+.plan-card{grid-template-columns:48px minmax(0,1fr) 70px!important;}
+@media(max-width:430px){
+  #weeklyGoalsTitle{font-size:13px!important;}
+  .insight-card h3,.plan-card h3{font-size:12px!important;}
+  .insight-card p,.plan-card p{font-size:10px!important;}
+}
+</style>
+
+<style id="dashboardV179OnlyRequestedTune">
+/* v179: targeted dashboard tune only */
+#weeklyGoalsTitle{
+  font-size:clamp(14px,3.75vw,18px)!important;
+  line-height:1.08!important;
+  font-weight:720!important;
+  color:#252936!important;
+}
+.insight-card h3,.plan-card h3{
+  font-weight:720!important;
+}
+.insight-card .go,.wide-card .go,.round-arrow{
+  width:27px!important;
+  height:27px!important;
+  min-width:27px!important;
+  min-height:27px!important;
+  font-size:17px!important;
+  line-height:1!important;
+  border-radius:50%!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+}
+.insight-card .go{right:12px!important;bottom:12px!important;align-self:center!important;}
+.small-card.reminder p{
+  font-family:Calibri,"Segoe UI",Arial,sans-serif!important;
+  font-size:10.2px!important;
+  line-height:1.22!important;
+  font-weight:500!important;
+  color:#5F6776!important;
+  margin-top:4px!important;
+}
+</style>
+
+
+<style id="dashboardV182FinalWeights">
+/* v182: keep Key insights / Week 1 Plan NOT bold */
+.insight-card h3,
+.plan-card h3{
+  font-weight:500!important;
+}
+</style>
+
+
+<style id="dashboardV187TitleFontProgress">
+/* v187: restore welcome-style font for these card titles, keep them not bold */
+.insight-card h3,
+.plan-card h3{
+  font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,-apple-system,sans-serif!important;
+  font-weight:500!important;
+  letter-spacing:.01em!important;
+}
+.plan-card .progress-note,
+.plan-card .progress-label,
+.progress-note,
+.progress-label{
+  text-transform:uppercase!important;
+}
+</style>
+
+
+
+<style id="dashboardV188FinalFixes">
+/* v188: hide weekly goal cards until the final dynamic render is stable */
+#goalScroll{visibility:visible!important;}
+/* restore the two requested card colours */
+.insight-card{
+  background:linear-gradient(135deg,#E3F1F4 0%,#D7EBEE 100%)!important;
+  border-color:rgba(105,142,150,.12)!important;
+}
+.plan-card{
+  background:linear-gradient(135deg,#E4EECF 0%,#D7E5BA 100%)!important;
+  border-color:rgba(95,121,79,.13)!important;
+}
+.insight-card .card-icon{background:rgba(255,255,255,.62)!important;color:#4F8D95!important;}
+.plan-card .card-icon{background:rgba(255,255,255,.62)!important;color:#D5A11E!important;}
+.insight-card h3,.plan-card h3,#weekPlanTitle{
+  font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,-apple-system,sans-serif!important;
+  font-weight:560!important;
+  color:#10154F!important;
+  letter-spacing:.01em!important;
+}
+#weeklyGoalsTitle{
+  font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,-apple-system,sans-serif!important;
+}
+.plan-card .progress-note,.progress-note,.progress-label{
+  white-space:nowrap!important;
+  font-size:8.6px!important;
+  line-height:1!important;
+  letter-spacing:.025em!important;
+  text-transform:uppercase!important;
+}
+.plan-card .progress-wrap{min-width:64px!important;}
+@media(max-width:430px){.plan-card .progress-note,.progress-note,.progress-label{font-size:7.6px!important;letter-spacing:.01em!important;line-height:1!important;white-space:nowrap!important;text-transform:uppercase!important;}}
+</style>
+
+
+<style id="dashboardV189FinalTargeted">
+/* v189: no weekly-goal flicker from delayed hidden state */
+body #goalScroll{visibility:visible!important;}
+#goalScroll,.goal-card,.goal-card *{animation:none!important;transition:none!important;}
+/* v189: restore requested blue/green cards */
+.insight-card{
+  background:linear-gradient(135deg,#E3F1F4 0%,#D7EBEE 100%)!important;
+  border-color:rgba(105,142,150,.12)!important;
+}
+.plan-card{
+  background:linear-gradient(135deg,#E1ECC9 0%,#D3E2AF 100%)!important;
+  border-color:rgba(95,121,79,.15)!important;
+}
+.insight-card .card-icon{background:rgba(255,255,255,.62)!important;color:#4F8D95!important;}
+.plan-card .card-icon{background:rgba(255,255,255,.62)!important;color:#D5A11E!important;}
+/* v189: use the same rounded welcome/Weekly Goals font family */
+.insight-card h3,
+.plan-card h3,
+#weekPlanTitle{
+  font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,-apple-system,BlinkMacSystemFont,sans-serif!important;
+  font-weight:520!important;
+  color:#10154F!important;
+  letter-spacing:.005em!important;
+  line-height:1.08!important;
+}
+.plan-card .progress-note,.progress-note,.progress-label{
+  font-size:7.7px!important;
+  line-height:1!important;
+  letter-spacing:.018em!important;
+  white-space:nowrap!important;
+  text-transform:uppercase!important;
+}
+.plan-card .progress-wrap{min-width:66px!important;}
+@media(max-width:430px){.plan-card .progress-note,.progress-note,.progress-label{font-size:7.6px!important;letter-spacing:.01em!important;line-height:1!important;white-space:nowrap!important;text-transform:uppercase!important;}}
+</style>
+
+
+
+
+
+
+<style id="dashboardCleanFinalV194">
+.avatar-v157btn{width:34px!important;height:34px!important;border-radius:13px!important;overflow:hidden;display:grid!important;place-items:center;background:rgba(255,255,255,.78)!important;box-shadow:0 6px 14px rgba(20,25,80,.08)!important;border:1px solid rgba(20,25,80,.05)!important;}
+.avatar-neutral-clean{width:100%;height:100%;display:block;}
+.add-goal-card-v174{background:#F1F7E3!important;border:1.6px dashed rgba(95,121,79,.42)!important;box-shadow:none!important;min-height:78px!important;}
+.add-goal-card-v174 .goal-main strong{color:#4D6741!important;}
+.add-goal-card-v174 .goal-main span{color:#6E7B67!important;}
+.add-goal-card-v174 .add-arrow{position:absolute!important;right:12px!important;bottom:12px!important;color:#5F794F!important;font-size:22px!important;line-height:1!important;}
+.small-card{position:relative!important;}
+.small-card .mini-go{left:12px!important;right:auto!important;bottom:12px!important;top:auto!important;width:32px!important;height:32px!important;min-width:32px!important;border-radius:50%!important;display:grid!important;place-items:center!important;font-size:20px!important;line-height:1!important;}
+.plan-card .progress-note{font-size:7.6px!important;letter-spacing:.01em!important;line-height:1!important;white-space:nowrap!important;text-transform:uppercase!important;}
+.insight-card h3,.plan-card h3,#weeklyGoalsTitle{font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,-apple-system,sans-serif!important;}
+</style>
+<script id="dashboardCleanFinalV194">
+(function(){
+  const SELECTED='mha.dashboard.selectedGoals.v172';
+  const CHECKS='mha.dashboard.goalChecks';
+  const EDITED='mha.dashboard.goals.userEdited';
+  const GOAL_VERSION='mha.dashboard.goals.version.v199';
+  const FACTOR_GOALS={
+    longSitting:{label:'Long sitting',goals:[['Stand-up pause','stand or walk every 30–45 min','stand-pause'],['2-min stretch','after long sitting','stretch'],['Desk reset','relax shoulders and change position','desk-reset']]},
+    lowActivity:{label:'Low activity',goals:[['10-min walk','3 days this week','short-walk'],['Easy strength','2 gentle sessions','strength'],['Movement snack','one tiny active break daily','movement-snack']]},
+    bmi:{label:'High BMI',goals:[['Gentle walk','short and low-impact','gentle-walk'],['Easy strength','support back muscles gently','bmi-strength'],['Water with meals','small routine support','water-meals']]},
+    smoking:{label:'Smoking',goals:[['Pause first','try a 5-min walk','smoke-delay'],['Small reset','breathe, walk, or sip water','walk-first'],['Craving reset','gum, water, or a short walk','craving-reset']]},
+    mood:{label:'Mental health',goals:[['Mood check','1 quick note daily','mood-check'],['Breathing break','2 min when tense','breathing'],['Calm walk','short walk when stress builds','calm-walk']]},
+    sleep:{label:'Sleep routine',goals:[['Same bedtime','±30 min where possible','bedtime'],['Screen pause','10 min before bed','screen-pause'],['Wind-down stretch','gentle reset before sleep','winddown-stretch']]},
+    work:{label:'Work demands',goals:[['Lift reset','pause before heavy tasks','lift-reset'],['Posture change','switch position often','posture-change'],['Recovery minute','relax back after work blocks','recovery-minute']]}
+  };
+  function readJSON(keys){for(const k of keys){try{const raw=localStorage.getItem(k)||sessionStorage.getItem(k);if(raw){const o=JSON.parse(raw);if(o&&typeof o==='object')return o;}}catch(e){}}return {};}
+  function cap(s){s=String(s||'').trim();if(!s)return'User';return s.split(/\s+/).map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join(' ');}
+  function userName(){
+    const sources=[
+      readJSON(['mha.session']),
+      readJSON(['mha.userProfile']),
+      readJSON(['mha.demoProfile']),
+      readJSON(['mha.q1Answers'])
+    ];
+    const clean=v=>String(v||'').replace(/[._-]+/g,' ').trim();
+    let n='';
+    for(const s of sources){
+      const vals=[s.fullName,s.name,s.displayName,s.username];
+      for(const v of vals){
+        const c=clean(v);
+        if(c && !/^user$/i.test(c)){n=c;break;}
+      }
+      if(n)break;
+    }
+    if(!n){
+      for(const s of sources){
+        const e=String(s.email||'').trim();
+        if(e){n=clean(e.split('@')[0]);break;}
+      }
+    }
+    return cap(n||'User');
+  }
+  function poss(n){return /s$/i.test(n)?n+'’':n+'’s';}
+  function neutralSVG(){return '<div class="avatar-v157btn"><svg class="avatar-neutral-clean" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#EEF2F6"/><circle cx="24" cy="18" r="6" fill="none" stroke="#68717E" stroke-width="2"/><path d="M15 36c2.2-5.8 5.6-8.7 9-8.7s6.8 2.9 9 8.7" fill="none" stroke="#68717E" stroke-width="2.1" stroke-linecap="round"/></svg></div>';}
+  function koala(){return '<div class="avatar-v157btn"><img src="assets/welcome-koala.png" alt="Profile photo" /></div>';}
+  function preferNot(){const a=readJSON(['mha.lbpRiskToolState','mha.q1Answers','mha.riskAnswers']);const ans=a.answers||a;const raw=ans.q3!==undefined?ans.q3:(ans.gender!==undefined?ans.gender:ans.sex);const t=String(raw||ans.genderText||ans.qGender||'').toLowerCase();return raw===2||raw==='2'||/prefer|not say|rather not|unspecified|other/.test(t);}
+  function paintHeader(){const name=userName();const hello=document.getElementById('helloTitle');const goals=document.getElementById('weeklyGoalsTitle');const week=document.getElementById('weekPlanTitle');if(hello)hello.textContent='Hello, '+name;if(goals)goals.textContent=poss(name)+' Weekly Goals';if(week)week.textContent=poss(name)+' Week 1 Plan';const holder=document.getElementById('userAvatarV141');if(holder){const saved=localStorage.getItem('mha.userAvatar')||sessionStorage.getItem('mha.userAvatar');holder.innerHTML=saved?'<div class="avatar-v157btn"><img src="'+saved+'" alt="Profile photo" /></div>':(preferNot()?koala():neutralSVG());holder.onclick=function(){location.href='profile.html';};}}
+  function norm(x){x=String(x||'').toLowerCase();if(/long sitting|sedentary|sitting/.test(x))return'longSitting';if(/physical activity|low activity|activity/.test(x))return'lowActivity';if(/bmi|body mass|weight/.test(x))return'bmi';if(/smok/.test(x))return'smoking';if(/mental|mood|stress|anxiety|depress/.test(x))return'mood';if(/sleep/.test(x))return'sleep';if(/work|lifting|demand/.test(x))return'work';return'';}
+  function detectFactors(){const out=[];const push=x=>{const k=norm(x);if(k&&!out.includes(k))out.push(k);};try{const f=JSON.parse(localStorage.getItem('mha.flaggedFactors')||sessionStorage.getItem('mha.flaggedFactors')||'[]');if(Array.isArray(f))f.forEach(push);}catch(e){}try{const r=JSON.parse(localStorage.getItem('mha.riskResult')||sessionStorage.getItem('mha.riskResult')||'{}');if(Array.isArray(r.flaggedFactors))r.flaggedFactors.forEach(push);}catch(e){}return out.filter(k=>FACTOR_GOALS[k]);}
+  function readSelected(factors){
+    const versionOk = localStorage.getItem(GOAL_VERSION)==='1';
+    if(!versionOk){
+      localStorage.removeItem(SELECTED);
+      localStorage.removeItem(EDITED);
+      localStorage.setItem(GOAL_VERSION,'1');
+    }
+    let raw=localStorage.getItem(SELECTED),s={};
+    try{s=raw?JSON.parse(raw):{};}catch(e){s={};}
+    const userEdited=localStorage.getItem(EDITED)==='1';
+    let changed=false;
+    factors.forEach(k=>{
+      const valid=FACTOR_GOALS[k].goals.map(g=>g[2]);
+      if(!Array.isArray(s[k])){s[k]=valid.slice(0,2);changed=true;}
+      s[k]=s[k].filter(id=>valid.includes(id));
+      if(!userEdited && s[k].length===0){s[k]=valid.slice(0,2);changed=true;}
+    });
+    Object.keys(s).forEach(k=>{if(!factors.includes(k)){delete s[k];changed=true;}});
+    if(factors.length && (!raw || changed || !userEdited)) localStorage.setItem(SELECTED,JSON.stringify(s));
+    return s;
+  }
+  function checks(){try{return JSON.parse(localStorage.getItem(CHECKS)||'{}');}catch(e){return{};}}
+  function saveChecks(o){try{localStorage.setItem(CHECKS,JSON.stringify(o));}catch(e){}}
+  function chosenGoals(factors,sel){const arr=[];factors.forEach(k=>(sel[k]||[]).forEach(id=>{const g=FACTOR_GOALS[k].goals.find(x=>x[2]===id);if(g)arr.push(g);}));return arr;}
+  function syncProgress(){
+    const o=checks();
+    document.querySelectorAll('.goal-check').forEach(el=>{
+      const key=el.dataset.check;
+      el.classList.toggle('done', !!o[key]);
+      el.setAttribute('aria-pressed', !!o[key] ? 'true' : 'false');
+    });
+    let pct=0;
+    try{
+      const saved=JSON.parse(localStorage.getItem('mha.weeklyPlan.mobile.progress')||'null');
+      if(saved && typeof saved.pct==='number') pct=saved.pct;
+      else {
+        const raw=localStorage.getItem('mha.weeklyPlan.mobile.progressPct');
+        if(raw!==null && raw!=='' && !isNaN(parseInt(raw,10))) pct=parseInt(raw,10);
+      }
+      pct=Math.max(0,Math.min(100,pct));
+    }catch(e){pct=0;}
+    const n=document.getElementById('progressNum');
+    const water=document.querySelector('.plan-card .water');
+    if(n)n.textContent=pct+'%';
+    if(water)water.style.height=pct+'%';
+  }
+  function renderDashboard(){const wrap=document.getElementById('goalScroll');if(!wrap)return;const factors=detectFactors();let sel=readSelected(factors);let goals=chosenGoals(factors,sel);if(factors.length && !goals.length && localStorage.getItem(EDITED)!=='1'){factors.forEach(k=>{sel[k]=FACTOR_GOALS[k].goals.slice(0,2).map(g=>g[2]);});localStorage.setItem(SELECTED,JSON.stringify(sel));goals=chosenGoals(factors,sel);}if(!goals.length){wrap.innerHTML='<article class="goal-card add-goal-card-v174" role="button" tabindex="0" aria-label="Add weekly goals"><div class="goal-main"><strong>Add weekly goals</strong><span>Tap to choose goals for your dashboard.</span><div class="add-arrow">›</div></div></article>';wrap.querySelector('.add-goal-card-v174').addEventListener('click',openModal);return;}wrap.innerHTML=goals.map(([title,sub,key])=>'<article class="goal-card" data-goal="'+key+'" role="button" tabindex="0"><div class="goal-main"><strong>'+title+'</strong><span>'+sub+'</span></div><div><div class="goal-status"><i class="dot"></i>in progress</div><div class="goal-check" data-check="'+key+'">✓</div></div></article>').join('');
+    function toggleGoal(key){const o=checks();o[key]=!o[key];saveChecks(o);syncProgress();}
+    wrap.querySelectorAll('.goal-card[data-goal]').forEach(card=>{
+      const key=card.dataset.goal;
+      card.addEventListener('click',e=>{e.preventDefault();toggleGoal(key);});
+      card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleGoal(key);}});
+    });
+    wrap.querySelectorAll('.goal-check').forEach(el=>{
+      el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggleGoal(el.dataset.check);});
+    });syncProgress();}
+  function buildModal(){const body=document.getElementById('goalPickerBodyV172');if(!body)return;const factors=detectFactors();const sel=readSelected(factors);if(!factors.length){body.innerHTML='<section class="goal-factor-v172"><h4>No saved focus yet</h4><div style="font:13px/1.3 Calibri,Segoe UI,Arial,sans-serif;color:#677184">Complete the risk tool first, then choose goals for your dashboard.</div></section>';return;}body.innerHTML=factors.map(k=>{const f=FACTOR_GOALS[k];return '<section class="goal-factor-v172" data-factor="'+k+'"><h4>'+f.label+'</h4><div class="goal-options-v172">'+f.goals.map(g=>'<button type="button" class="goal-choice-v172 '+((sel[k]||[]).includes(g[2])?'selected':'')+'" data-factor="'+k+'" data-goal="'+g[2]+'" aria-pressed="'+((sel[k]||[]).includes(g[2])?'true':'false')+'"><span class="tick"></span><span><strong>'+g[0]+'</strong>'+g[1]+'</span></button>').join('')+'</div></section>';}).join('');}
+  function openModal(e){if(e){e.preventDefault();e.stopPropagation();}buildModal();const m=document.getElementById('goalModalV172');if(m){m.classList.add('open');m.setAttribute('aria-hidden','false');}}
+  function closeModal(){const m=document.getElementById('goalModalV172');if(m){m.classList.remove('open');m.setAttribute('aria-hidden','true');}renderDashboard();}
+  function bindModal(){const arrow=document.querySelector('#weeklyGoalsTitle')?.closest('.section-title')?.querySelector('.round-arrow');if(arrow){arrow.href='#';arrow.addEventListener('click',openModal);}document.querySelector('.goal-close-v172')?.addEventListener('click',e=>{e.preventDefault();closeModal();});document.querySelector('.goal-save-v172')?.addEventListener('click',e=>{e.preventDefault();closeModal();});document.getElementById('goalModalV172')?.addEventListener('click',e=>{if(e.target.id==='goalModalV172')closeModal();});document.getElementById('goalPickerBodyV172')?.addEventListener('click',e=>{const btn=e.target.closest('.goal-choice-v172');if(!btn)return;e.preventDefault();const factors=detectFactors();const sel=readSelected(factors);const k=btn.dataset.factor,id=btn.dataset.goal;let arr=Array.isArray(sel[k])?sel[k].slice():[];arr=arr.includes(id)?arr.filter(x=>x!==id):arr.concat(id);sel[k]=arr;localStorage.setItem(EDITED,'1');localStorage.setItem(SELECTED,JSON.stringify(sel));buildModal();renderDashboard();});}
+  function init(){paintHeader();renderDashboard();bindModal();setTimeout(renderDashboard,60);window.addEventListener('storage',function(e){if(e.key&&e.key.indexOf('mha.weeklyPlan.mobile.progress')===0)syncProgress();});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
+
+<style id="dashboardV233NoColoredCardBorders">
+.goal-card,
+.wide-card.insight-card,
+.wide-card.plan-card,
+.small-card{
+  border:0!important;
+}
+</style>
+<script id="dashboardV233NameGuard">
+(function(){
+  function readOne(k){try{const raw=localStorage.getItem(k)||sessionStorage.getItem(k);return raw?JSON.parse(raw):{};}catch(e){return{};}}
+  function clean(v){return String(v||'').replace(/[._-]+/g,' ').trim();}
+  function cap(s){return clean(s).split(/\s+/).filter(Boolean).map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join(' ')||'User';}
+  function name(){
+    const sources=[readOne('mha.session'),readOne('mha.userProfile'),readOne('mha.demoProfile'),readOne('mha.q1Answers')];
+    let n='';
+    for(const s of sources){
+      for(const v of [s.fullName,s.name,s.displayName,s.username]){
+        const c=clean(v);
+        if(c && !/^user$/i.test(c)){n=c;break;}
+      }
+      if(n)break;
+    }
+    if(!n){for(const s of sources){if(s.email){n=clean(String(s.email).split('@')[0]);break;}}}
+    return cap(n);
+  }
+  function poss(n){return /s$/i.test(n)?n+'’':n+'’s';}
+  function apply(){
+    const n=name();
+    const h=document.getElementById('helloTitle');
+    const g=document.getElementById('weeklyGoalsTitle');
+    const w=document.getElementById('weekPlanTitle');
+    if(h)h.textContent='Hello, '+n;
+    if(g)g.textContent=poss(n)+' Weekly Goals';
+    if(w)w.textContent=poss(n)+' Week 1 Plan';
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
+  setTimeout(apply,80); setTimeout(apply,400); setTimeout(apply,1000);
+})();
+</script>
+
+
+<style id="dashboardV235WeeklyGoalLightGreyBorder">
+/* v235: Weekly Goals cards use the same very light grey border as risk-result cards */
+.goal-scroll .goal-card,
+.goal-scroll .add-goal-card-v174{
+  border:1px solid #E9EDF2 !important;
+}
+</style>
+
+</body>
+</html>

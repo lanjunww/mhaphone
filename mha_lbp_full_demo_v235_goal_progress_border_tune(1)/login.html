@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Log in | SmartBack</title>
+<link rel="stylesheet" href="assets/mha.css" />
+<script src="assets/mha-user-scope.js"></script>
+<style>
+  html, body{
+    margin:0;
+    min-height:100%;
+    background:#EEF1F0 !important;
+    font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,-apple-system,sans-serif !important;
+  }
+
+  body{
+    min-height:100dvh !important;
+    display:flex !important;
+    justify-content:center !important;
+    align-items:center !important;
+    padding:10px !important;
+    box-sizing:border-box !important;
+    overflow:auto !important;
+  }
+
+  .login-screen{
+    position:relative;
+    width:min(430px, calc(100vw - 20px));
+    min-height:calc(100dvh - 20px);
+    border-radius:30px;
+    background:transparent url("assets/mobile-bg.png") top center / cover no-repeat;
+    box-sizing:border-box;
+    padding:132px 30px 28px;
+    overflow-y:auto;
+    overflow-x:hidden;
+    border:0;
+    box-shadow:none;
+  }
+
+  .back-btn{
+    position:absolute;
+    top:36px;
+    left:28px;
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    text-decoration:none;
+    color:#10154F;
+    background:rgba(255,255,255,.52);
+    font-size:30px;
+    line-height:1;
+    box-shadow:none;
+  }
+
+  .auth-title{
+    margin:0 0 16px;
+    text-align:center;
+    color:#10154F;
+    font-size:clamp(28px, 7.4vw, 38px);
+    line-height:1.08;
+    font-weight:760;
+    letter-spacing:.04em;
+    white-space:nowrap;
+  }
+
+  .auth-subtitle{
+    margin:0 auto 34px;
+    max-width:340px;
+    text-align:center;
+    color:#10154F;
+    font-size:clamp(16px, 4.25vw, 21px);
+    line-height:1.38;
+    font-weight:430;
+    letter-spacing:.02em;
+  }
+
+  .field{
+    width:84%;
+    margin:0 auto 22px;
+  }
+
+  .field label{
+    display:block;
+    margin:0 0 8px;
+    font-family:Calibri, "Segoe UI", Arial, sans-serif;
+    color:#10154F;
+    font-size:14px;
+    font-weight:500;
+    letter-spacing:.01em;
+  }
+
+  .input-wrap{
+    position:relative;
+  }
+
+  input{
+    width:100%;
+    height:46px;
+    border-radius:14px;
+    border:1.5px solid rgba(20,25,80,.12);
+    background:rgba(255,255,255,.46);
+    color:#10154F;
+    font-family:Calibri, "Segoe UI", Arial, sans-serif;
+    font-size:14px;
+    font-weight:400;
+    box-sizing:border-box;
+    padding:0 15px;
+    outline:none;
+    box-shadow:none;
+  }
+
+  input::placeholder{
+    color:#A4A7B7;
+    opacity:1;
+    font-family:Calibri, "Segoe UI", Arial, sans-serif;
+  }
+
+  .password input{
+    padding-right:50px;
+  }
+
+  .eye{
+    position:absolute;
+    right:14px;
+    top:50%;
+    transform:translateY(-50%);
+    width:28px;
+    height:28px;
+    border:0;
+    background:transparent;
+    color:#10154F;
+    padding:0;
+    display:grid;
+    place-items:center;
+    cursor:pointer;
+  }
+
+  .eye svg{
+    width:25px;
+    height:25px;
+  }
+
+  .login-row{
+    width:84%;
+    margin:0 auto 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    color:#10154F;
+    font-family:Calibri, "Segoe UI", Arial, sans-serif;
+    font-size:13px;
+  }
+
+  .remember{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    min-width:0;
+  }
+
+  .remember input{
+    width:22px;
+    height:22px;
+    padding:0;
+    border-radius:6px;
+    flex:0 0 auto;
+  }
+
+  .login-row a{
+    color:#76A941;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+
+  .primary-btn{
+    width:84%;
+    min-height:54px;
+    margin:0 auto;
+    display:block;
+    border:0;
+    border-radius:25px;
+    background:linear-gradient(180deg,#FFE8D8,#FAD1BE);
+    color:#10154F;
+    box-shadow:none;
+    font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,sans-serif;
+    font-size:clamp(17px, 4.6vw, 22px);
+    font-weight:650;
+    letter-spacing:.04em;
+    cursor:pointer;
+  }
+
+  .divider{
+    width:84%;
+    margin:28px auto 20px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    color:#10154F;
+    font-size:15px;
+  }
+
+  .divider::before,
+  .divider::after{
+    content:"";
+    height:1px;
+    flex:1;
+    background:rgba(20,25,80,.16);
+  }
+
+  .alt-btn{
+    width:84%;
+    min-height:48px;
+    border-radius:15px;
+    border:1.5px solid rgba(20,25,80,.10);
+    background:rgba(255,255,255,.44);
+    color:#10154F;
+    box-shadow:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    margin:0 auto 10px;
+    font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,sans-serif;
+    font-size:14.5px;
+    font-weight:650;
+    letter-spacing:.035em;
+    cursor:pointer;
+  }
+
+  .alt-btn svg{
+    width:24px;
+    height:24px;
+    flex:0 0 auto;
+  }
+
+  .footer-switch{
+    margin:22px 0 0;
+    text-align:center;
+    color:#10154F;
+    font-family:Calibri, "Segoe UI", Arial, sans-serif;
+    font-size:15px;
+  }
+
+  .footer-switch a{
+    color:#76A941;
+    font-weight:700;
+    text-decoration:none;
+    padding-left:4px;
+  }
+
+  @media(max-width:430px){
+    body{
+      padding:0 !important;
+      align-items:stretch !important;
+    }
+
+    .login-screen{
+      width:100%;
+      min-height:100dvh;
+      border-radius:0;
+      padding:130px 30px 26px;
+    }
+
+    .back-btn{
+      left:26px;
+      top:30px;
+      width:50px;
+      height:50px;
+    }
+
+    .auth-title{
+      font-size:32px;
+    }
+
+    .auth-subtitle{
+      font-size:17px;
+      margin-bottom:32px;
+    }
+  }
+
+  @media(max-height:760px){
+    .login-screen{
+      padding-top:98px;
+      padding-bottom:22px;
+    }
+
+    .back-btn{
+      top:22px;
+      width:46px;
+      height:46px;
+      font-size:28px;
+    }
+
+    .auth-title{
+      font-size:27px;
+      margin-bottom:10px;
+    }
+
+    .auth-subtitle{
+      font-size:14px;
+      margin-bottom:20px;
+    }
+
+    .field{
+      margin-bottom:14px;
+    }
+
+    input{
+      height:40px;
+    }
+
+    .login-row{
+      margin-bottom:18px;
+      font-size:12px;
+    }
+
+    .primary-btn{
+      min-height:46px;
+      font-size:15px;
+    }
+
+    .divider{
+      margin:18px auto 12px;
+    }
+
+    .alt-btn{
+      min-height:40px;
+      font-size:13px;
+      margin-bottom:8px;
+    }
+
+    .footer-switch{
+      margin-top:12px;
+      font-size:13px;
+    }
+  }
+
+/* ===== v125 login link colour polish ===== */
+.login-row a,
+.footer-switch a{
+  color:#76A941 !important;
+  font-weight:800 !important;
+  text-decoration:none !important;
+}
+.footer-switch{
+  color:#10154F !important;
+}
+
+
+/* ===== v126 login links: same size as body text, just bold + darker green ===== */
+.login-row,
+.footer-switch{
+  color:#10154F !important;
+  font-weight:400 !important;
+}
+.login-row a,
+.footer-switch a{
+  color:#5F8F3A !important;
+  font-weight:700 !important;
+  font-size:inherit !important;
+  font-family:inherit !important;
+  text-decoration:none !important;
+}
+
+</style>
+</head>
+<body>
+  <main class="login-screen">
+    <a class="back-btn" href="index.html" aria-label="Back">←</a>
+
+    <h1 class="auth-title">Log in</h1>
+    <p class="auth-subtitle">Access your plan, reminders,<br>and results anytime.</p>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="Enter your email" />
+      </div>
+
+      <div class="field password">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" />
+          <button type="button" class="eye" id="togglePwd" aria-label="Show password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="login-row">
+        <label class="remember"><input type="checkbox" /> <span>Remember me for 30 days</span></label>
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <button class="primary-btn" id="loginSubmitBtnV189" type="submit">Log in</button>
+
+      <div class="divider">or</div>
+
+      <button class="alt-btn" type="button">
+        <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16 19 13 24 13c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.4 4 9.8 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.6 39.6 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.2 5.7l6.2 5.2C41.4 35.5 44 30.2 44 24c0-1.2-.1-2.4-.4-3.5z"/></svg>
+        Continue with Google
+      </button>
+
+      <button class="alt-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.365 1.43c0 1.14-.457 2.156-1.187 2.903-.76.777-2.006 1.377-3.065 1.287-.137-1.096.4-2.233 1.096-2.947.776-.805 2.104-1.377 3.156-1.243ZM20.8 17.24c-.548 1.25-.812 1.81-1.516 2.92-.985 1.51-2.37 3.397-4.087 3.415-1.525.017-1.916-.99-3.985-.98-2.069.01-2.5 1.002-4.026.985-1.717-.016-3.03-1.72-4.015-3.23-2.746-4.21-3.034-9.152-1.34-11.778 1.2-1.862 3.094-2.952 4.875-2.952 1.812 0 2.952.997 4.45.997 1.455 0 2.34-1 4.438-1 1.587 0 3.268.865 4.464 2.357-3.92 2.15-3.285 7.75.742 9.266Z"/></svg>
+        Continue with Apple
+      </button>
+    </form>
+
+    <div class="footer-switch">Don’t have an account? <a href="signup.html">Sign up</a></div>
+  </main>
+
+
+<script id="loginCleanValidatedSubmitV195">
+(function(){
+  const pwd = document.getElementById('password');
+  const togglePwd = document.getElementById('togglePwd');
+  const form = document.getElementById('loginForm');
+  const email = document.getElementById('email');
+  const btn = document.getElementById('loginSubmitBtnV189') || (form && form.querySelector('button[type="submit"]'));
+  function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v||'').trim()); }
+  function mark(input, ok){ if(input) input.style.borderColor = ok ? 'rgba(20,25,80,.12)' : '#E49B8D'; }
+  if(togglePwd && pwd){
+    togglePwd.addEventListener('click', function(){ pwd.type = pwd.type === 'password' ? 'text' : 'password'; });
+  }
+  function submitLogin(e){
+    if(e){ e.preventDefault(); e.stopPropagation(); if(e.stopImmediatePropagation) e.stopImmediatePropagation(); }
+    const eOK = validEmail(email && email.value);
+    const pOK = !!(pwd && pwd.value && pwd.value.trim().length > 0);
+    mark(email, eOK); mark(pwd, pOK);
+    if(!eOK || !pOK) return false;
+    try{
+      const emailValue = (email.value || '').trim();
+      const name = emailValue.split('@')[0] || 'User';
+      localStorage.setItem('mha.session', JSON.stringify({ name:name, fullName:name, email:emailValue, exp:Date.now()+30*24*60*60*1000 }));
+      localStorage.setItem('mha.userProfile', JSON.stringify({ name:name, fullName:name, email:emailValue }));
+      localStorage.setItem('mha.demoLoggedIn','1');
+    }catch(err){}
+    window.location.href='dashboard.html';
+    return false;
+  }
+  if(form){ form.noValidate = true; form.addEventListener('submit', submitLogin, true); }
+  if(btn){ btn.addEventListener('click', submitLogin, true); }
+})();
+</script>
+
+</body>
+</html>

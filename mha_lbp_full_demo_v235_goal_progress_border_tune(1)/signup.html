@@ -1,0 +1,1370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Create your free account | SmartBack</title>
+<link rel="stylesheet" href="assets/mha.css" />
+<script src="assets/mha-user-scope.js"></script>
+<style>
+  html, body{
+    margin:0;
+    min-height:100%;
+    background:#EEF1F0 !important;
+    font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,-apple-system,sans-serif !important;
+  }
+
+  body{
+    min-height:100dvh !important;
+    display:flex !important;
+    justify-content:center !important;
+    align-items:center !important;
+    padding:10px !important;
+    box-sizing:border-box !important;
+    overflow:auto !important;
+  }
+
+  .signup-screen{
+    position:relative;
+    width:min(430px, calc(100vw - 20px));
+    min-height:calc(100dvh - 20px);
+    border-radius:30px;
+    background:transparent url("assets/mobile-bg.png") top center / cover no-repeat;
+    box-sizing:border-box;
+    padding:128px 30px 28px;
+    overflow-y:auto;
+    overflow-x:hidden;
+    border:0;
+    box-shadow:none;
+  }
+
+  .back-btn{
+    position:absolute;
+    top:36px;
+    left:28px;
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    text-decoration:none;
+    color:#10154F;
+    background:rgba(255,255,255,.52);
+    font-size:30px;
+    line-height:1;
+    box-shadow:none;
+  }
+
+  .auth-title{
+    margin:0 0 14px;
+    text-align:center;
+    color:#10154F;
+    font-size:clamp(24px, 6.5vw, 32px);
+    line-height:1.1;
+    font-weight:760;
+    letter-spacing:.025em;
+    white-space:nowrap;
+  }
+
+  .auth-subtitle{
+    margin:0 auto 28px;
+    max-width:360px;
+    text-align:center;
+    color:#10154F;
+    font-size:clamp(14px, 3.8vw, 18px);
+    line-height:1.32;
+    font-weight:430;
+    letter-spacing:.02em;
+  }
+
+  .field{
+    margin:0 0 18px;
+  }
+
+  .field label{
+    display:block;
+    margin:0 0 8px;
+    font-family:Calibri, "Segoe UI", Arial, sans-serif;
+    color:#10154F;
+    font-size:clamp(13px, 3.55vw, 17px);
+    font-weight:500;
+    letter-spacing:.015em;
+  }
+
+  .input-wrap{
+    position:relative;
+  }
+
+  input{
+    width:100%;
+    height:50px;
+    border-radius:14px;
+    border:1.5px solid rgba(20,25,80,.12);
+    background:rgba(255,255,255,.46);
+    color:#10154F;
+    font-family:Calibri, "Segoe UI", Arial, sans-serif;
+    font-size:clamp(13px, 3.55vw, 17px);
+    font-weight:400;
+    box-sizing:border-box;
+    padding:0 18px;
+    outline:none;
+    box-shadow:none;
+  }
+
+  input::placeholder{
+    color:#A4A7B7;
+    opacity:1;
+    font-family:Calibri, "Segoe UI", Arial, sans-serif;
+  }
+
+  .password input{
+    padding-right:54px;
+  }
+
+  .eye{
+    position:absolute;
+    right:16px;
+    top:50%;
+    transform:translateY(-50%);
+    width:28px;
+    height:28px;
+    border:0;
+    background:transparent;
+    color:#10154F;
+    padding:0;
+    display:grid;
+    place-items:center;
+    cursor:pointer;
+  }
+
+  .eye svg{
+    width:25px;
+    height:25px;
+  }
+
+  .login-row{
+    display:none;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin:0 0 22px;
+    color:#10154F;
+    font-family:Calibri, "Segoe UI", Arial, sans-serif;
+    font-size:clamp(12px, 3.35vw, 16px);
+  }
+
+  .login-row.show{
+    display:flex;
+  }
+
+  .remember{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    min-width:0;
+  }
+
+  .remember input{
+    width:22px;
+    height:22px;
+    padding:0;
+    border-radius:6px;
+    flex:0 0 auto;
+  }
+
+  .login-row a{
+    color:#0000CC;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+
+  .primary-btn{
+    width:100%;
+    min-height:50px;
+    border:0;
+    border-radius:25px;
+    background:linear-gradient(180deg,#FFE8D8,#FAD1BE);
+    color:#10154F;
+    box-shadow:none;
+    font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,sans-serif;
+    font-size:clamp(15.5px, 4.1vw, 20px);
+    font-weight:650;
+    letter-spacing:.04em;
+    cursor:pointer;
+  }
+
+  .divider{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin:22px 0 18px;
+    color:#10154F;
+    font-size:14px;
+  }
+
+  .divider::before,
+  .divider::after{
+    content:"";
+    height:1px;
+    flex:1;
+    background:rgba(20,25,80,.16);
+  }
+
+  .alt-btn{
+    width:100%;
+    min-height:48px;
+    border-radius:15px;
+    border:1.5px solid rgba(20,25,80,.10);
+    background:rgba(255,255,255,.44);
+    color:#10154F;
+    box-shadow:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    margin:0 0 10px;
+    font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,sans-serif;
+    font-size:clamp(13.5px, 3.7vw, 17px);
+    font-weight:650;
+    letter-spacing:.035em;
+    cursor:pointer;
+  }
+
+  .alt-btn svg{
+    width:24px;
+    height:24px;
+    flex:0 0 auto;
+  }
+
+  .footer-switch{
+    margin:18px 0 0;
+    text-align:center;
+    color:#10154F;
+    font-family:Calibri, "Segoe UI", Arial, sans-serif;
+    font-size:clamp(12.5px, 3.35vw, 16px);
+  }
+
+  .footer-switch button{
+    border:0;
+    background:transparent;
+    color:#76A941;
+    font:inherit;
+    font-weight:700;
+    padding:0 0 0 4px;
+    cursor:pointer;
+  }
+
+  body.login-mode .name-field{
+    display:none;
+  }
+
+  body.login-mode .login-row{
+    display:flex;
+  }
+
+  body.login-mode .signup-screen{
+    padding-top:130px;
+  }
+
+  @media(max-width:430px){
+    body{
+      padding:0 !important;
+      align-items:stretch !important;
+    }
+
+    .signup-screen{
+      width:100%;
+      min-height:100dvh;
+      border-radius:0;
+      padding:126px 30px 26px;
+    }
+
+    .back-btn{
+      left:26px;
+      top:30px;
+      width:50px;
+      height:50px;
+    }
+
+    .auth-title{
+      font-size:26px;
+    }
+
+    .auth-subtitle{
+      font-size:14.5px;
+      margin-bottom:26px;
+    }
+
+    .field{
+      margin-bottom:16px;
+    }
+  }
+
+  @media(max-height:760px){
+    .signup-screen{
+      padding-top:92px;
+      padding-bottom:22px;
+    }
+
+    body.login-mode .signup-screen{
+      padding-top:94px;
+    }
+
+    .back-btn{
+      top:22px;
+      width:46px;
+      height:46px;
+      font-size:28px;
+    }
+
+    .auth-title{
+      font-size:23px;
+      margin-bottom:8px;
+    }
+
+    .auth-subtitle{
+      font-size:12.5px;
+      margin-bottom:16px;
+    }
+
+    .field{
+      margin-bottom:11px;
+    }
+
+    input{
+      height:42px;
+    }
+
+    .primary-btn{
+      min-height:44px;
+      font-size:15px;
+    }
+
+    .divider{
+      margin:16px 0 12px;
+    }
+
+    .alt-btn{
+      min-height:40px;
+      font-size:13px;
+      margin-bottom:8px;
+    }
+
+    .footer-switch{
+      margin-top:12px;
+      font-size:12px;
+    }
+  }
+
+/* ===== v119 signup: lower layout + terms gate + larger create button ===== */
+.signup-screen{
+  padding-top:190px !important;
+}
+body.login-mode .signup-screen{
+  padding-top:190px !important;
+}
+
+/* Keep this page calm and compact after moving down */
+.auth-title{
+  font-size:clamp(23px, 6.2vw, 31px) !important;
+  margin-bottom:12px !important;
+}
+.auth-subtitle{
+  font-size:clamp(13.5px, 3.6vw, 17px) !important;
+  margin-bottom:24px !important;
+}
+.field{
+  margin-bottom:15px !important;
+}
+input{
+  height:47px !important;
+}
+
+/* Terms line above Create account */
+.terms-line{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  margin:2px 0 16px;
+  color:#10154F;
+  font-family:Calibri, "Segoe UI", Arial, sans-serif;
+  font-size:clamp(11.5px, 3.1vw, 14.5px);
+  line-height:1.32;
+}
+.terms-line input{
+  width:18px !important;
+  height:18px !important;
+  min-width:18px !important;
+  margin:1px 0 0 !important;
+  padding:0 !important;
+  border-radius:5px !important;
+}
+.terms-line a{
+  color:#264B31;
+  font-weight:700;
+  text-decoration:none;
+}
+
+/* Create account button 30% larger */
+.primary-btn{
+  min-height:65px !important;
+  border-radius:30px !important;
+  font-size:clamp(20px, 5.4vw, 26px) !important;
+}
+.primary-btn:disabled{
+  opacity:.48 !important;
+  cursor:not-allowed !important;
+  filter:saturate(.8) !important;
+}
+
+/* keep alt buttons within the screen */
+.divider{
+  margin:18px 0 14px !important;
+}
+.alt-btn{
+  min-height:45px !important;
+  margin-bottom:8px !important;
+}
+.footer-switch{
+  margin-top:14px !important;
+}
+
+@media(max-width:430px){
+  .signup-screen{
+    padding-top:184px !important;
+  }
+  body.login-mode .signup-screen{
+    padding-top:184px !important;
+  }
+  .primary-btn{
+    min-height:64px !important;
+    font-size:22px !important;
+  }
+  .terms-line{
+    font-size:12.5px !important;
+    margin-bottom:14px !important;
+  }
+}
+
+@media(max-height:760px){
+  .signup-screen{
+    padding-top:126px !important;
+  }
+  body.login-mode .signup-screen{
+    padding-top:126px !important;
+  }
+  .auth-title{
+    font-size:22px !important;
+    margin-bottom:8px !important;
+  }
+  .auth-subtitle{
+    font-size:12px !important;
+    margin-bottom:14px !important;
+  }
+  .field{
+    margin-bottom:9px !important;
+  }
+  input{
+    height:39px !important;
+  }
+  .terms-line{
+    font-size:10.5px !important;
+    margin-bottom:10px !important;
+  }
+  .primary-btn{
+    min-height:56px !important;
+    font-size:18px !important;
+  }
+  .divider{
+    margin:12px 0 9px !important;
+  }
+  .alt-btn{
+    min-height:37px !important;
+    font-size:12.5px !important;
+  }
+  .footer-switch{
+    margin-top:9px !important;
+  }
+}
+
+
+/* ===== v120 signup: title bigger one-line + narrower smaller fields ===== */
+body.signup-app-v113 .auth-head h1{
+  white-space:nowrap !important;
+  font-size:clamp(27px, 7.2vw, 38px) !important;
+  line-height:1.08 !important;
+  margin-bottom:12px !important;
+  letter-spacing:.02em !important;
+}
+body.signup-app-v113 .auth-head p{
+  font-size:clamp(13.5px, 3.55vw, 17px) !important;
+  line-height:1.3 !important;
+  margin-bottom:22px !important;
+}
+body.signup-app-v113 .field{
+  width:92% !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+  margin-bottom:13px !important;
+}
+body.signup-app-v113 .field label{
+  font-family:Calibri, "Segoe UI", Arial, sans-serif !important;
+  font-size:clamp(12px, 3.2vw, 15px) !important;
+  line-height:1.1 !important;
+  font-weight:500 !important;
+  letter-spacing:.012em !important;
+}
+body.signup-app-v113 .field input{
+  height:42px !important;
+  border-radius:13px !important;
+  font-family:Calibri, "Segoe UI", Arial, sans-serif !important;
+  font-size:clamp(12px, 3.2vw, 15px) !important;
+  padding:0 15px !important;
+}
+body.signup-app-v113 .field input::placeholder{
+  font-family:Calibri, "Segoe UI", Arial, sans-serif !important;
+  font-size:clamp(12px, 3.2vw, 15px) !important;
+}
+body.signup-app-v113 .terms-line{
+  width:92% !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+  font-size:clamp(10.8px, 2.9vw, 13.2px) !important;
+  line-height:1.25 !important;
+}
+body.signup-app-v113 .submit-btn,
+body.signup-app-v113 .submit-btn.danger{
+  width:92% !important;
+  display:block !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+}
+body.signup-app-v113 .submit-btn:disabled,
+body.signup-app-v113 .submit-btn.danger:disabled{
+  opacity:.45 !important;
+  cursor:not-allowed !important;
+  filter:saturate(.75) !important;
+}
+body.signup-app-v113 .field input.invalid-v120{
+  border-color:rgba(214,38,58,.55) !important;
+}
+body.signup-app-v113 .field .err-v120{
+  display:none;
+  margin-top:5px;
+  font-family:Calibri, "Segoe UI", Arial, sans-serif;
+  font-size:11px;
+  color:#D6263A;
+}
+body.signup-app-v113 .field .err-v120.show{
+  display:block;
+}
+@media(max-width:430px){
+  body.signup-app-v113 .auth-head h1{
+    font-size:29px !important;
+  }
+  body.signup-app-v113 .field label,
+  body.signup-app-v113 .field input,
+  body.signup-app-v113 .field input::placeholder{
+    font-size:13px !important;
+  }
+}
+@media(max-height:760px){
+  body.signup-app-v113 .auth-head h1{
+    font-size:25px !important;
+  }
+  body.signup-app-v113 .field{
+    margin-bottom:8px !important;
+  }
+  body.signup-app-v113 .field input{
+    height:38px !important;
+  }
+}
+
+
+/* ===== v121 signup: truly smaller/narrower field text + demo tip ===== */
+.signup-screen{
+  padding-top:190px !important;
+}
+
+.field{
+  width:88% !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+  margin-bottom:12px !important;
+}
+
+.field label{
+  font-family:Calibri, "Segoe UI", Arial, sans-serif !important;
+  font-size:12px !important;
+  line-height:1.08 !important;
+  font-weight:500 !important;
+  letter-spacing:.01em !important;
+}
+
+input,
+input::placeholder,
+.password input,
+.field input{
+  font-family:Calibri, "Segoe UI", Arial, sans-serif !important;
+  font-size:12px !important;
+  letter-spacing:0 !important;
+}
+
+input,
+.field input{
+  height:40px !important;
+  border-radius:13px !important;
+  padding:0 14px !important;
+}
+
+.password input{
+  padding-right:48px !important;
+}
+
+.terms-line{
+  width:88% !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+  font-size:10.5px !important;
+  line-height:1.22 !important;
+}
+
+.primary-btn{
+  width:88% !important;
+  display:block !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+}
+.primary-btn:disabled{
+  opacity:.45 !important;
+  cursor:not-allowed !important;
+  filter:saturate(.75) !important;
+}
+
+.field input.invalid-v121{
+  border-color:rgba(214,38,58,.55) !important;
+}
+
+.err-v121{
+  display:none;
+  margin-top:5px;
+  font-family:Calibri, "Segoe UI", Arial, sans-serif;
+  font-size:10.5px;
+  line-height:1.2;
+  color:#D6263A;
+}
+.err-v121.show{
+  display:block;
+}
+
+@media(max-width:430px){
+  .field label,
+  input,
+  input::placeholder,
+  .field input{
+    font-size:12px !important;
+  }
+  .field{
+    width:88% !important;
+  }
+}
+
+@media(max-height:760px){
+  .signup-screen{
+    padding-top:126px !important;
+  }
+  .field{
+    margin-bottom:8px !important;
+  }
+  input,
+  .field input{
+    height:36px !important;
+  }
+}
+
+
+/* ===== v122 signup: form type slightly larger, fields/buttons narrower ===== */
+
+/* labels and placeholders/text: bigger than v121, still smaller than old */
+.field label,
+.field input,
+.field input::placeholder,
+input,
+input::placeholder{
+  font-family:Calibri, "Segoe UI", Arial, sans-serif !important;
+  font-size:14px !important;
+  letter-spacing:0 !important;
+}
+
+/* keep the fields visually narrower */
+.field{
+  width:84% !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+  margin-bottom:13px !important;
+}
+
+.field label{
+  line-height:1.08 !important;
+  font-weight:500 !important;
+  margin-bottom:7px !important;
+}
+
+input,
+.field input{
+  height:42px !important;
+  border-radius:13px !important;
+  padding:0 14px !important;
+}
+
+.password input{
+  padding-right:46px !important;
+}
+
+/* Terms + main button align with narrower fields */
+.terms-line{
+  width:84% !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+  font-size:11.2px !important;
+}
+
+.primary-btn{
+  width:84% !important;
+  display:block !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+}
+
+/* Google / Apple buttons match field width */
+.alt-btn{
+  width:84% !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+  min-height:46px !important;
+  font-size:14.5px !important;
+}
+
+/* bottom switch slightly larger */
+.footer-switch{
+  font-size:15px !important;
+  margin-top:16px !important;
+}
+.footer-switch button{
+  font-size:15px !important;
+}
+
+/* error text not too tiny */
+.err-v121{
+  font-size:11px !important;
+}
+
+@media(max-width:430px){
+  .field label,
+  .field input,
+  .field input::placeholder,
+  input,
+  input::placeholder{
+    font-size:14px !important;
+  }
+  .field,
+    .terms-line,
+  .primary-btn,
+  .alt-btn{
+    width:84% !important;
+  }
+  .footer-switch,
+  .footer-switch button{
+    font-size:15px !important;
+  }
+}
+
+@media(max-height:760px){
+  .field label,
+  .field input,
+  .field input::placeholder,
+  input,
+  input::placeholder{
+    font-size:13px !important;
+  }
+  input,
+  .field input{
+    height:38px !important;
+  }
+  .alt-btn{
+    min-height:40px !important;
+    font-size:13px !important;
+  }
+  .footer-switch,
+  .footer-switch button{
+    font-size:13.5px !important;
+  }
+}
+
+
+/* ===== v123 signup: move overall layout up + larger one-line title ===== */
+.signup-screen{
+  padding-top:148px !important;
+}
+body.login-mode .signup-screen{
+  padding-top:148px !important;
+}
+
+.auth-title{
+  white-space:nowrap !important;
+  font-size:clamp(27px, 7.2vw, 36px) !important;
+  line-height:1.08 !important;
+  margin-bottom:12px !important;
+  letter-spacing:.02em !important;
+}
+
+.auth-subtitle{
+  margin-bottom:22px !important;
+}
+
+/* keep the tuned narrow form from v122 */
+.field{
+  width:84% !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+}
+.terms-line,
+.primary-btn,
+.alt-btn{
+  width:84% !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+}
+
+@media(max-width:430px){
+  .signup-screen{
+    padding-top:142px !important;
+  }
+  body.login-mode .signup-screen{
+    padding-top:142px !important;
+  }
+  .auth-title{
+    font-size:30px !important;
+  }
+}
+
+@media(max-height:760px){
+  .signup-screen{
+    padding-top:98px !important;
+  }
+  body.login-mode .signup-screen{
+    padding-top:98px !important;
+  }
+  .auth-title{
+    font-size:25px !important;
+    margin-bottom:8px !important;
+  }
+}
+
+
+/* ===== v125 signup footer login polish ===== */
+.footer-switch,
+#footerSwitch{
+  font-family:Calibri, "Segoe UI", Arial, sans-serif !important;
+  color:#10154F !important;
+  font-size:15.5px !important;
+  line-height:1.25 !important;
+  font-weight:400 !important;
+  text-align:center !important;
+}
+.footer-switch a,
+#footerSwitch a,
+.footer-switch button,
+#footerSwitch button{
+  color:#76A941 !important; /* same soft green as index login */
+  font-weight:800 !important;
+  text-decoration:none !important;
+  background:transparent !important;
+  border:0 !important;
+  font-family:Calibri, "Segoe UI", Arial, sans-serif !important;
+  font-size:15.5px !important;
+  padding:0 0 0 4px !important;
+  cursor:pointer !important;
+}
+@media(max-height:760px){
+  .footer-switch,
+  #footerSwitch,
+  .footer-switch a,
+  #footerSwitch a,
+  .footer-switch button,
+  #footerSwitch button{
+    font-size:14px !important;
+  }
+}
+
+
+/* ===== v126 signup/login link final polish ===== */
+.footer-switch a,
+#footerSwitch a,
+.footer-switch button,
+#footerSwitch button,
+a[href="login.html"]{
+  color:#5F8F3A !important;
+  font-weight:900 !important;
+  text-decoration:none !important;
+}
+.footer-switch,
+#footerSwitch{
+  color:#10154F !important;
+  font-weight:400 !important;
+}
+
+
+/* ===== v127 signup: virtual email hint moved into placeholder ===== */
+body.signup-app-v113 .field input::placeholder,
+.field input::placeholder,
+input::placeholder{
+  font-size:12.5px !important;
+  letter-spacing:0 !important;
+}
+@media(max-width:430px){
+  body.signup-app-v113 .field input::placeholder,
+  .field input::placeholder,
+  input::placeholder{
+    font-size:12px !important;
+  }
+}
+
+</style>
+</head>
+<body>
+  <main class="signup-screen">
+    <a class="back-btn" href="risk-result.html" aria-label="Back to risk result">←</a>
+
+    <h1 class="auth-title" id="authTitle">Create your free account</h1>
+    <p class="auth-subtitle" id="authSubtitle">Track your plan, get reminders, and view your results anytime.</p>
+
+    <form id="authForm" novalidate>
+      <div class="field name-field">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" autocomplete="name" placeholder="e.g. Alex Carter" />
+        <div class="err-v121" id="errNameV121">Please enter your name.</div>
+      </div>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="1@example.com" />
+<div class="err-v121" id="errEmailV121">Please enter a valid email.</div>
+      </div>
+
+      <div class="field password">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" />
+          <div class="err-v121" id="errPwdV121">Password must be at least 8 characters.</div>
+          <button type="button" class="eye" id="togglePwd" aria-label="Show password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="login-row" id="loginRow">
+        <label class="remember"><input type="checkbox" checked /> <span>Remember me for 30 days</span></label>
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <label class="terms-line" id="termsLineV119">
+        <input type="checkbox" id="termsCheck" />
+        <span>I agree to MHA's <a href="#" aria-label="Terms">Terms</a> and <a href="#" aria-label="Privacy Policy">Privacy Policy</a></span>
+      </label>
+
+      <button class="primary-btn" id="submitBtn" type="submit" disabled>Create account</button>
+
+      <div class="divider">or</div>
+
+      <button class="alt-btn" type="button">
+        <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16 19 13 24 13c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.4 4 9.8 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.6 39.6 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.2 5.7l6.2 5.2C41.4 35.5 44 30.2 44 24c0-1.2-.1-2.4-.4-3.5z"/></svg>
+        Continue with Google
+      </button>
+
+      <button class="alt-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.365 1.43c0 1.14-.457 2.156-1.187 2.903-.76.777-2.006 1.377-3.065 1.287-.137-1.096.4-2.233 1.096-2.947.776-.805 2.104-1.377 3.156-1.243ZM20.8 17.24c-.548 1.25-.812 1.81-1.516 2.92-.985 1.51-2.37 3.397-4.087 3.415-1.525.017-1.916-.99-3.985-.98-2.069.01-2.5 1.002-4.026.985-1.717-.016-3.03-1.72-4.015-3.23-2.746-4.21-3.034-9.152-1.34-11.778 1.2-1.862 3.094-2.952 4.875-2.952 1.812 0 2.952.997 4.45.997 1.455 0 2.34-1 4.438-1 1.587 0 3.268.865 4.464 2.357-3.92 2.15-3.285 7.75.742 9.266Z"/></svg>
+        Continue with Apple
+      </button>
+    </form>
+
+    <div class="footer-switch" id="footerSwitch">Already have an account? <a href="login.html" id="modeBtn">Log in</a></div>
+  </main>
+
+<script>
+(function(){
+  const body = document.body;
+  const title = document.getElementById('authTitle');
+  const subtitle = document.getElementById('authSubtitle');
+  const submit = document.getElementById('submitBtn');
+  const footer = document.getElementById('footerSwitch');
+  const modeBtn = document.getElementById('modeBtn');
+  const pwd = document.getElementById('password');
+  const togglePwd = document.getElementById('togglePwd');
+  let mode = new URLSearchParams(location.search).get('mode') === 'login' ? 'login' : 'signup';
+
+  function render(){
+    const isLogin = mode === 'login';
+    body.classList.toggle('login-mode', isLogin);
+    title.textContent = isLogin ? 'Log in' : 'Create your free account';
+    subtitle.textContent = isLogin ? 'Access your plan, reminders, and results anytime.' : 'Track your plan, get reminders, and view your results anytime.';
+    submit.textContent = isLogin ? 'Log in' : 'Create account';
+    footer.innerHTML = isLogin
+      ? 'Don’t have an account? <button type="button" id="modeBtn">Sign up</button>'
+      : 'Already have an account? <a href="login.html" id="modeBtn">Log in</a>';
+    footer.querySelector('button').addEventListener('click', () => {
+      mode = isLogin ? 'signup' : 'login';
+      render();
+    });
+  }
+
+  modeBtn.addEventListener('click', () => {
+    mode = mode === 'login' ? 'signup' : 'login';
+    render();
+  });
+
+  togglePwd.addEventListener('click', () => {
+    pwd.type = pwd.type === 'password' ? 'text' : 'password';
+  });
+
+  document.getElementById('authForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    try { localStorage.setItem('mha.demoLoggedIn','1'); } catch(err) {}
+    window.location.href = 'dashboard.html';
+  });
+
+  render();
+})();
+</script>
+
+<script>
+(function(){
+  function setupTermsGateV119(){
+    const terms = document.getElementById('termsCheck');
+    const termsLine = document.getElementById('termsLineV119');
+    const submit = document.getElementById('submitBtn');
+
+    function isLogin(){
+      return document.body.classList.contains('login-mode');
+    }
+
+    function sync(){
+      if (!submit) return;
+      if (termsLine) termsLine.style.display = isLogin() ? 'none' : 'flex';
+      submit.disabled = !isLogin() && !(terms && terms.checked);
+    }
+
+    if (terms && terms.dataset.boundV119 !== '1') {
+      terms.dataset.boundV119 = '1';
+      terms.addEventListener('change', sync);
+    }
+
+    const obs = new MutationObserver(sync);
+    obs.observe(document.body, { attributes:true, attributeFilter:['class'] });
+
+    document.addEventListener('click', function(e){
+      if (e.target.closest('#modeBtn')) setTimeout(sync, 40);
+    });
+
+    sync();
+    setTimeout(sync, 120);
+    setTimeout(sync, 500);
+  }
+
+  document.addEventListener('DOMContentLoaded', setupTermsGateV119);
+})();
+</script>
+
+
+<script>
+(function(){
+  function setupSignupValidationV120(){
+    const form = document.getElementById('authForm');
+    const name = document.getElementById('iName');
+    const email = document.getElementById('iEmail');
+    const pwd = document.getElementById('iPwd');
+    const terms = document.getElementById('termsCheck');
+    const submit = document.getElementById('btnSubmit');
+    const termsLine = document.getElementById('termsLineV119');
+    const errName = document.getElementById('errNameV120');
+    const errEmail = document.getElementById('errEmailV120');
+    const errPwd = document.getElementById('errPwdV120');
+
+    function isLogin(){
+      return document.getElementById('tabLogin') && document.getElementById('tabLogin').classList.contains('active');
+    }
+
+    function validEmail(v){
+      return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((v || '').trim());
+    }
+
+    function validPassword(v){
+      return (v || '').length >= 8;
+    }
+
+    function validName(v){
+      return (v || '').trim().length >= 2;
+    }
+
+    function setField(input, err, ok, touched){
+      if (!input) return;
+      input.classList.toggle('invalid-v120', !!touched && !ok);
+      if (err) err.classList.toggle('show', !!touched && !ok);
+    }
+
+    function sync(touched=false){
+      const login = isLogin();
+      if (termsLine) termsLine.style.display = login ? 'none' : 'flex';
+
+      const nOK = login || validName(name && name.value);
+      const eOK = validEmail(email && email.value);
+      const pOK = validPassword(pwd && pwd.value);
+      const tOK = login || (terms && terms.checked);
+
+      setField(name, errName, nOK, touched);
+      setField(email, errEmail, eOK, touched);
+      setField(pwd, errPwd, pOK, touched);
+
+      if (submit) submit.disabled = !(nOK && eOK && pOK && tOK);
+      return nOK && eOK && pOK && tOK;
+    }
+
+    [name, email, pwd, terms].forEach(el => {
+      if (el && el.dataset.v120Bound !== '1') {
+        el.dataset.v120Bound = '1';
+        el.addEventListener('input', () => sync(false));
+        el.addEventListener('change', () => sync(false));
+        el.addEventListener('blur', () => sync(true));
+      }
+    });
+
+    if (form && form.dataset.v120Bound !== '1') {
+      form.dataset.v120Bound = '1';
+      form.addEventListener('submit', function(e){
+        if (!sync(true)) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          return false;
+        }
+      }, true);
+    }
+
+    document.addEventListener('click', function(e){
+      if (e.target.closest('#tabSignup,#tabLogin,#footSwitch')) setTimeout(() => sync(false), 80);
+    });
+
+    const obs = new MutationObserver(() => sync(false));
+    obs.observe(document.body, { attributes:true, subtree:true, attributeFilter:['class', 'style'] });
+
+    sync(false);
+    setTimeout(() => sync(false), 150);
+    setTimeout(() => sync(false), 600);
+  }
+
+  document.addEventListener('DOMContentLoaded', setupSignupValidationV120);
+})();
+</script>
+
+
+<script>
+(function(){
+  function setupSignupValidationV121(){
+    const form = document.getElementById('authForm');
+    const name = document.getElementById('name');
+    const email = document.getElementById('email');
+    const pwd = document.getElementById('password');
+    const terms = document.getElementById('termsCheck');
+    const submit = document.getElementById('submitBtn');
+    const termsLine = document.getElementById('termsLineV119');
+    const errName = document.getElementById('errNameV121');
+    const errEmail = document.getElementById('errEmailV121');
+    const errPwd = document.getElementById('errPwdV121');
+
+    function isLogin(){
+      return document.body.classList.contains('login-mode');
+    }
+    function validName(v){
+      return (v || '').trim().length >= 1;
+    }
+    function validEmail(v){
+      return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((v || '').trim());
+    }
+    function validPassword(v){
+      return (v || '').length >= 8;
+    }
+    function setField(input, err, ok, touched){
+      if (!input) return;
+      input.classList.toggle('invalid-v121', !!touched && !ok);
+      if (err) err.classList.toggle('show', !!touched && !ok);
+    }
+    function sync(touched=false){
+      const login = isLogin();
+      if (termsLine) termsLine.style.display = login ? 'none' : 'flex';
+
+      const nOK = login || validName(name && name.value);
+      const eOK = validEmail(email && email.value);
+      const pOK = validPassword(pwd && pwd.value);
+      const tOK = login || (terms && terms.checked);
+
+      setField(name, errName, nOK, touched);
+      setField(email, errEmail, eOK, touched);
+      setField(pwd, errPwd, pOK, touched);
+
+      if (submit) submit.disabled = !(nOK && eOK && pOK && tOK);
+      return nOK && eOK && pOK && tOK;
+    }
+
+    [name, email, pwd, terms].forEach(el => {
+      if (el && el.dataset.v121Bound !== '1') {
+        el.dataset.v121Bound = '1';
+        el.addEventListener('input', () => sync(false));
+        el.addEventListener('change', () => sync(false));
+        el.addEventListener('blur', () => sync(true));
+      }
+    });
+
+    if (form && form.dataset.v121Bound !== '1') {
+      form.dataset.v121Bound = '1';
+      form.addEventListener('submit', function(e){
+        if (!sync(true)) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          return false;
+        }
+      }, true);
+    }
+
+    document.addEventListener('click', function(e){
+      if (e.target.closest('#modeBtn')) setTimeout(() => sync(false), 60);
+    });
+
+    sync(false);
+    setTimeout(() => sync(false), 120);
+    setTimeout(() => sync(false), 500);
+  }
+
+  document.addEventListener('DOMContentLoaded', setupSignupValidationV121);
+})();
+</script>
+
+
+<script>
+(function(){
+  function forceSignupTitleV123(){
+    const title = document.getElementById('authTitle');
+    const isLogin = document.body.classList.contains('login-mode');
+    if (title && !isLogin) title.textContent = 'Create your free account';
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    setTimeout(forceSignupTitleV123, 80);
+    setTimeout(forceSignupTitleV123, 300);
+    setTimeout(forceSignupTitleV123, 900);
+  });
+})();
+</script>
+
+
+<script id="v139-signup-dashboard-fix">
+(function(){
+  function validEmail(v){
+    return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((v || '').trim());
+  }
+  function setupSignupDashboardFixV139(){
+    const form = document.getElementById('authForm');
+    const submit = document.getElementById('submitBtn') || document.getElementById('btnSubmit');
+    const name = document.getElementById('name') || document.getElementById('iName');
+    const email = document.getElementById('email') || document.getElementById('iEmail');
+    const pwd = document.getElementById('password') || document.getElementById('iPwd');
+    const terms = document.getElementById('termsCheck');
+
+    function isLoginMode(){
+      return document.body.classList.contains('login-mode') ||
+             (document.getElementById('tabLogin') && document.getElementById('tabLogin').classList.contains('active'));
+    }
+
+    function isValid(){
+      const login = isLoginMode();
+      const nOK = login || !name || (name.value || '').trim().length >= 1;
+      const eOK = !email || validEmail(email.value);
+      const pOK = !pwd || (pwd.value || '').length >= 8;
+      const tOK = login || !terms || terms.checked;
+      return nOK && eOK && pOK && tOK;
+    }
+
+    function sync(){
+      if (submit) submit.disabled = !isValid();
+    }
+
+    [name,email,pwd,terms].forEach(el => {
+      if (el && el.dataset.v139Bound !== '1') {
+        el.dataset.v139Bound = '1';
+        el.addEventListener('input', sync);
+        el.addEventListener('change', sync);
+      }
+    });
+
+    if (form && form.dataset.v139Submit !== '1') {
+      form.dataset.v139Submit = '1';
+      form.addEventListener('submit', function(e){
+        if (!isValid()) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          sync();
+          return false;
+        }
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        try {
+          const fullName = (name && name.value || '').trim();
+          const emailValue = (email && email.value || '').trim();
+          const session = { name: fullName || 'User', fullName: fullName || 'User', email: emailValue, exp: Date.now() + 30*24*60*60*1000 };
+          localStorage.setItem('mha.session', JSON.stringify(session));
+          localStorage.setItem('mha.userProfile', JSON.stringify({ name: fullName || 'User', fullName: fullName || 'User', email: emailValue }));
+          localStorage.setItem('mha.demoLoggedIn','1');
+        } catch(err) {}
+        window.location.href = 'dashboard.html';
+        return false;
+      }, true);
+    }
+
+    if (submit && submit.dataset.v139Click !== '1') {
+      submit.dataset.v139Click = '1';
+      submit.addEventListener('click', function(e){
+        if (submit.disabled) return;
+        if (!isValid()) {
+          e.preventDefault();
+          sync();
+          return;
+        }
+        e.preventDefault();
+        try {
+          const fullName = (name && name.value || '').trim();
+          const emailValue = (email && email.value || '').trim();
+          const session = { name: fullName || 'User', fullName: fullName || 'User', email: emailValue, exp: Date.now() + 30*24*60*60*1000 };
+          localStorage.setItem('mha.session', JSON.stringify(session));
+          localStorage.setItem('mha.userProfile', JSON.stringify({ name: fullName || 'User', fullName: fullName || 'User', email: emailValue }));
+          localStorage.setItem('mha.demoLoggedIn','1');
+        } catch(err) {}
+        window.location.href = 'dashboard.html';
+      }, true);
+    }
+
+    sync();
+    setTimeout(sync, 100);
+    setTimeout(sync, 500);
+  }
+
+  document.addEventListener('DOMContentLoaded', setupSignupDashboardFixV139);
+  window.addEventListener('load', setupSignupDashboardFixV139);
+})();
+</script>
+
+</body>
+</html>
+
+<script>
+document.addEventListener('click', function(e){
+  const a = e.target.closest('a[href="login.html"]');
+  if (a) { window.location.href = 'login.html'; }
+}, true);
+</script>

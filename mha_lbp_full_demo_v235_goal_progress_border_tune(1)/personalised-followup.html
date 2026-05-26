@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Personalised follow-up | SmartBack</title>
+<link rel="stylesheet" href="assets/mha.css" />
+<style>
+  html,body{
+    margin:0;
+    min-height:100%;
+    background:#EEF1F0;
+    font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,-apple-system,sans-serif;
+    color:#10154F;
+  }
+  body{
+    min-height:100dvh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:10px;
+    box-sizing:border-box;
+    overflow:auto;
+  }
+  .q-app{
+    width:min(430px, calc(100vw - 20px));
+    min-height:calc(100dvh - 20px);
+    border-radius:30px;
+    background:transparent url("assets/mobile-bg.png") top center / cover no-repeat;
+    box-sizing:border-box;
+    padding:34px 28px 28px;
+    position:relative;
+    overflow:hidden;
+  }
+  .close{
+    position:absolute;
+    left:22px;
+    top:24px;
+    width:38px;
+    height:38px;
+    border:0;
+    background:rgba(255,255,255,.55);
+    border-radius:50%;
+    color:#10154F;
+    font-size:29px;
+    line-height:1;
+    cursor:pointer;
+  }
+  .chip{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:7px 12px;
+    border-radius:999px;
+    background:rgba(255,255,255,.58);
+    color:#8C93A1;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    margin-top:42px;
+  }
+  .bar{
+    margin:16px 0 24px;
+    height:8px;
+    border-radius:999px;
+    background:rgba(28,45,62,.12);
+    overflow:hidden;
+  }
+  .fill{
+    height:100%;
+    width:0%;
+    border-radius:999px;
+    background:linear-gradient(90deg,#E7F3B7,#CFE3A2);
+    transition:width .25s ease;
+  }
+  .meta{
+    color:#6C8B62;
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:.02em;
+    margin-bottom:10px;
+    font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,-apple-system,sans-serif;
+  }
+  h1{
+    margin:0 0 12px;
+    color:#10154F;
+    font-family:Calibri,"Segoe UI",Arial,sans-serif;
+    font-size:clamp(24px, 6.4vw, 32px);
+    line-height:1.16;
+    font-weight:700;
+  }
+  .hint{
+    margin:0 0 22px;
+    color:#65707F;
+    font-family:Calibri,"Segoe UI",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.35;
+  }
+  .options{
+    display:grid;
+    gap:12px;
+  }
+  .option{
+    min-height:58px;
+    border-radius:18px;
+    border:1.4px solid rgba(20,25,80,.10);
+    background:rgba(255,255,255,.52);
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:12px 15px;
+    color:#2F3440;
+    font-family:Calibri,"Segoe UI",Arial,sans-serif;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    box-sizing:border-box;
+    text-align:left;
+  }
+  .check{
+    width:21px;
+    height:21px;
+    border-radius:50%;
+    border:2px solid #A8AEB8;
+    flex:0 0 auto;
+    box-sizing:border-box;
+    background:#fff;
+  }
+  .option.multi .check{ border-radius:7px; }
+  .option.selected{
+    border-color:#DCE8B0;
+    background:rgba(236,246,188,.58);
+  }
+  .option.selected .check{
+    border-color:#BFD669;
+    background:#BFD669;
+    box-shadow:inset 0 0 0 4px rgba(255,255,255,.95);
+  }
+  .other-wrap{
+    margin-top:12px;
+  }
+  .other-label{
+    display:block;
+    margin:0 0 6px;
+    font-size:12px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:#8895A0;
+    font-weight:700;
+    font-family:Calibri,"Segoe UI",Arial,sans-serif;
+  }
+  .other-input{
+    width:100%;
+    box-sizing:border-box;
+    border-radius:15px;
+    border:1.4px solid rgba(20,25,80,.12);
+    background:rgba(255,255,255,.72);
+    min-height:50px;
+    padding:0 15px;
+    font-size:15px;
+    color:#2F3440;
+    font-family:Calibri,"Segoe UI",Arial,sans-serif;
+    outline:none;
+  }
+  .footer{
+    margin-top:22px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+  .btn{
+    min-height:56px;
+    border-radius:22px;
+    border:0;
+    box-shadow:none;
+    font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,sans-serif;
+    font-size:17px;
+    font-weight:700;
+    letter-spacing:.03em;
+    cursor:pointer;
+  }
+  .back{
+    background:rgba(255,255,255,.55);
+    color:#404650;
+  }
+  .next{
+    background:linear-gradient(180deg,#EEF6BC,#DCE8B0);
+    color:#31573C;
+  }
+  .next:disabled{
+    opacity:.45;
+    cursor:not-allowed;
+  }
+  @media(max-width:430px){
+    body{ padding:0; align-items:stretch; }
+    .q-app{
+      width:100%;
+      min-height:100dvh;
+      border-radius:0;
+      padding:34px 28px 30px;
+    }
+  }
+  @media(max-height:760px){
+    .q-app{ padding-top:26px; }
+    .chip{ margin-top:38px; }
+    h1{ font-size:24px; }
+    .hint{ font-size:14px; margin-bottom:16px; }
+    .option{ min-height:52px; font-size:14px; padding:10px 13px; }
+    .btn{ min-height:50px; font-size:15px; }
+  }
+</style>
+</head>
+<body>
+<main class="q-app">
+  <button class="close" id="closeBtn" aria-label="Close">×</button>
+  <div class="chip">Personalised follow-up</div>
+  <div class="bar"><div class="fill" id="fill"></div></div>
+  <div class="meta" id="meta">Question 1 of 4</div>
+  <h1 id="title"></h1>
+  <p class="hint" id="hint"></p>
+  <div class="options" id="options"></div>
+  <div id="otherWrap"></div>
+
+  <div class="footer">
+    <button class="btn back" id="backBtn">← Back</button>
+    <button class="btn next" id="nextBtn" disabled>Next →</button>
+  </div>
+</main>
+
+<script>
+(function(){
+  function readQ1(){
+    try {
+      return JSON.parse(localStorage.getItem('mha.q1Answers') || sessionStorage.getItem('mha.q1Answers') || '{}');
+    } catch(e){ return {}; }
+  }
+
+  const q1 = readQ1();
+
+  const ALL_Q2 = [
+    { id:'g1', tag:'general', tagLabel:'General', priority: 0, type:'single',
+      q:'How would you rate your sleep quality over the last month?',
+      hint:'Choose the option that best matches your recent sleep.',
+      options:[
+        {label:'Good — 7–9 hours, fall asleep easily', val:'good'},
+        {label:'Fair — sometimes hard to fall asleep', val:'fair'},
+        {label:'Poor — frequently insomnia or early waking', val:'poor'},
+        {label:'Very poor — barely sleeping most nights', val:'verypoor'},
+      ] },
+    { id:'g2', tag:'general', tagLabel:'General', priority: 0, type:'multi',
+      q:'Which types of movement do you enjoy or are willing to try?',
+      hint:'Select all that apply.',
+      options:[
+        {label:'Walking', val:'walking'},
+        {label:'Swimming', val:'swimming'},
+        {label:'Yoga / Pilates', val:'yoga'},
+        {label:'Strength training', val:'strength'},
+        {label:'Cycling', val:'cycling'},
+        {label:'Team sports (ball games etc.)', val:'team'},
+        {label:'None of these particularly', val:'none'},
+        {label:'Other (type your own)', val:'other'},
+      ] },
+    { id:'q5', tag:'lbp', tagLabel:'Back Pain', priority: 100, type:'single',
+      trigger: a => a.q10 === 2 || a.q10 === '2',
+      q:'Are you currently receiving medical treatment or professional guidance for your back pain?',
+      hint:'This helps us decide how strongly to emphasise support options.',
+      options:[
+        {label:'Yes, I am receiving treatment', val:'yes'},
+        {label:'No, but I am considering it', val:'considering'},
+        {label:"No, I do not know who to see", val:'no'},
+      ] },
+    { id:'q11', tag:'mental', tagLabel:'Mental Health', priority: 95, type:'single',
+      trigger: a => a.q9 === 1 || a.q9 === '1',
+      q:'How would you describe your current anxiety / depression symptoms?',
+      hint:'Pick the option that feels most accurate today.',
+      options:[
+        {label:'Occasional, I can manage them', val:'mild'},
+        {label:'Frequent, affecting daily life', val:'frequent'},
+        {label:'Currently receiving professional treatment', val:'treatment'},
+        {label:'Prefer not to say', val:'noanswer'},
+      ] },
+    { id:'q4', tag:'lbp', tagLabel:'Back Pain', priority: 85, type:'multi',
+      trigger: a => a.q1 === 1 || a.q1 === '1' || a.q10 >= 1 || a.q10 === '1' || a.q10 === '2',
+      q:'When does your back pain typically get worse?',
+      hint:'Select all that apply.',
+      options:[
+        {label:'After sitting for long periods', val:'sitting'},
+        {label:'After physical work / lifting', val:'lifting'},
+        {label:'When waking up in the morning', val:'morning'},
+        {label:'When stressed', val:'stress'},
+        {label:'No clear pattern', val:'none'},
+      ] },
+    { id:'q9w', tag:'work', tagLabel:'Workplace', priority: 75, type:'single',
+      trigger: a => Array.isArray(a.q13) && a.q13.length > 0,
+      q:'Of these workplace demands, which is your most significant?',
+      hint:'Choose the one that affects you most.',
+      options:[
+        {label:'Heavy lifting', val:'lifting'},
+        {label:'Awkward postures (bending, twisting, overhead)', val:'posture'},
+        {label:'Repetitive movements', val:'repetitive'},
+        {label:'Kneeling / squatting / climbing', val:'knees'},
+        {label:'Tool vibration', val:'vibration'},
+      ] },
+    { id:'q6', tag:'activity', tagLabel:'Activity', priority: 70, type:'single',
+      trigger: a => a.q6 === 1 || a.q6 === '1',
+      q:'What is the biggest barrier to regular exercise for you?',
+      hint:'This helps us make your plan more realistic.',
+      options:[
+        {label:'Not enough time', val:'time'},
+        {label:'I do not know what is right for me', val:'unsure'},
+        {label:'Worried about pain or injury', val:'pain'},
+        {label:'Lack of motivation or habit', val:'motivation'},
+        {label:'No suitable space or equipment', val:'space'},
+      ] },
+    { id:'q7', tag:'sitting', tagLabel:'Sitting', priority: 60, type:'single',
+      trigger: a => a.q12 === 1 || a.q12 === '1',
+      q:'On a workday, what is your longest stretch of continuous sitting?',
+      hint:'Choose the answer closest to your usual day.',
+      options:[
+        {label:'1–2 hours', val:'short'},
+        {label:'2–4 hours', val:'medium'},
+        {label:'More than 4 hours', val:'long'},
+      ] },
+    { id:'q12s', tag:'smoking', tagLabel:'Smoking', priority: 50, type:'single',
+      trigger: a => a.q5 === 1 || a.q5 === '1',
+      q:'What is your current attitude toward quitting smoking?',
+      hint:'This helps us shape the tone of your plan.',
+      options:[
+        {label:'I want to quit but have not tried', val:'want'},
+        {label:'I have tried but it was hard to keep going', val:'tried'},
+        {label:'No current plans to quit', val:'noplan'},
+        {label:'Currently in the process of quitting', val:'quitting'},
+      ] }
+  ];
+
+  function selectQuestions(a){
+    const generalIds = ['g1','g2'];
+    const generals = ALL_Q2.filter(q => generalIds.includes(q.id));
+    const candidates = ALL_Q2.filter(q => !generalIds.includes(q.id) && q.trigger && q.trigger(a));
+    candidates.sort((x,y) => y.priority - x.priority);
+    return [...generals, ...candidates.slice(0, 2)];
+  }
+
+  const QUESTIONS = selectQuestions(q1);
+  let idx = 0;
+  const answers = {};
+
+  const title = document.getElementById('title');
+  const hint = document.getElementById('hint');
+  const meta = document.getElementById('meta');
+  const fill = document.getElementById('fill');
+  const options = document.getElementById('options');
+  const otherWrap = document.getElementById('otherWrap');
+  const backBtn = document.getElementById('backBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function save(){
+    try{
+      const json = JSON.stringify(answers);
+      localStorage.setItem('mha.personalisedFollowup', json);
+      sessionStorage.setItem('mha.personalisedFollowup', json);
+      localStorage.setItem('mha.q2Answers', json);
+      sessionStorage.setItem('mha.q2Answers', json);
+    }catch(e){}
+  }
+
+  function currentAnswered(q){
+    if(q.type === 'single') return answers[q.id] != null;
+    return Array.isArray(answers[q.id]) && answers[q.id].length > 0;
+  }
+  function answeredCount(){
+    return QUESTIONS.reduce((n,q)=> n + (currentAnswered(q)?1:0), 0);
+  }
+
+  function render(){
+    const q = QUESTIONS[idx];
+    title.textContent = q.q;
+    hint.textContent = q.hint || '';
+    meta.textContent = `Question ${idx + 1} of ${QUESTIONS.length}`;
+    fill.style.width = `${(answeredCount() / QUESTIONS.length) * 100}%`;
+    nextBtn.textContent = idx === QUESTIONS.length - 1 ? 'Finish →' : 'Next →';
+    nextBtn.disabled = !currentAnswered(q);
+    backBtn.disabled = idx === 0;
+    backBtn.style.opacity = idx === 0 ? '.45' : '1';
+    options.innerHTML = '';
+    otherWrap.innerHTML = '';
+
+    q.options.forEach((opt) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const multi = q.type === 'multi';
+      const selected = multi
+        ? (answers[q.id] || []).includes(opt.val)
+        : answers[q.id] === opt.val;
+      btn.className = 'option' + (multi ? ' multi' : '') + (selected ? ' selected' : '');
+      btn.innerHTML = `<span class="check"></span><span>${opt.label}</span>`;
+      btn.addEventListener('click', () => {
+        if (multi){
+          const arr = Array.isArray(answers[q.id]) ? [...answers[q.id]] : [];
+          const hit = arr.indexOf(opt.val);
+          if(hit === -1) arr.push(opt.val); else arr.splice(hit,1);
+          answers[q.id] = arr;
+          save();
+          render();
+        } else {
+          answers[q.id] = opt.val;
+          save();
+          render();
+          setTimeout(() => {
+            if(idx < QUESTIONS.length - 1){
+              idx++;
+              render();
+              window.scrollTo({top:0, behavior:'smooth'});
+            } else {
+              window.location.href = 'plan-ready.html';
+            }
+          }, 220);
+        }
+      });
+      options.appendChild(btn);
+    });
+
+    if (q.type === 'multi' && q.options.some(o => o.val === 'other') && (answers[q.id] || []).includes('other')){
+      const label = document.createElement('label');
+      label.className = 'other-label';
+      label.textContent = 'Tell us more';
+      const input = document.createElement('input');
+      input.className = 'other-input';
+      input.type = 'text';
+      input.placeholder = 'e.g. dancing, hiking, tai chi';
+      input.value = answers[q.id + '_other'] || '';
+      input.addEventListener('input', () => {
+        answers[q.id + '_other'] = input.value;
+        save();
+      });
+      const wrap = document.createElement('div');
+      wrap.className = 'other-wrap';
+      wrap.appendChild(label);
+      wrap.appendChild(input);
+      otherWrap.appendChild(wrap);
+    }
+  }
+
+  backBtn.addEventListener('click', () => {
+    if(idx > 0){
+      idx--;
+      render();
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+  });
+
+  nextBtn.addEventListener('click', () => {
+    const q = QUESTIONS[idx];
+    if(nextBtn.disabled) return;
+    if(idx < QUESTIONS.length - 1){
+      idx++;
+      render();
+      window.scrollTo({top:0, behavior:'smooth'});
+    } else {
+      save();
+      window.location.href = 'plan-ready.html';
+    }
+  });
+
+  document.getElementById('closeBtn').addEventListener('click', () => {
+    window.location.href = 'dashboard.html';
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

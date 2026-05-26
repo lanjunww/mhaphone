@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Support Community | SmartBack</title>
+<link rel="stylesheet" href="assets/mha.css" />
+<script src="assets/mha-user-scope.js"></script>
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#EEF1F0" />
+<style>
+  :root{
+    --sb-ink:#10154F;--sb-muted:#68717E;--sb-green:#5F794F;--sb-green-soft:#F1F6DA;--sb-green-solid:#E7EFC2;
+    --sb-pink:#FCEEE1;--sb-pink-border:#F1E0D2;--sb-card:rgba(255,255,255,.54);--sb-line:rgba(20,25,80,.07);
+    --sb-shadow:0 16px 34px rgba(20,25,80,.06)
+  }
+  html,body{margin:0;min-height:100%;background:#EEF1F0!important;color:var(--sb-ink);font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,-apple-system,sans-serif!important;overflow-x:hidden;}
+  #mha-header,#mha-footer,footer.site,.top,.nav,.page-hero{display:none!important;}
+  body{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:10px;box-sizing:border-box;}
+  .support-app{width:min(430px,calc(100vw - 20px));min-height:calc(100dvh - 20px);max-height:calc(100dvh - 20px);border-radius:30px;background:transparent url("assets/mobile-bg.png") top center / cover no-repeat;box-sizing:border-box;padding:30px 18px 108px;position:relative;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;}
+  .support-app::-webkit-scrollbar{display:none;}
+  .top-row{display:flex;align-items:center;justify-content:space-between;margin:0 6px 18px;}
+  .back{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.58);display:grid;place-items:center;color:var(--sb-ink);font-size:28px;text-decoration:none;border:1px solid rgba(20,25,80,.04)}
+  .chip{border-radius:999px;background:rgba(255,255,255,.58);color:#7F8796;padding:8px 12px;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:12px;font-weight:700;}
+  .hero{margin:0 6px 18px;border-radius:28px;background:#FCEEE1!important;border:1px solid #F1E0D2!important;padding:20px 18px 14px;overflow:hidden;box-shadow:var(--sb-shadow);}
+  .hero h1{margin:0;color:var(--sb-ink);font-size:clamp(32px,9vw,44px);line-height:1.02;font-weight:780;letter-spacing:.02em;}
+  .hero p{margin:10px 0 0;color:#5F6776;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:14px;line-height:1.38;}
+  .community-badge{display:flex;justify-content:flex-end;margin-top:8px;}
+  .community-art{width:min(250px,62vw);height:auto;display:block;filter:drop-shadow(0 8px 12px rgba(20,25,80,.06));}
+  .section-title{margin:0 6px 10px;display:flex;align-items:center;justify-content:space-between;}
+  .section-title h2{margin:0;color:var(--sb-ink);font-size:clamp(20px,5.4vw,26px);line-height:1.05;font-weight:760;}
+  .community-card{margin:0 6px 12px;border-radius:23px;background:rgba(255,255,255,.54);border:1px solid var(--sb-line);padding:15px;display:grid;grid-template-columns:48px 1fr 28px;gap:12px;align-items:center;text-decoration:none;box-shadow:var(--sb-shadow);}
+  .community-card .ico{width:48px;height:48px;border-radius:18px;background:rgba(231,241,200,.75);display:grid;place-items:center;font-size:23px;}
+  .community-card h3{margin:0;color:var(--sb-ink);font-size:17px;line-height:1.1;font-weight:760;}
+  .community-card p{margin:5px 0 0;color:#667284;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:11.3px;line-height:1.24;}
+  .community-card:active{transform:translateY(1px);}
+  .go{color:#7B8394;font-size:26px;line-height:1;}
+  .soft-box{margin:18px 6px;border-radius:24px;background:rgba(255,255,255,.50);border:1px solid var(--sb-line);padding:17px;box-shadow:var(--sb-shadow);}
+  .soft-box-head{display:flex;align-items:center;gap:8px;}
+  .soft-box h3{margin:0;color:var(--sb-ink);font-size:18px;line-height:1.1;font-weight:760;}
+  .info-trigger{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#E7EFC2;color:#425D43;border:0;font-family:Georgia,serif;font-style:italic;font-size:15px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 4px 10px rgba(95,121,79,.12)}
+  .info-popup{display:none;margin-top:12px;padding:13px 14px;border-radius:18px;background:rgba(231,241,200,.58);border:1px solid rgba(95,121,79,.14);position:relative;}
+  .info-popup.open{display:block;}
+  .info-popup p{margin:0;color:#56626B;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:12.2px;line-height:1.38;}
+  .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+  .pill{border-radius:999px;background:var(--sb-green-soft);color:#4D6741;padding:7px 10px;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:12px;font-weight:700;}
+  .cta{display:block;margin:0 6px 18px;min-height:54px;border-radius:18px;background:#DCE9AE;color:#264B31;text-decoration:none;display:grid;place-items:center;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:16px;font-weight:700;box-shadow:0 10px 20px rgba(117,137,75,.12);}
+  .note{margin:0 10px;color:#7A8491;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:12px;line-height:1.35;text-align:center;}
+  @media(max-width:430px){body{padding:0;align-items:stretch}.support-app{width:100%;max-width:none;min-height:100dvh;max-height:none;border-radius:0;padding-top:26px}.hero{padding-top:19px}}
+  @media(max-height:760px){.hero h1{font-size:30px}.community-art{width:180px}.community-card{padding:12px}}
+  .support-app{background:transparent url("assets/mobile-bg.png") top center / cover no-repeat!important;}
+  .support-app .soft-box{background:rgba(255,255,255,.50)!important;}
+
+  .support-app .hero{background:#FCEEE1!important;border-color:#F1E0D2!important;}
+
+</style>
+
+<style id="supportV167TypeTune">
+/* v167 support typography tune */
+.hero h1{font-size:clamp(27px,7.4vw,35px)!important;line-height:1.08!important;font-weight:740!important;}
+.hero p{font-size:13px!important;line-height:1.34!important;}
+.soft-box{background:transparent!important;border:0!important;box-shadow:none!important;padding:0 6px!important;margin:10px 6px 16px!important;border-radius:0!important;}
+.soft-box-head{gap:7px!important;margin-bottom:8px!important;}
+.soft-box h3{font-size:16px!important;font-weight:500!important;line-height:1.18!important;color:#2A3358!important;}
+.info-trigger{width:22px!important;height:22px!important;font-size:14px!important;box-shadow:none!important;background:#E7EFC2!important;}
+.pill-row{margin-top:9px!important;}
+.section-title{margin-top:2px!important;margin-bottom:8px!important;}
+.section-title h2{font-size:18px!important;font-weight:600!important;line-height:1.1!important;color:#2A3358!important;}
+.community-card h3{font-size:16px!important;font-weight:690!important;}
+.community-card{padding:13px!important;margin-bottom:10px!important;}
+.community-card .ico{width:44px!important;height:44px!important;border-radius:16px!important;font-size:21px!important;}
+@media(max-height:760px){.hero h1{font-size:25px!important}.section-title h2{font-size:17px!important}.soft-box h3{font-size:15px!important}}
+</style>
+
+<style id="supportV169Typography">
+/* v169 support typography */
+.hero h1{font-size:clamp(28px,7.4vw,36px)!important;line-height:1.06!important;font-weight:740!important;}
+.section-title h2,
+.soft-box h3{
+  font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,-apple-system,sans-serif!important;
+  font-size:clamp(17px,4.5vw,20px)!important;
+  line-height:1.08!important;
+  font-weight:560!important;
+  color:var(--sb-ink)!important;
+}
+.soft-box{
+  margin:10px 6px 16px!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+.soft-box-head{margin:0 0 10px!important;}
+.pill-row{margin-top:10px!important;}
+</style>
+</head>
+<body>
+<main class="support-app">
+  <div class="top-row"><a class="back" href="dashboard.html" aria-label="Back">‹</a><span class="chip">LBP COMMUNITY</span></div>
+  <section class="hero">
+    <h1>Join the low back pain community</h1>
+    <p>Get friendly support, practical ideas, and reminders that help you keep going with your plan.</p>
+    <div class="community-badge">
+      <img class="community-art" src="assets/community-three-koalas.png" alt="Three friendly koalas representing the community" />
+    </div>
+  </section>
+
+  <section class="soft-box" id="join">
+    <div class="soft-box-head">
+      <h3>What the community is for</h3>
+      <button class="info-trigger" id="communityInfoBtn" type="button" aria-expanded="false" aria-controls="communityInfo">i</button>
+    </div>
+    <div class="info-popup" id="communityInfo" role="dialog" aria-label="What the community is for">
+      <p>This is a supportive space for people using the LBP tool. It is for motivation, shared tips, and confidence-building — not for diagnosis or urgent care.</p>
+    </div>
+    <div class="pill-row"><span class="pill">weekly check-ins</span><span class="pill">peer support</span><span class="pill">MHA updates</span></div>
+  </section>
+
+  <div class="section-title"><h2>Support options</h2></div>
+  <a class="community-card" href="https://give.muscha.org/friends-of-mha" target="_blank" rel="noopener"><div class="ico">💬</div><div><h3>Community check-in</h3><p>Share a win, ask a question, or read back-pain tips.</p></div><div class="go">›</div></a>
+  <a class="community-card" href="https://muscha.org/peer-support-groups/" target="_blank" rel="noopener"><div class="ico">🌿</div><div><h3>Peer stories</h3><p>Short stories on movement, sleep, work, and flare-ups.</p></div><div class="go">›</div></a>
+  <a class="community-card" href="https://muscha.org/community-webinars" target="_blank" rel="noopener"><div class="ico">🎤</div><div><h3>Expert webinars</h3><p>Simple MHA sessions with invited clinicians.</p></div><div class="go">›</div></a>
+  <a class="community-card" href="https://give.muscha.org/volunteer" target="_blank" rel="noopener"><div class="ico">🤝</div><div><h3>Volunteer with MHA</h3><p>Help MHA support more people in the community.</p></div><div class="go">›</div></a>
+  <a class="community-card" href="https://muscha.org/helpline/" target="_blank" rel="noopener"><div class="ico">📞</div><div><h3>B.A.M. Helpline</h3><p>Get guidance and referral options from the MHA team.</p></div><div class="go">›</div></a>
+
+  <a class="cta" href="profile.html">Set my support preferences</a>
+  <p class="note">For severe, new, or worsening symptoms, seek professional medical advice rather than relying on community support.</p>
+</main>
+<script>
+(function(){
+  const btn = document.getElementById('communityInfoBtn');
+  const panel = document.getElementById('communityInfo');
+  if(!btn || !panel) return;
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    const open = panel.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', function(e){
+    if(!panel.contains(e.target) && e.target !== btn){
+      panel.classList.remove('open');
+      btn.setAttribute('aria-expanded','false');
+    }
+  });
+})();
+</script>
+<script src="assets/mobile-app-nav.js" data-active="support"></script>
+
+<style id="supportV171Final">
+/* v171 support compact title + green rounded heading style */
+.support-app .hero h1{
+  font-size:clamp(24px,6.35vw,31px)!important;
+  line-height:1.08!important;
+  font-weight:700!important;
+  letter-spacing:.01em!important;
+}
+.support-app .hero p{font-size:12.8px!important;line-height:1.3!important;}
+.support-app .section-title h2,
+.support-app .soft-box h3{
+  font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,-apple-system,sans-serif!important;
+  font-size:clamp(16px,4.15vw,18px)!important;
+  font-weight:560!important;
+  color:#5F794F!important;
+  line-height:1.12!important;
+  letter-spacing:.005em!important;
+}
+.support-app .section-title{margin-top:0!important;margin-bottom:8px!important;}
+.support-app .soft-box-head{margin-bottom:8px!important;}
+@media(max-height:760px){.support-app .hero h1{font-size:23px!important;}.support-app .section-title h2,.support-app .soft-box h3{font-size:15.5px!important;}}
+</style>
+
+<style id="supportV172TitleFontFinal">
+.support-app .hero h1{font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,-apple-system,sans-serif!important;font-size:clamp(24px,6.35vw,31px)!important;font-weight:700!important;line-height:1.08!important;letter-spacing:.01em!important;}
+.support-app .section-title h2,.support-app .soft-box h3{font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,-apple-system,sans-serif!important;color:#5F794F!important;font-weight:560!important;font-size:clamp(16px,4.15vw,18px)!important;line-height:1.12!important;}
+</style>
+
+<style id="supportV174TitleWelcomeFont">
+/* v174: support title uses the same rounded title voice as Welcome, two points smaller */
+.support-app .hero h1{
+  font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,-apple-system,sans-serif!important;
+  color:#2E4933!important;
+  font-size:clamp(22px,5.9vw,29px)!important;
+  font-weight:700!important;
+  line-height:1.08!important;
+  letter-spacing:.01em!important;
+}
+</style>
+
+<style id="supportV178TitleColorRestore">
+/* v178: restore community hero title color while keeping v171/v174 size and weight */
+.support-app .hero h1{color:#10154F!important;}
+</style>
+
+<style id="supportV179HeroTitleColorOnly">
+.support-app .hero h1{color:#10154F!important;}
+</style>
+
+</body>
+</html>

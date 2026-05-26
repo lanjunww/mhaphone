@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Profile | SmartBack</title>
+<link rel="stylesheet" href="assets/mha.css" />
+<script src="assets/mha-user-scope.js"></script>
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#EEF1F0" />
+<style>
+  :root{--sb-ink:#10154F;--sb-muted:#68717E;--sb-green:#5F794F;--sb-green-soft:#EFF5DB;--sb-card:rgba(255,255,255,.56);--sb-line:rgba(20,25,80,.07);--sb-shadow:0 16px 34px rgba(20,25,80,.06)}
+  html,body{margin:0;min-height:100%;background:#EEF1F0!important;color:var(--sb-ink);font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,-apple-system,sans-serif!important;overflow-x:hidden;}
+  #mha-header,#mha-footer,footer.site,.top,.nav,.page-hero{display:none!important;}
+  body{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:10px;box-sizing:border-box;}
+  .profile-app{width:min(430px,calc(100vw - 20px));min-height:calc(100dvh - 20px);max-height:calc(100dvh - 20px);border-radius:30px;background:transparent url("assets/mobile-bg.png") top center / cover no-repeat;box-sizing:border-box;padding:30px 18px 108px;position:relative;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;}
+  .profile-app::-webkit-scrollbar{display:none;}
+  .top-row{display:flex;align-items:center;justify-content:space-between;margin:0 6px 12px;}
+  .back{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.58);display:grid;place-items:center;color:var(--sb-ink);font-size:28px;text-decoration:none;border:1px solid rgba(20,25,80,.04)}
+  .edit{border:0;border-radius:999px;background:rgba(255,255,255,.58);color:#7F8796;padding:10px 14px;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:12px;font-weight:700;cursor:pointer;}
+  .profile-hero{margin:0 6px 16px;padding:2px 0 0;text-align:center;}
+  .big-avatar{width:112px;height:112px;margin:0 auto;border-radius:38px;background:rgba(255,255,255,.72);display:grid;place-items:center;box-shadow:var(--sb-shadow);overflow:hidden;border:1px solid rgba(20,25,80,.05);cursor:pointer;}
+  .big-avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+  .avatar-note{margin:8px 0 8px;color:#8B91A0;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:12px;line-height:1.2;}
+  .profile-hero h1{margin:0;color:var(--sb-ink);font-size:clamp(30px,8.5vw,42px);line-height:1.02;font-weight:780;letter-spacing:.02em;}
+  .summary-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 6px 18px;}
+  .summary{min-height:76px;border-radius:20px;background:var(--sb-card);border:1px solid var(--sb-line);box-shadow:var(--sb-shadow);padding:12px 10px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+  .summary span{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#89919E;font-family:Calibri,"Segoe UI",Arial,sans-serif;}
+  .summary strong{margin-top:4px;font-size:17px;line-height:1.1;color:var(--sb-ink);font-weight:760;}
+  .section-title{margin:0 6px 10px;display:flex;align-items:center;justify-content:space-between;}
+  .section-title h2{margin:0;color:var(--sb-ink);font-size:clamp(20px,5.4vw,26px);line-height:1.05;font-weight:760;}
+  .profile-card{margin:0 6px 12px;border-radius:23px;background:rgba(255,255,255,.54);border:1px solid var(--sb-line);padding:15px;display:grid;grid-template-columns:48px 1fr 28px;gap:12px;align-items:center;text-decoration:none;box-shadow:var(--sb-shadow);}
+  .profile-card .ico{width:48px;height:48px;border-radius:18px;background:rgba(231,241,200,.75);display:grid;place-items:center;font-size:23px;}
+  .profile-card h3{margin:0;color:var(--sb-ink);font-size:17px;line-height:1.1;font-weight:760;}
+  .profile-card p{margin:5px 0 0;color:#667284;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:12.6px;line-height:1.28;}
+  .go{color:#7B8394;font-size:26px;line-height:1;}
+  .factor-box{margin:0 6px 18px;border-radius:23px;background:rgba(255,255,255,.52);border:1px solid var(--sb-line);padding:16px;box-shadow:var(--sb-shadow);}
+  .factor-tags{display:flex;flex-wrap:wrap;gap:10px;}
+  .tag,.tag-link{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:8px 12px;border-radius:999px;background:var(--sb-green-soft);color:#4D6741;text-decoration:none;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:13px;font-weight:700;}
+  .tag-link.risk{background:#F6F0DF;color:#7C6540;}
+  .cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 6px 0;}
+  .cta,.cta-soft{min-height:54px;border-radius:18px;text-decoration:none;display:grid;place-items:center;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:15px;font-weight:700;box-shadow:0 10px 20px rgba(117,137,75,.12);}
+  .cta{background:#DCE9AE;color:#264B31;}
+  .cta-soft{background:rgba(255,255,255,.58);border:1px solid var(--sb-line);color:#5D6674;box-shadow:var(--sb-shadow);}
+  input[type="file"]{display:none;}
+  @media(max-width:430px){body{padding:0;align-items:stretch}.profile-app{width:100%;max-width:none;min-height:100dvh;max-height:none;border-radius:0;padding-top:26px}.summary-row{gap:8px}.summary{padding:10px}.summary strong{font-size:15px}.big-avatar{width:106px;height:106px;border-radius:36px}}
+  @media(max-height:760px){.profile-hero h1{font-size:30px}.summary{min-height:70px}.big-avatar{width:96px;height:96px}.cta,.cta-soft{min-height:48px;font-size:14px}}
+
+/* v163 profile lighter weights */
+.profile-hero h1{font-weight:700!important;}
+.section-title h2{font-weight:680!important;}
+.profile-card h3{font-weight:650!important;}
+.summary strong{font-weight:650!important;}
+.tag,.tag-link{font-weight:620!important;}
+.cta,.cta-soft,.edit{font-weight:620!important;}
+
+/* v166 compact profile */
+.profile-app{padding-top:24px!important;}
+.top-row{margin-bottom:4px!important;}
+.profile-hero{margin:0 6px 10px!important;padding-top:0!important;}
+.big-avatar{width:84px!important;height:84px!important;border-radius:30px!important;}
+.avatar-note{font-size:11px!important;margin:5px 0 5px!important;}
+.profile-hero h1{font-size:clamp(26px,7vw,34px)!important;font-weight:700!important;}
+.summary-row{gap:8px!important;margin-bottom:12px!important;}
+.summary{min-height:58px!important;padding:8px!important;border-radius:17px!important;}
+.summary span{font-size:10px!important;font-weight:700!important;}
+.summary strong{font-size:14.5px!important;font-weight:650!important;}
+.section-title{margin-bottom:8px!important;}
+.section-title h2{font-size:clamp(18px,4.8vw,22px)!important;font-weight:660!important;}
+.profile-card{margin-bottom:9px!important;padding:10px 12px!important;border-radius:19px!important;grid-template-columns:40px 1fr 22px!important;gap:10px!important;}
+.profile-card .ico{width:40px!important;height:40px!important;border-radius:14px!important;font-size:20px!important;}
+.profile-card h3{font-size:15.5px!important;font-weight:640!important;}
+.profile-card p{font-size:11.6px!important;line-height:1.2!important;margin-top:3px!important;}
+.factor-box{padding:12px!important;margin-bottom:12px!important;border-radius:19px!important;}
+.tag,.tag-link{min-height:30px!important;padding:6px 10px!important;font-size:12px!important;font-weight:650!important;}
+.cta,.cta-soft{min-height:47px!important;font-weight:650!important;}
+@media(max-width:430px){.big-avatar{width:80px!important;height:80px!important;border-radius:28px!important}.summary{min-height:54px!important}.profile-card{padding:9px 11px!important}.profile-hero h1{font-size:28px!important;}}
+@media(max-height:760px){.big-avatar{width:74px!important;height:74px!important}.summary{min-height:50px!important}.profile-card{padding:8px 10px!important}.profile-card h3{font-size:14.5px!important}.profile-card p{font-size:11px!important}}
+
+/* v168 profile key factors: direct tags, no wrapper card */
+.factor-box{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 6px 14px!important;}
+.factor-tags{gap:9px!important;}
+.tag,.tag-link{background:#EFF5DB!important;color:#4D6741!important;border:1px solid rgba(95,121,79,.08)!important;box-shadow:0 6px 12px rgba(20,25,80,.035)!important;}
+.tag-link.risk{background:#F6F0DF!important;color:#7C6540!important;}
+</style>
+
+<style id="profileV169Tune">
+.section-title h2{font-size:clamp(18px,4.8vw,22px)!important;font-weight:650!important;}
+.factor-box{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 6px 16px!important;}
+.factor-tags{gap:8px!important;}
+.tag,.tag-link{font-size:12.6px!important;min-height:32px!important;padding:7px 11px!important;}
+</style>
+
+<style id="profileV180FocusSplit">
+/* v180 split key focus into two small containers */
+.focus-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 6px 16px;}
+.focus-panel{border-radius:18px;background:rgba(255,255,255,.52);border:1px solid rgba(20,25,80,.07);box-shadow:0 10px 20px rgba(20,25,80,.045);padding:12px 10px;min-height:72px;display:flex;align-items:flex-start;}
+.focus-panel .factor-tags{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;}
+.focus-panel .tag{font-size:12px!important;min-height:30px!important;padding:6px 10px!important;box-shadow:none!important;}
+@media(max-width:430px){.focus-grid{gap:8px}.focus-panel{padding:10px 9px;min-height:68px}}
+</style>
+
+<style id="profileV186ChangePhotoChip">
+.profile-app .top-row{margin:0 6px 14px!important;}
+.profile-app .edit{
+  border-radius:999px!important;
+  background:rgba(255,255,255,.58)!important;
+  color:#7F8796!important;
+  padding:8px 12px!important;
+  font-family:Calibri,"Segoe UI",Arial,sans-serif!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+  min-height:auto!important;
+  box-shadow:none!important;
+  border:0!important;
+}
+</style>
+
+<style id="profileFocusAlwaysTwoColumnsV210">
+.profile-app .focus-grid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important;}
+.profile-app .focus-panel{min-width:0!important;overflow:hidden!important;}
+.profile-app .focus-panel .factor-tags{min-width:0!important;}
+.profile-app .focus-panel .tag-stack{max-width:100%!important;}
+.profile-app .focus-panel .tag{max-width:100%!important;white-space:normal!important;text-align:center!important;}
+@media(max-width:430px){.profile-app .focus-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:7px!important}.profile-app .focus-panel{padding:9px 7px!important;min-height:68px!important}.profile-app .focus-panel .tag{font-size:11px!important;padding:6px 8px!important;}}
+</style>
+</head>
+<body>
+<main class="profile-app">
+  <div class="top-row"><a class="back" href="dashboard.html" aria-label="Back">‹</a><div class="profile-actions-v190"><button class="edit" id="changePhotoBtn" type="button">CHANGE PHOTO</button><button class="logout-mini-v190" id="logoutBtnV190" type="button">LOG OUT</button></div></div>
+
+  <section class="profile-hero">
+    <input id="avatarInput" type="file" accept="image/*" />
+    <div class="big-avatar" id="profileAvatarWrap" role="button" aria-label="Change profile photo" tabindex="0"><svg class="profile-avatar-neutral-v193" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="42" fill="#EEF2F6"/><circle cx="42" cy="31" r="10.6" fill="none" stroke="#68717E" stroke-width="3.4"/><path d="M25 66c3.3-12.2 8.9-18.2 17-18.2s13.7 6 17 18.2" fill="none" stroke="#68717E" stroke-width="3.8" stroke-linecap="round"/></svg></div>
+    <div class="avatar-note">Tap the avatar to choose a photo</div>
+    <h1 id="profileName">User’s profile</h1>
+  </section>
+
+  <section class="summary-row">
+    <div class="summary"><span>Risk</span><strong id="riskLevel">Medium</strong></div>
+    <div class="summary"><span>Week</span><strong>1 of 8</strong></div>
+    <div class="summary"><span>Progress</span><strong id="progressVal">0%</strong></div>
+  </section>
+
+  <div class="section-title"><h2>Quick links</h2></div>
+  <a class="profile-card" href="risk-result.html?from=profile"><div class="ico">⚑</div><div><h3>Saved risk result</h3><p>Open your current result from profile.</p></div><div class="go">›</div></a>
+  <a class="profile-card" href="weekly-plan.html"><div class="ico">📅</div><div><h3>Weekly plan</h3><p>Open your personalised Week 1 actions.</p></div><div class="go">›</div></a>
+  <a class="profile-card" href="reminders.html"><div class="ico">🔔</div><div><h3>Reminder settings</h3><p>Adjust break reminders and daily plan nudges.</p></div><div class="go">›</div></a>
+
+  <div class="section-title"><h2>Key focus</h2></div>
+  <section class="focus-grid">
+    <div class="focus-panel"><div class="factor-tags" id="baselineTags"></div></div>
+    <div class="focus-panel"><div class="factor-tags" id="followupTags"></div></div>
+  </section>
+
+  <div class="cta-row">
+    <a class="cta" href="risk-tool.html">Retake baseline</a>
+    <a class="cta-soft followup-action" href="personalised-followup.html">Edit follow-up</a>
+  </div>
+
+  <div class="logout-modal-v190" id="logoutModalV190" aria-hidden="true">
+    <div class="logout-dialog-v190" role="dialog" aria-modal="true" aria-labelledby="logoutTitleV190">
+      <h3 id="logoutTitleV190">Log out?</h3>
+      <p>This will turn off Koala Buddy reminders and reset your avatar, selected goals, and weekly plan progress on this device.</p>
+      <div class="logout-actions-v190">
+        <button type="button" class="logout-cancel-v190" id="logoutCancelV190">Cancel</button>
+        <button type="button" class="logout-confirm-v190" id="logoutConfirmV190">Log out</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+<script src="assets/mobile-app-nav.js" data-active="profile"></script>
+
+<style id="profileV173FollowupAction">
+/* v173: match Edit follow-up button to follow-up focus tags */
+.profile-app .cta-row{grid-template-columns:1fr 1fr!important;gap:10px!important;}
+.profile-app .cta-soft.followup-action{
+  background:#F6F0DF!important;
+  color:#7C6540!important;
+  border:1px solid rgba(124,101,64,.12)!important;
+  box-shadow:0 8px 16px rgba(124,101,64,.06)!important;
+}
+.profile-app .cta{background:#DCE9AE!important;color:#264B31!important;}
+</style>
+
+
+<style id="profileV190Logout">
+.profile-actions-v190{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-end!important;
+  gap:4px!important;
+}
+.profile-actions-v190 .edit,
+.logout-mini-v190{
+  border-radius:999px!important;
+  background:rgba(255,255,255,.58)!important;
+  color:#7F8796!important;
+  padding:7px 11px!important;
+  font-family:Calibri,"Segoe UI",Arial,sans-serif!important;
+  font-size:11.5px!important;
+  font-weight:700!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+  line-height:1!important;
+  border:0!important;
+  box-shadow:none!important;
+  cursor:pointer!important;
+}
+.logout-mini-v190{
+  background:rgba(250,241,201,.70)!important;
+  color:#8A7448!important;
+}
+.logout-modal-v190{
+  position:fixed!important;
+  inset:0!important;
+  display:none!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:rgba(16,21,79,.22)!important;
+  z-index:9999!important;
+  padding:20px!important;
+  box-sizing:border-box!important;
+}
+.logout-modal-v190.open{display:flex!important;}
+.logout-dialog-v190{
+  width:min(320px,calc(100vw - 40px))!important;
+  border-radius:24px!important;
+  background:#FFFFFF!important;
+  border:1px solid rgba(20,25,80,.08)!important;
+  box-shadow:0 20px 48px rgba(20,25,80,.18)!important;
+  padding:18px!important;
+  color:#10154F!important;
+}
+.logout-dialog-v190 h3{
+  margin:0 0 8px!important;
+  font-family:"Nunito","Avenir Next Rounded","Avenir Next","Trebuchet MS",ui-rounded,system-ui,-apple-system,sans-serif!important;
+  font-size:20px!important;
+  line-height:1.1!important;
+  font-weight:720!important;
+}
+.logout-dialog-v190 p{
+  margin:0 0 15px!important;
+  font-family:Calibri,"Segoe UI",Arial,sans-serif!important;
+  font-size:13px!important;
+  line-height:1.35!important;
+  color:#68717E!important;
+}
+.logout-actions-v190{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;}
+.logout-actions-v190 button{
+  min-height:42px!important;
+  border:0!important;
+  border-radius:15px!important;
+  font-family:Calibri,"Segoe UI",Arial,sans-serif!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  cursor:pointer!important;
+}
+.logout-cancel-v190{background:#F1F3F2!important;color:#657080!important;}
+.logout-confirm-v190{background:#DCE9AE!important;color:#264B31!important;}
+</style>
+
+
+
+
+
+
+
+
+
+<style id="profileCleanFinalV194">
+.profile-app .tag.followup-tag,.profile-app .cta-soft.followup-action{background:#FAF1C9!important;color:#8A7448!important;border:1px solid rgba(171,145,93,.16)!important;box-shadow:0 8px 16px rgba(171,145,93,.06)!important;}
+.profile-app .tag.risk-factor{background:#F1F6DF!important;color:#5C7450!important;}
+.tag-stack{display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px;}
+.tag-source{display:none;padding-left:2px;color:#8A909B;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:11px;line-height:1.2;}
+.tag-stack.open .tag-source{display:block;}
+.tag.tag-toggle{cursor:pointer;user-select:none;border:0;}
+</style>
+<script id="profileCleanFinalV194">
+(function(){
+  const AVATAR_KEY='mha.userAvatar';
+  function readJSON(keys){for(const k of keys){try{const raw=localStorage.getItem(k)||sessionStorage.getItem(k);if(raw){const o=JSON.parse(raw);if(o&&typeof o==='object')return o;}}catch(e){}}return {};}
+  function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+  function name(){const s=readJSON(['mha.session','mha.userProfile','mha.demoProfile','mha.q1Answers']);let n=s.name||s.fullName||s.displayName||s.username||'';if((!n||/^user$/i.test(String(n).trim()))&&s.email)n=String(s.email).split('@')[0];n=String(n||'User').replace(/[._-]+/g,' ').trim()||'User';return n.split(/\s+/).map(x=>x?x.charAt(0).toUpperCase()+x.slice(1):'').join(' ');}
+  function preferNot(){const a=readJSON(['mha.lbpRiskToolState','mha.q1Answers','mha.riskAnswers']);const ans=a.answers||a;const raw=ans.q3!==undefined?ans.q3:(ans.gender!==undefined?ans.gender:ans.sex);const t=String(raw||ans.genderText||ans.qGender||'').toLowerCase();return raw===2||raw==='2'||/prefer|not say|rather not|unspecified|other/.test(t);}
+  function neutralMarkup(){return '<svg class="profile-avatar-neutral-v193" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="42" fill="#EEF2F6"/><circle cx="42" cy="31" r="10.6" fill="none" stroke="#68717E" stroke-width="3.4"/><path d="M25 66c3.3-12.2 8.9-18.2 17-18.2s13.7 6 17 18.2" fill="none" stroke="#68717E" stroke-width="3.8" stroke-linecap="round"/></svg>';}
+  function paintAvatar(){
+    const wrap=document.getElementById('profileAvatarWrap'); if(!wrap)return;
+    const saved=localStorage.getItem(AVATAR_KEY)||sessionStorage.getItem(AVATAR_KEY);
+    if(saved) wrap.innerHTML='<img id="profileAvatarImg" src="'+saved+'" alt="Profile photo" />';
+    else if(preferNot()) wrap.innerHTML='<img id="profileAvatarImg" src="assets/welcome-koala.png" alt="Profile photo" />';
+    else wrap.innerHTML=neutralMarkup();
+  }
+  function riskLabel(raw){const s=String(raw||'').trim();if(!s)return'';if(/sedentary|sitting|desk|sit/i.test(s))return'Long sitting';if(/body mass|bmi|weight/i.test(s))return'High BMI';if(/smoking/i.test(s))return'Smoking';if(/physical activity|low activity|activity/i.test(s))return'Low activity';if(/mental|stress|mood/i.test(s))return'Stress';if(/sleep/i.test(s))return'Sleep';return s;}
+  function followupLabels(){const q2=readJSON(['mha.personalisedFollowup','mha.q2Answers']);if(!q2||!Object.keys(q2).length)return[];const out=[];const add=x=>{if(x&&!out.includes(x))out.push(x);};const sleep=String(q2.g1||q2.sleep||'');if(sleep==='good')add('Good sleep');else if(sleep==='fair')add('Sleep routine');else if(sleep==='poor'||sleep==='verypoor')add('Sleep support');else if(sleep)add('Sleep');if(Array.isArray(q2.g2)&&q2.g2.length){const first=String(q2.g2[0]);if(first==='walking')add('Walking');else if(first==='swimming')add('Swimming');else if(first==='yoga')add('Yoga / Pilates');else if(first==='strength')add('Strength');else if(first==='cycling')add('Cycling');else add('Movement preference');}if(q2.q11||q2.mental||q2.stress)add(String(q2.q11)==='treatment'?'Professional support':'Stress support');if(q2.q6)add('Activity barrier: '+String(q2.q6).replace(/^(.)/,m=>m.toUpperCase()));if(q2.q7)add('Sitting: '+String(q2.q7));if(q2.q12s)add('Smoking: '+String(q2.q12s));return out.slice(0,4);}
+  function stack(label,cls,source){return '<span class="tag-stack"><button type="button" class="tag tag-toggle '+cls+'">'+esc(label)+'</button><span class="tag-source">'+esc(source)+'</span></span>';}
+  function renderFocus(){const base=document.getElementById('baselineTags'),follow=document.getElementById('followupTags');if(!base||!follow)return;const risk=[],seen={};try{const f=JSON.parse(localStorage.getItem('mha.flaggedFactors')||sessionStorage.getItem('mha.flaggedFactors')||'[]');if(Array.isArray(f))f.forEach(x=>{const l=riskLabel(x);if(l&&!seen[l]){seen[l]=1;risk.push(l);}});}catch(e){}const ft=followupLabels();base.innerHTML=risk.map(x=>stack(x,'risk-factor','From your baseline questionnaire.')).join('');follow.innerHTML=ft.map(x=>stack(x,'followup-tag','From your follow-up questionnaire.')).join('');document.querySelectorAll('.tag-toggle').forEach(btn=>btn.addEventListener('click',()=>btn.parentElement.classList.toggle('open')));}
+  function clearMHA(){[localStorage,sessionStorage].forEach(store=>{try{Object.keys(store).filter(k=>k.indexOf('mha.')===0).forEach(k=>store.removeItem(k));['mha.userAvatar','mha.reminders','mha.koalaBuddy.page.v165'].forEach(k=>store.removeItem(k));}catch(e){}});}
+  function bindLogout(){const open=document.getElementById('logoutBtnV190'),cancel=document.getElementById('logoutCancelV190'),confirm=document.getElementById('logoutConfirmV190'),modal=document.getElementById('logoutModalV190');function show(){if(modal){modal.classList.add('open');modal.setAttribute('aria-hidden','false');}}function hide(){if(modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');}}open&&open.addEventListener('click',show);cancel&&cancel.addEventListener('click',hide);modal&&modal.addEventListener('click',e=>{if(e.target===modal)hide();});confirm&&confirm.addEventListener('click',()=>{clearMHA();location.href='login.html';});}
+  function bindAvatar(){const input=document.getElementById('avatarInput'),wrap=document.getElementById('profileAvatarWrap'),btn=document.getElementById('changePhotoBtn');function pick(){input&&input.click();}wrap&&wrap.addEventListener('click',pick);wrap&&wrap.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});btn&&btn.addEventListener('click',pick);input&&input.addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;const r=new FileReader();r.onload=function(){try{localStorage.setItem(AVATAR_KEY,String(r.result));sessionStorage.setItem(AVATAR_KEY,String(r.result));}catch(e){}paintAvatar();};r.readAsDataURL(file);});}
+  function init(){const n=document.getElementById('profileName');if(n)n.textContent=name();paintAvatar();bindAvatar();const risk=readJSON(['mha.riskResult']);let level=String(risk.level||localStorage.getItem('mha.riskLevel')||'Medium');const rv=document.getElementById('riskLevel');if(rv)rv.textContent=level.charAt(0).toUpperCase()+level.slice(1);try{
+  let pct=0;
+  const saved=JSON.parse(localStorage.getItem('mha.weeklyPlan.mobile.progress')||'null');
+  if(saved&&typeof saved.pct==='number') pct=saved.pct;
+  else{
+    const raw=localStorage.getItem('mha.weeklyPlan.mobile.progressPct');
+    if(raw!==null&&raw!==''&&!isNaN(parseInt(raw,10))) pct=parseInt(raw,10);
+  }
+  pct=Math.max(0,Math.min(100,pct));
+  const pv=document.getElementById('progressVal');if(pv)pv.textContent=pct+'%';
+}catch(e){}renderFocus();bindLogout();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();window.addEventListener('storage',function(e){if(e.key&&e.key.indexOf('mha.weeklyPlan.mobile.progress')===0)init();});
+})();
+</script>
+
+</body>
+</html>
